@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多维雷达图编辑器</title>
+<style>
+:root{
+  --bg:#0b1220; --panel:#131c2e; --panel2:#182338; --line:#2a3c5e;
+  --text:#e6edf7; --sub:#93a4bd; --dim:#67789a; --red:#f04b4c; --gold:#d8b45a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);color:var(--text);
+  font:13px/1.5 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  display:flex;flex-direction:column;min-height:0;
+}
+button{
+  font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);
+  border-radius:6px;padding:6px 12px;cursor:pointer;transition:.15s;
+}
+button:hover{border-color:#3d557f;background:#1d2a44}
+button:active{transform:translateY(1px)}
+input,select,textarea{
+  font:inherit;color:var(--text);background:#0e1728;border:1px solid var(--line);
+  border-radius:5px;padding:4px 7px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:#4d7ac0}
+/* 所有纯文本输入框：强制原生 text 行为，不受浏览器 number/email 等智能拦截 */
+input.appearance-none{
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  -webkit-outer-spin-button:auto; -webkit-inner-spin-button:auto;
+}
+/* 自绘 confirm 弹窗（避免浏览器弹窗在 iframe/file:// 下被拦截） */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;animation:.18s modalFade}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+.modal-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:20px 24px;min-width:300px;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.modal-title{font-size:15px;font-weight:600;margin-bottom:10px}
+.modal-body{color:var(--sub);font-size:13px;margin-bottom:18px;line-height:1.6}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+.modal-actions button{padding:5px 14px;font-size:12.5px}
+.modal-actions button.btn-ok{background:#4d6ea8;border-color:#3c5e90}
+.modal-actions button.btn-ok:hover{background:#5d81b8}
+
+.topbar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);
+  position:sticky;top:0;z-index:20;
+}
+.topbar h1{font-size:15px;font-weight:600;margin:0;letter-spacing:.5px}
+.topbar h1 small{color:var(--dim);font-weight:400;font-size:11px;margin-left:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.tbar-sub{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--sub)}
+.tbar-sub select{font-size:11.5px;padding:3px 5px}
+.tbar-chart{gap:6px;padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03)}
+.tbar-chart .tbar-lbl{font-size:11px;color:var(--dim);letter-spacing:.3px}
+#chartSel{max-width:168px}
+.tbar-sub button.mini{padding:3px 8px;font-size:11.5px;border-radius:5px}
+
+/* 主体：撑满视口，内容超出时 main 内部滚动，底部不留大片空白 */
+main{display:flex;align-items:flex-start;gap:16px;padding:12px 16px 20px;flex:1 1 auto;min-height:0;overflow:auto}
+.editor{flex:1 1 700px;min-width:0}
+.preview{
+  flex:0 0 500px;position:sticky;top:20px;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 16px;
+}
+
+/* 表格 */
+.table-wrap{overflow:auto;max-height:calc(100vh - 220px);border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.table-wrap::-webkit-scrollbar{height:12px;width:12px}
+.table-wrap::-webkit-scrollbar-thumb{background:#3d557f;border-radius:6px}
+.table-wrap::-webkit-scrollbar-thumb:hover{background:#4d6ea8}
+.table-wrap::-webkit-scrollbar-track{background:rgba(255,255,255,.05)}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th,td{padding:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);white-space:nowrap;vertical-align:top}
+thead th{position:sticky;top:0;z-index:4;background:var(--panel2);font-weight:500;color:var(--sub);text-align:left}
+th.series-col,td.series-col{position:sticky;left:0;z-index:3;background:var(--panel);min-width:330px}
+thead th.series-col{z-index:5;background:var(--panel2)}
+
+/* 维度表头 */
+.dim-th{min-width:112px}
+.dim-head{display:flex;align-items:center;gap:2px;padding:6px 4px 2px}
+.dim-name{flex:1;background:transparent;border-color:transparent;color:var(--text);font-weight:500;text-align:center;padding:2px 2px 0}
+.dim-name:hover{border-color:var(--line)}
+.dim-del{border:none;background:transparent;color:var(--dim);padding:0 4px;font-size:13px;line-height:1;border-radius:4px}
+.dim-del:hover{color:var(--red);background:rgba(240,75,76,.12)}
+.scale-toggle{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--dim);padding:1px 5px;font-size:10.5px;line-height:1.35;border-radius:4px;flex:0 0 auto}
+.scale-toggle:hover{color:#dce7f7;border-color:#4d6ea8;background:rgba(77,122,192,.18)}
+.scale-toggle.on{color:#7fb0ff;border-color:#3c6ea8;background:rgba(60,110,168,.22)}
+
+.scale-panel{
+  display:none;flex-direction:column;gap:4px;
+  padding:6px 8px;margin:2px 4px 4px;
+  border:1px dashed var(--line);border-radius:6px;background:rgba(19,28,46,.65);
+  font-size:11.5px;color:var(--sub);
+}
+.scale-panel.on{display:flex}
+.scale-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.scale-row select,.scale-row input{font-size:11px;padding:2px 4px}
+.scale-row input.num{width:64px;text-align:right}
+.scale-row input.unit{width:46px;text-align:center}
+.scale-row label{display:flex;align-items:center;gap:3px;color:var(--dim);font-size:10.5px}
+
+/* 系列行 */
+.series-cell{display:flex;align-items:center;gap:6px;padding:6px}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
+.series-color{width:24px;height:20px;padding:0;border:1px solid var(--line);border-radius:4px;background:transparent;cursor:pointer;flex:0 0 auto}
+.series-name{width:88px;background:transparent;border-color:transparent}
+.series-name:hover{border-color:var(--line)}
+.shape-sel{width:68px;flex:0 0 auto;padding:2px 2px;font-size:11px;background:#0e1728;border:1px solid var(--line);border-radius:4px;color:var(--sub);cursor:pointer}
+.shape-sel:hover{border-color:#3d557f}
+th.dash-col,td.dash-col{width:48px;min-width:48px;text-align:center;padding:0 2px}
+.dash-chk{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--dim);cursor:pointer;user-select:none}
+.dash-chk input{accent-color:#4d7ac0;cursor:pointer}
+/* 表格里的基准线行颜色块 */
+.band-chip{width:24px;height:20px;border-radius:4px;flex:0 0 auto;border:1px solid rgba(255,255,255,.12)}
+.eye{display:flex;align-items:center;cursor:pointer}
+.eye input{width:13px;height:13px;accent-color:var(--red);cursor:pointer}
+.series-del{border:none;background:transparent;color:var(--dim);padding:0 5px;font-size:14px;line-height:1;border-radius:4px}
+.series-del:hover{color:var(--red);background:rgba(240,75,76,.12)}
+
+/* 原始值单元格 */
+td.raw-cell{padding:0}
+.raw-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:100%}
+.raw-wrap input{width:100%;padding:7px 4px;background:transparent;border-color:transparent;text-align:center;color:var(--text)}
+.raw-wrap input:hover{border-color:var(--line)}
+.raw-wrap input:focus{border-color:#4d7ac0;background:#0e1728}
+.raw-wrap .raw-unit{position:absolute;right:5px;color:var(--dim);font-size:10.5px;pointer-events:none}
+.raw-wrap .score-hint{position:absolute;bottom:-1px;left:0;right:0;font-size:9.5px;color:var(--dim);display:none;justify-content:center;pointer-events:none}
+.raw-wrap:hover .score-hint{display:flex}
+td.raw-cell.missing .raw-wrap input{color:#5a6b85;font-style:italic}
+td.raw-cell.outside .raw-wrap input{color:#f5b942}
+.add-col{width:68px}
+.add-dim{width:100%;height:100%;border:none;background:transparent;color:var(--dim);font-size:18px;padding:6px 10px;border-radius:0}
+.add-dim:hover{color:var(--text);background:rgba(77,122,192,.15)}
+.hint{color:var(--dim);font-size:11.5px;margin:10px 2px 0;line-height:1.7}
+.hint b{color:var(--sub);font-weight:500}
+
+/* 全图统一标尺条 */
+.scale-global{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:9px;background:rgba(19,28,46,.55);font-size:11.5px;color:var(--sub)}
+.scale-global .gt{font-size:12px;color:#8fa6c8;font-weight:600;letter-spacing:.3px}
+.scale-global label{display:inline-flex;align-items:center;gap:5px}
+.scale-global select{padding:2px 4px;font-size:11.5px}
+.scale-global input.num{width:72px;text-align:right;padding:3px 6px}
+.scale-global input.unit{width:52px;text-align:center;padding:3px 6px}
+.scale-global-tip{color:var(--dim);font-size:10.5px;margin-left:auto}
+/* 档位阈值面板 */
+.band-editor{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 10px 10px;margin-bottom:8px;
+  border:1px solid var(--line);border-radius:8px;background:rgba(19,28,46,.55);
+}
+.band-title{font-size:11.5px;color:var(--dim);letter-spacing:.3px}
+.tx-item{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--sub);white-space:nowrap}
+.tx-panel{gap:8px}
+.tx-group{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);white-space:nowrap;font-size:11px;color:var(--sub)}
+.tx-group .gt{font-size:11px;color:#8fa6c8;font-weight:600;margin-right:2px}
+.tx-group .tx-unit{font-size:10.5px;color:var(--dim)}
+.tx-group.tx-export{border-color:#3c6ea8;background:rgba(60,110,168,.12)}
+.tx-chk{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--dim);cursor:pointer}
+.tx-chk input{accent-color:#4d7ac0;cursor:pointer}
+.tx-num{width:40px;text-align:center;padding:3px 4px}
+.tx-range{width:92px;accent-color:#4d7ac0;cursor:pointer}
+.tx-val{min-width:26px;color:#a9c0e0;font-size:10.5px}
+.tx-txt{width:150px;padding:3px 6px}
+.tx-item input[type=color]{width:24px;height:20px;padding:0;border:1px solid var(--line);border-radius:4px;background:transparent;cursor:pointer}
+.band-inputs{display:flex;flex-direction:column;gap:4px;margin-left:auto}
+.band-row{display:flex;align-items:center;gap:6px}
+.band-color{width:28px;height:20px;padding:0;border:1px solid var(--line);border-radius:4px;background:transparent;cursor:pointer}
+.band-dash{display:flex;align-items:center;gap:3px;font-size:10.5px;color:var(--dim);cursor:pointer;user-select:none}
+.band-dash input{accent-color:#4d7ac0;cursor:pointer}
+.band-fld{display:flex;align-items:center;gap:5px}
+.band-lbl{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;font-size:11px;font-weight:700;color:#0b1220;line-height:1}
+.band-in{width:62px;padding:2px 4px;font-size:12px;text-align:right}
+.band-reset{padding:3px 10px;font-size:11px}
+/* 表格里的基准线行 */
+.band-row-tr td{background:rgba(255,255,255,.022)}
+.band-name{font-size:12px;color:var(--sub);font-weight:500}
+.band-tag{margin-left:auto;font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:0 6px;line-height:16px}
+.band-cell input{color:#b9c6db}
+.band-name-input{width:96px;color:#c9d4e6}
+
+/* 预览区 */
+.view-head{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-bottom:4px;align-items:center}
+.view-head label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.view-head input{accent-color:var(--red)}
+.chart-title{width:100%;text-align:center;background:transparent;border:1px dashed transparent;border-radius:6px;color:var(--text);font-size:15px;font-weight:600;letter-spacing:.5px;padding:6px 8px;margin:0 0 4px}
+.chart-title::placeholder{color:var(--dim);font-weight:400}
+.chart-title:hover{border-color:var(--line);background:rgba(255,255,255,.02)}
+.chart-title:focus{border-color:#4d7ac0;background:#0e1728}
+.radar-box{width:100%;display:flex;justify-content:center}
+.radar-box svg{width:100%;max-width:500px;height:auto;overflow:visible}
+.radar-empty{color:var(--dim);text-align:center;padding:80px 0;font-size:13px}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.band-legend{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(19,28,46,.4)}
+.band-badge{display:flex;align-items:center;gap:5px;padding:2px 8px;border-radius:12px;font-size:10.5px;color:var(--sub);background:rgba(255,255,255,.03)}
+.band-badge i{width:8px;height:8px;border-radius:50%;display:block}
+.series-legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.leg{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:12px;transition:.15s}
+.leg:hover{border-color:#3d557f}
+.leg i{width:9px;height:9px;border-radius:50%;display:block}
+.leg.off{opacity:.38;text-decoration:line-through}
+
+/* 对话框 */
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:18px 20px;width:min(720px,92vw)}
+dialog::backdrop{background:rgba(5,10,20,.7)}
+dialog h3{margin:0 0 8px;font-size:14px;font-weight:600}
+dialog textarea{width:100%;height:190px;resize:vertical;font-family:Consolas,Menlo,monospace;font-size:12px}
+.dlg-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.dlg-tip{color:var(--dim);font-size:11.5px;margin:6px 0 0;line-height:1.7}
+.btn-primary{background:#1b3a66;border-color:#2f5c9c}
+.btn-primary:hover{background:#22487d}
+
+@media(max-width:1150px){main{flex-direction:column} .preview{position:static;flex:1 1 auto;width:100%} .table-wrap{max-height:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>多维雷达图编辑器 <small>原始值录入 · 自动归一 / 预设标尺</small></h1>
+  <div class="actions">
+    <div class="tbar-sub tbar-chart">
+      <span class="tbar-lbl">图表</span>
+      <select id="chartSel" title="切换图表，每套参数独立保存"></select>
+      <button id="btnNewChart" class="mini" title="新建一套空白雷达图，当前图表自动保留">＋新建</button>
+      <button id="btnCopyChart" class="mini" title="复制当前图表">复制</button>
+      <button id="btnRenameChart" class="mini" title="重命名当前图表">改名</button>
+      <button id="btnDelChart" class="mini" title="删除当前图表">删除</button>
+    </div>
+    <div class="tbar-sub">
+      <select id="presetDim"><option value="">预设维度…</option>
+        <option value="perf8">整车性能 8 维</option>
+        <option value="driving6">动态性能 6 维</option>
+        <option value="luxury7">豪华体验 7 维</option></select>
+      <select id="presetSeries"><option value="">预设系列…</option>
+        <option value="bench3">当前车型/中位数/最高值</option>
+        <option value="compare4">当前车型/竞品A/竞品B/标杆</option></select>
+    </div>
+    <button id="btnAddSeries">+ 系列</button>
+    <button id="btnAddDim">+ 维度</button>
+    <button id="btnApply" class="btn-primary" title="把表格当前所有输入（含标尺）写入并重绘">应用更改</button>
+    <button id="btnPaste">粘贴表格</button>
+    <button id="btnImport">导入</button>
+    <button id="btnJson">导出</button>
+    <button id="btnPng" title="导出 PNG 图片">PNG</button>
+    <button id="btnJpg" title="导出 JPG 图片">JPG</button>
+  </div>
+</header>
+
+<main>
+  <section class="editor">
+    <div class="scale-global">
+      <span class="gt">全图统一标尺</span>
+      <label>类型
+        <select id="gType" class="appearance-none">
+          <option value="fixed">预设标尺</option>
+          <option value="auto">自动归一</option>
+        </select>
+      </label>
+      <label>方向
+        <select id="gDir" class="appearance-none">
+          <option value="up">↑越大越好</option>
+          <option value="down">↓越小越好</option>
+        </select>
+      </label>
+      <label>基准
+        <input id="gLow" class="num appearance-none"> ~ <input id="gHigh" class="num appearance-none">
+      </label>
+      <label>单位 <input id="gUnit" class="unit appearance-none"></label>
+      <span class="scale-global-tip">一次设置，套用到全部维度</span>
+    </div>
+    <div class="table-wrap">
+      <table id="scoreTable"></table>
+    </div>
+    <p class="hint">
+      <b>两种录入方式</b>：<br>
+      ① 勾选右上「直接填评分(0–10)」——表格里直接填最终评分，雷达按 6–10 分展示（6=内圈，10=外圈）。<br>
+      ② 取消勾选——填原始值并按维度 ⚙ 配置基准区间（如 6~8）：<b>标尺区间就是雷达半径区间</b>，值 7 在 6~8 中正好落在 50% 圈；改完点顶部「应用更改」即重绘。
+    </p>
+  </section>
+
+  <aside class="preview">
+    <div class="view-head">
+      <label title="勾选后表格里直接填 0–10 评分，不用配标尺"><input type="checkbox" id="toggleScoreMode" checked> 直接填评分(0–10)</label>
+      <label><input type="checkbox" id="toggleBands"> 基准线(L/A/C/U)</label>
+      <label><input type="checkbox" id="toggleGrid" checked> 刻度环</label>
+      <label><input type="checkbox" id="toggleFill" checked> 面积填充</label>
+      <button id="btnTextCfg" class="band-reset" style="margin-left:auto">文字样式</button>
+    </div>
+    <div class="band-editor tx-panel" id="textEditor" style="display:none">
+      <div class="tx-group">
+        <span class="gt">标题</span>
+        <input id="txTitle" class="tx-txt" placeholder="图内标题（可留空）">
+        字号 <input id="txTitleSize" class="tx-num"><span class="tx-unit">px</span>
+        <input type="color" id="txTitleColor" title="标题颜色">
+        <label class="tx-chk"><input type="checkbox" id="txTitleShow">显示</label>
+      </div>
+      <div class="tx-group">
+        <span class="gt">维度名</span>
+        字号 <input id="txAxisSize" class="tx-num"><span class="tx-unit">px</span>
+        距离 <input type="range" id="txAxisDist" class="tx-range" min="100" max="160" step="2"><span class="tx-unit tx-val" id="txAxisDistVal">1.12</span>
+        <input type="color" id="txAxisColor" title="维度名颜色">
+      </div>
+      <div class="tx-group">
+        <span class="gt">刻度</span>
+        字号 <input id="txTickSize" class="tx-num"><span class="tx-unit">px</span>
+        <input type="color" id="txTickColor" title="刻度颜色">
+        <label class="tx-chk"><input type="checkbox" id="txTicks">显示</label>
+      </div>
+      <div class="tx-group">
+        <span class="gt">图例</span>
+        字号 <input id="txLegSize" class="tx-num"><span class="tx-unit">px</span>
+        <input type="color" id="txLegColor" title="图例文字颜色">
+      </div>
+      <div class="tx-group">
+        <span class="gt">底图</span>
+        <input type="color" id="txBg" title="图表背景色">
+        <button id="txWhite" class="band-reset">白底</button>
+        <button id="txDark" class="band-reset">深底</button>
+        <span class="gt" style="margin-left:6px">网格</span>
+        <input type="color" id="txGrid" title="网格线颜色">
+      </div>
+      <div class="tx-group tx-export">
+        <span class="gt">导出画板</span>
+        <span class="tx-unit">左右白边</span>
+        <input type="range" id="padLR" class="tx-range" min="0" max="80" step="2">
+        <span class="tx-unit tx-val" id="padLRVal">适中</span>
+        <span class="tx-unit" style="margin-left:10px">清晰度</span>
+        <input type="range" id="scaleRange" class="tx-range" min="1" max="6" step="1">
+        <span class="tx-unit tx-val" id="scaleVal">3×</span>
+        <span class="tx-unit" style="margin-left:8px;color:#6f86a8">（白边只影响导出图片留白，图形大小不变）</span>
+      </div>
+      <button id="txReset" class="band-reset" style="align-self:center">重置</button>
+    </div>
+    <div class="band-editor" id="bandEditor" style="display:none">
+      <span class="band-title">基准线（在表格底部编辑，可增删改名）</span>
+      <button id="btnAddBand" class="band-reset" title="添加一条基准线">+ 基准线</button>
+      <button id="resetBands" class="band-reset" title="恢复默认四条">重置</button>
+    </div>
+    <input id="chartTitle" class="chart-title" placeholder="点击在此输入图表标题" autocomplete="off">
+    <div id="radar" class="radar-box"></div>
+    <div id="legend" class="legend"></div>
+  </aside>
+</main>
+
+<dialog id="pasteDlg">
+  <h3>粘贴表格</h3>
+  <p class="dlg-tip">从 Excel 复制粘贴即可（制表符或 CSV）。首行为维度名，首列为系列名。<br>导入后可点每个维度的 ⚙ 齿轮配置标尺类型和基准。</p>
+  <textarea id="pasteArea" placeholder="系列	动力(s)	能耗(L/100km)	NVH(dB)	操稳(g)&#10;当前车型	7.5	6.2	62	0.85&#10;中位数	8.5	6.8	64	0.80&#10;最高值	6.5	5.5	58	1.00"></textarea>
+  <div class="dlg-actions">
+    <button id="pasteCancel">取消</button>
+    <button id="pasteOk" class="btn-primary">导入</button>
+  </div>
+</dialog>
+
+<input type="file" id="fileInput" accept=".csv,.json,.txt" hidden>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ 自绘确认弹窗（替换 window.confirm，避免 iframe/file:// 被拦截） ============ */
+function confirmModal(title, msg, okText, cancelText){
+  return new Promise(function(resolve){
+    okText = okText || '确定';
+    cancelText = cancelText || '取消';
+    var mask = document.createElement('div'); mask.className = 'modal-mask';
+    mask.innerHTML = '<div class="modal-box">'+
+      '<div class="modal-title">'+title+'</div>'+
+      '<div class="modal-body">'+msg+'</div>'+
+      '<div class="modal-actions">'+
+        '<button class="btn-cancel">'+cancelText+'</button>'+
+        '<button class="btn-ok">'+okText+'</button>'+
+      '</div></div>';
+    document.body.appendChild(mask);
+    var done = function(){ mask.remove(); };
+    mask.querySelector('.btn-ok').addEventListener('click', function(){ done(); resolve(true); });
+    mask.querySelector('.btn-cancel').addEventListener('click', function(){ done(); resolve(false); });
+    mask.addEventListener('click', function(ev){ if(ev.target === mask){ done(); resolve(false); } });
+    // 自动聚焦确定按钮（用户习惯）
+    setTimeout(function(){ var b = mask.querySelector('.btn-ok'); if(b) b.focus(); }, 30);
+  });
+}
+
+/* ============ 标尺定义 ============ */
+const DIM_DEFAULTS = {
+  '动力性能':   { dir:'down', low:2,  high:15,  unit:'s' },
+  '零百加速':   { dir:'down', low:2,  high:15,  unit:'s' },
+  '最高车速':   { dir:'up',   low:160, high:300, unit:'km/h' },
+  '制动距离':   { dir:'down', low:30, high:50,  unit:'m' },
+  '能耗经济':   { dir:'down', low:5,  high:15,  unit:'L/100km' },
+  '续航':       { dir:'up',   low:300, high:800, unit:'km' },
+  '纯电续航':   { dir:'up',   low:300, high:800, unit:'km' },
+  '综合续航':   { dir:'up',   low:500, high:1200, unit:'km' },
+  '补能':       { dir:'down', low:10, high:50,  unit:'min' },
+  '补能效率':   { dir:'down', low:10, high:50,  unit:'min' },
+  'NVH':        { dir:'down', low:45, high:75,  unit:'dB' },
+  '操稳稳定':   { dir:'up',   low:0.6, high:1.2, unit:'g' },
+  '空间尺寸':   { dir:'up',   low:2600, high:3400, unit:'mm' },
+  '轴距':       { dir:'up',   low:2600, high:3400, unit:'mm' },
+};
+/* 默认固定标尺类型（预设基准），用户可手动切换回 auto */
+function inferScale(name){
+  const k = name.trim();
+  let dir = 'up', low = 0, high = 100, unit = '';
+  for (const [kw, cfg] of Object.entries(DIM_DEFAULTS)){
+    if (k.includes(kw)){ dir = cfg.dir; low = cfg.low; high = cfg.high; unit = cfg.unit; break; }
+  }
+  return { type:'fixed', dir, low, high, unit };
+}
+
+const DIM_PRESETS = {
+  perf8:   ['动力性能','能耗经济','NVH','操稳稳定','制动距离','乘坐舒适','空间尺寸','智能座舱'],
+  driving6:['零百加速','最高车速','制动距离','转向响应','侧倾控制','轮胎抓地'],
+  luxury7:  ['质感','静谧性','平顺性','科技感','用料','舒适性','品牌力'],
+};
+const SERIES_PRESETS = {
+  bench3:[{ name:'当前车型', color:'#f04b4c' },{ name:'行业中位数', color:'#7e8ea8' },{ name:'最高值', color:'#d8b45a' }],
+  compare4:[{ name:'当前车型', color:'#f04b4c' },{ name:'竞品A', color:'#4da3ff' },{ name:'竞品B', color:'#37c88b' },{ name:'标杆', color:'#d8b45a' }],
+};
+const PALETTE = ['#2ea34a','#f2a11b','#e5382c','#2f7fd1','#8a56d6','#00a3a3','#d94f9a','#6c8a2f','#b05a2a','#3f7f5f','#8f6bd6','#c94a3a'];
+const STORE_KEY = 'radar_tool_v3';
+const BAND_KEYS = ['L','A','C','U'];
+const BAND_META = { L:{default:0.9}, A:{default:0.7}, C:{default:0.5}, U:{default:0.3} };
+
+const uid = () => 'k'+Math.random().toString(36).slice(2,9);
+const clamp = v => Math.max(0, Math.min(10, v));
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+/* 维度名折行：≤6 字一行，超过则两行，过长截断 */
+function wrapLabel(name){
+  let s = String(name || '').trim();
+  if (s.length <= 6) return [s];
+  if (s.length > 14) s = s.slice(0, 13) + '…';
+  return [s.slice(0, 6), s.slice(6)];
+}
+/* 粗略估算文字宽度：中文按 1 字宽，英文数字按 0.58 字宽 */
+function textWidth(str, fs){
+  let w = 0;
+  for (const ch of String(str)){
+    w += /[\u4e00-\u9fa5\uff00-\uffef]/.test(ch) ? fs : fs * 0.58;
+  }
+  return w;
+}
+/* 图例/数据点标记形状：可自由选择，白描边更清晰 */
+const SHAPE_CYCLE = ['tri','diamond','square'];
+const SHAPE_OPTS = [['none','无'],['square','正方形'],['tri','三角形'],['diamond','菱形'],['circle','圆形']];
+function shapeOptions(cur){
+  return SHAPE_OPTS.map(([v,l]) => '<option value="'+v+'"'+(cur===v?' selected':'')+'>'+l+'</option>').join('');
+}
+function markerSvg(x, y, shape, color, r, w){
+  r = r || 4.4; w = w || 1.4;
+  if (shape === 'none') return '';
+  if (shape === 'circle'){
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="#fff" stroke-width="'+w+'"/>';
+  }
+  if (shape === 'square'){
+    return '<rect x="'+(x-r*0.8)+'" y="'+(y-r*0.8)+'" width="'+(r*1.6)+'" height="'+(r*1.6)+'" fill="'+color+'" stroke="#fff" stroke-width="'+w+'"/>';
+  }
+  if (shape === 'diamond'){
+    return '<polygon points="'+x+','+(y-r)+' '+(x+r)+','+y+' '+x+','+(y+r)+' '+(x-r)+','+y+'" fill="'+color+'" stroke="#fff" stroke-width="'+w+'"/>';
+  }
+  /* 默认三角形 */
+  return '<polygon points="'+x+','+(y-r)+' '+(x-r)+','+(y+r*0.8)+' '+(x+r)+','+(y+r*0.8)+'" fill="'+color+'" stroke="#fff" stroke-width="'+w+'"/>';
+}
+
+/* 刻度数值格式化：按步长决定小数位，去掉多余的 0 */
+function fmtTick(v, step){
+  const dec = step >= 1 ? 0 : (step >= 0.1 ? 1 : 2);
+  let s = v.toFixed(dec);
+  if (dec > 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+
+/* composition flag：中文输入法合成期间暂停 input 事件处理，避免打断上屏 */
+let _composing = false;
+
+/* ============ 状态 ============ */
+function defaultState(){
+  const dims = DIM_PRESETS.perf8.map(name => ({ id:uid(), name, scale:inferScale(name), _scaleOn:true }));
+  const mk = (name, color, vals) => {
+    const raw = {}; dims.forEach((d,i) => { raw[d.id] = vals[i]; });
+    return { id:uid(), name, color, visible:true, dash:false, shape:SHAPE_CYCLE[curSeriesShapes++ % SHAPE_CYCLE.length], raw };
+  };
+  let curSeriesShapes = 0;
+  return {
+    dims,
+    series:[
+      mk('当前车型','#e5382c',[7.5,6.2,62,0.85,36,78,3000,80]),
+      mk('行业中位数','#f2a11b',[8.5,6.8,64,0.80,38,72,2800,70]),
+      mk('最高值','#2ea34a',[6.5,5.5,58,1.00,33,85,3200,95]),
+    ],
+    showBands:false, showGrid:true, showFill:false, showScore:false,
+    bands: defaultBands(),
+    text: defaultText(),
+    themeVer: 2,
+  };
+}
+/* 基准线数据：位置 r(0–1) + 颜色 + 虚实 */
+function defaultText(){
+  return {
+    title:'', titleShow:false, titleSize:16, titleColor:'#333333',
+    bg:'#ffffff', gridColor:'#9db8d8',
+    axisSize:13, axisColor:'#333333',
+    tickSize:10, tickColor:'#4a6fa5', showTicks:true,
+    legSize:11.5, legColor:'#333333',
+    axisDist:1.12,
+    padTop:14, padBottom:14, padLeft:8, padRight:8, exportScale:3,
+  };
+}
+function defaultBands(){
+  return {
+    L:{ name:'L', r:0.9, color:'#d8b45a', dash:false, shape:'tri',     visible:true, vals:{} },
+    A:{ name:'A', r:0.7, color:'#7e8ea8', dash:false, shape:'diamond', visible:true, vals:{} },
+    C:{ name:'C', r:0.5, color:'#7e8ea8', dash:false, shape:'square',  visible:true, vals:{} },
+    U:{ name:'U', r:0.3, color:'#e2574f', dash:true,  shape:'none',    visible:true, vals:{} },
+  };
+}
+function sanitizeBands(b){
+  const def = defaultBands();
+  const out = {};
+  if (!b || typeof b !== 'object') return { bands: def, ok: false };
+  const keys = Object.keys(b);
+  if (!keys.length) return { bands: def, ok: false };
+  keys.forEach((k, idx) => {
+    const src = b[k];
+    const fallback = def[k] || { name:k, r:0.5, color:PALETTE[idx % PALETTE.length], dash:false, shape:SHAPE_CYCLE[idx % SHAPE_CYCLE.length] };
+    let r, color, dash, vals, name, visible, shape;
+    if (src && typeof src === 'object'){
+      r = Number(src.r);
+      color = /^#[0-9a-fA-F]{6}$/.test(String(src.color||'')) ? String(src.color) : fallback.color;
+      dash = !!src.dash;
+      shape = typeof src.shape === 'string' ? src.shape : fallback.shape;
+      vals = (src.vals && (Array.isArray(src.vals) || typeof src.vals === 'object')) ? src.vals : {};
+      name = (typeof src.name === 'string' && src.name.trim()) ? src.name.trim() : (fallback.name || k);
+      visible = src.visible !== false;
+    } else {
+      /* 兼容旧格式：数字 */
+      r = Number(src);
+      color = fallback.color; dash = fallback.dash; vals = {}; name = fallback.name || k; visible = true;
+      shape = fallback.shape;
+    }
+    if (!isFinite(r) || r <= 0 || r >= 1) r = fallback.r;
+    out[k] = { name, r: Math.round(r*1000)/1000, color, dash, shape, visible, vals };
+  });
+  return { bands: out, ok: true };
+}
+/* 把基准线逐维度值对齐到当前维度（支持数组/对象两种历史结构） */
+function normalizeBandVals(){
+  Object.keys(state.bands).forEach(k => {
+    const b = state.bands[k];
+    const src = b.vals;
+    const vals = {};
+    if (Array.isArray(src)){
+      state.dims.forEach((d,i) => {
+        const v = Number(src[i]);
+        if (isFinite(v)) vals[d.id] = Math.max(0, Math.min(1, v));
+      });
+    } else if (src && typeof src === 'object'){
+      Object.keys(src).forEach(id => {
+        const v = Number(src[id]);
+        if (isFinite(v)) vals[id] = Math.max(0, Math.min(1, v));
+      });
+    }
+    state.dims.forEach(d => {
+      if (!(d.id in vals)) vals[d.id] = isFinite(Number(b.r)) ? Number(b.r) : 0.5;
+    });
+    b.vals = vals;
+  });
+}
+/* 维度增删后补齐/清理基准线值 */
+function ensureBandVals(){
+  Object.keys(state.bands).forEach(k => {
+    const b = state.bands[k];
+    if (!b.vals || typeof b.vals !== 'object') b.vals = {};
+    state.dims.forEach(d => {
+      if (!isFinite(Number(b.vals[d.id]))) b.vals[d.id] = isFinite(Number(b.r)) ? Number(b.r) : 0.5;
+    });
+    Object.keys(b.vals).forEach(id => {
+      if (!state.dims.some(d => d.id === id)) delete b.vals[id];
+    });
+  });
+}
+function bandsAsList(){ return Object.keys(state.bands).map(k => Object.assign({ key:k }, state.bands[k])).sort((a,b)=>a.r-b.r); }
+
+/* 原始值 → 0-10 实际评分 */
+function dimToScore(dim, raw, allSeries){
+  if (raw == null || raw === '' || isNaN(Number(raw))) return null;
+  const v = Number(raw);
+  /* 直填评分模式：输入值即 0–10 实际评分，不做标尺换算 */
+  if (state.mode === 'score') return clamp(v);
+  const { type, dir } = dim.scale;
+  let s;
+  if (type === 'fixed'){
+    const low = Number(dim.scale.low) || 0;
+    const high = Number(dim.scale.high) || (low+1);
+    const range = high - low || 1;
+    s = dir === 'up' ? (v - low)/range*10 : (high - v)/range*10;
+  } else {
+    const vs = allSeries
+      .map(se => se.raw && se.raw[dim.id])
+      .filter(x => x != null && x !== '' && !isNaN(Number(x)))
+      .map(Number);
+    if (!vs.length) return null;
+    const mn = Math.min(...vs), mx = Math.max(...vs);
+    if (mn === mx) s = 5;
+    else { const range = mx - mn; s = dir === 'up' ? (v - mn)/range*10 : (mx - v)/range*10; }
+  }
+  return clamp(s);
+}
+function dimIsOutside(dim, raw){
+  if (state.mode === 'score') return false;
+  const v = Number(raw); if (isNaN(v)) return false;
+  if (dim.scale.type !== 'fixed') return false;
+  return v < Number(dim.scale.low) || v > Number(dim.scale.high);
+}
+
+/* 原始值 → 雷达半径比 0..1（标尺模式下，标尺区间即半径区间：7 在 6~8 中=50%） */
+function dimToRatio(dim, raw, allSeries){
+  if (raw == null || raw === '' || isNaN(Number(raw))) return null;
+  const v = Number(raw);
+  const dir = dim.scale.dir;
+  let low = Number(dim.scale.low);
+  let high = Number(dim.scale.high);
+  /* 评分直填模式：仍然用统一标尺的 low~high 作为展示区间，不再硬编码 6~10 */
+  if (state.mode === 'score'){
+    if (!(isFinite(low) && isFinite(high) && high > low)){ low = 6; high = 10; }
+    const sc = Math.max(low, Math.min(high, v));
+    return Math.max(0, Math.min(1, (sc - low) / (high - low)));
+  }
+  if (dim.scale.type === 'fixed'){
+    const range = (isFinite(low) && isFinite(high) && high !== low) ? (high - low) : 1;
+    let t = (v - (isFinite(low) ? low : 0)) / range;
+    if (dir === 'down') t = 1 - t;
+    return Math.max(0, Math.min(1, t));
+  }
+  /* 自动归一：当前所有系列 min/max */
+  const vs = allSeries
+    .map(se => se.raw && se.raw[dim.id])
+    .filter(x => x != null && x !== '' && !isNaN(Number(x)))
+    .map(Number);
+  if (!vs.length) return null;
+  const mn = Math.min(...vs), mx = Math.max(...vs);
+  if (mn === mx) return 0.5;
+  let t = (v - mn) / (mx - mn);
+  if (dir === 'down') t = 1 - t;
+  return Math.max(0, Math.min(1, t));
+}
+
+/* ============ 初始化 ============ */
+let state;
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  state = raw ? JSON.parse(raw) : defaultState();
+} catch(e){ state = defaultState(); }
+if (!state || !Array.isArray(state.dims) || !Array.isArray(state.series)) state = defaultState();
+
+/* 版本迁移：每次升 CUR_VER 会重新跑 inferScale 重建所有维度标尺 */
+const CUR_VER = 5;
+if ((state.version || 0) < CUR_VER){
+  state.version = CUR_VER;
+  state.dims = state.dims.map(d => ({ id:d.id, name:d.name, scale:inferScale(d.name), _scaleOn:true }));
+}
+
+state.series = state.series.map((s, idx) => {
+  const t = s.raw ? s : (s.scores ? Object.assign({}, s, { raw: s.scores }) : Object.assign({}, s, { raw: {} }));
+  t.dash = !!t.dash;
+  if (!t.color) t.color = PALETTE[0];
+  /* 标记形状：旧数据按系列顺序分配，保证默认仍有形状区分 */
+  if (typeof t.shape !== 'string' || !['none','square','tri','diamond','circle'].includes(t.shape)){
+    t.shape = SHAPE_CYCLE[idx % SHAPE_CYCLE.length];
+  }
+  return t;
+});
+state.dims = state.dims.map(d => Object.assign({ _scaleOn:true }, d, { scale: (d.scale && d.scale.type) ? d.scale : inferScale(d.name) }));
+/* 默认直填 0–10 评分模式，避免误把评分当原始值沿用 0~100 标尺压到圆心 */
+state.mode = state.mode === 'scale' ? 'scale' : 'score';
+state.showBands = state.showBands === true;
+state.showGrid  = state.showGrid  !== false;
+state.showFill  = state.showFill  !== false;
+state.showScore = state.showScore === true;
+state.bands = sanitizeBands(state.bands || {}).bands;
+normalizeBandVals();
+state.text = Object.assign(defaultText(), state.text || {});
+['axisSize','tickSize','legSize'].forEach(k => {
+  const n = Number(state.text[k]);
+  state.text[k] = (isFinite(n) && n >= 6 && n <= 30) ? n : defaultText()[k];
+});
+['axisColor','tickColor','legColor','gridColor'].forEach(k => {
+  if (!/^#[0-9a-fA-F]{6}$/.test(String(state.text[k]||''))) state.text[k] = defaultText()[k];
+});
+if (state.text.bg && !/^#[0-9a-fA-F]{6}$/.test(String(state.text.bg))) state.text.bg = '';
+state.text.showTicks = state.text.showTicks !== false;
+state.text.titleShow = !!state.text.titleShow;
+{
+  const n = Number(state.text.titleSize);
+  state.text.titleSize = (isFinite(n) && n >= 6 && n <= 40) ? n : 16;
+}
+if (!/^#[0-9a-fA-F]{6}$/.test(String(state.text.titleColor || ''))) state.text.titleColor = '#333333';
+{
+  const s = Number(state.text.exportScale);
+  state.text.exportScale = (isFinite(s) && s >= 1 && s <= 6) ? s : 3;
+}
+{
+  const ad = Number(state.text.axisDist);
+  state.text.axisDist = (isFinite(ad) && ad >= 1.0 && ad <= 1.8) ? ad : 1.12;
+}
+
+/* 主题升级：一次性切到白底蓝虚线风格 */
+if (state.themeVer !== 2){
+  state.text.bg = '#ffffff';
+  state.text.gridColor = '#9db8d8';
+  state.text.axisColor = '#333333';
+  state.text.axisSize = 13;
+  state.text.tickColor = '#4a6fa5';
+  state.text.tickSize = 10;
+  state.text.legColor = '#333333';
+  state.text.legSize = 11.5;
+  state.showFill = false;
+  state.themeVer = 2;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+}
+/* 导出留白改为上/下/左/右四边独立，旧单一值一次性迁移 */
+{
+  const legacy = Number(state.text.exportPad);
+  const fallback = (isFinite(legacy) && legacy >= 0 && legacy <= 200) ? legacy : 20;
+  ['padTop','padBottom','padLeft','padRight'].forEach(k => {
+    const v = Number(state.text[k]);
+    if (!isFinite(v) || v < 0 || v > 200) state.text[k] = fallback;
+  });
+  if (state.padVer !== 7){
+    /* 右侧不再留白：图例右侧紧贴画布边缘 */
+    state.text.padTop = 14; state.text.padBottom = 14;
+    state.text.padLeft = 8; state.text.padRight = 0;
+    state.padVer = 7;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+}
+
+/* ============ 多图表（工作簿）：每套雷达图独立保存 ============ */
+const WS_KEY = 'radar_tool_charts_v1';
+let ws = null;
+const _clone = o => JSON.parse(JSON.stringify(o));
+const _chartId = () => 'c' + Math.random().toString(36).slice(2, 9);
+
+function persistWorkspace(){
+  if (!ws || !Array.isArray(ws.charts)) return;
+  const act = ws.charts.find(c => c.id === ws.activeId);
+  if (act){ act.data = _clone(state); if (!act.name) act.name = '图表'; }
+  try { localStorage.setItem(WS_KEY, JSON.stringify(ws)); } catch(e){}
+}
+function refreshChartSelect(){
+  const sel = document.getElementById('chartSel');
+  if (!sel || !ws) return;
+  sel.innerHTML = ws.charts.map(c => '<option value="'+c.id+'"'+(c.id===ws.activeId?' selected':'')+'>'+esc(c.name||'图表')+'</option>').join('');
+  sel.value = ws.activeId;
+}
+/* ===== 全图统一标尺 ===== */
+function commonScale(){
+  const ds = state.dims || [];
+  if (!ds.length) return null;
+  const s0 = ds[0].scale || {};
+  const same = ds.every(d => {
+    const s = d.scale || {};
+    return (s.type||'auto')===(s0.type||'auto') && Number(s.low)===Number(s0.low) && Number(s.high)===Number(s0.high)
+      && (s.unit||'')===(s0.unit||'') && (s.dir||'up')===(s0.dir||'up');
+  });
+  return same ? { type:(s0.type||'auto'), low:s0.low, high:s0.high, unit:(s0.unit||''), dir:(s0.dir||'up') } : null;
+}
+function syncGlobalScale(){
+  const t = document.getElementById('gType'); if (!t) return;
+  const g = commonScale();
+  t.value = g ? (g.type === 'fixed' ? 'fixed' : 'auto') : '';
+  document.getElementById('gDir').value = g ? (g.dir === 'down' ? 'down' : 'up') : '';
+  document.getElementById('gLow').value  = (g && g.low  != null) ? g.low  : '';
+  document.getElementById('gHigh').value = (g && g.high != null) ? g.high : '';
+  document.getElementById('gUnit').value = g ? (g.unit || '') : '';
+}
+function applyGlobalScale(){
+  const t = document.getElementById('gType').value || 'fixed';
+  const dir = document.getElementById('gDir').value || 'up';
+  const loRaw = document.getElementById('gLow').value;
+  const hiRaw = document.getElementById('gHigh').value;
+  const unit = document.getElementById('gUnit').value;
+  const prev = commonScale() || { low:0, high:100 };
+  const lo = Number(loRaw), hi = Number(hiRaw);
+  const low  = (String(loRaw).trim() !== '' && isFinite(lo)) ? lo : (isFinite(prev.low)  ? prev.low  : 0);
+  const high = (String(hiRaw).trim() !== '' && isFinite(hi)) ? hi : (isFinite(prev.high) ? prev.high : 100);
+  state.dims.forEach(d => { d.scale = { type:t, dir, low, high, unit }; });
+  renderTable(); renderRadar(); save(); syncGlobalScale();
+}
+['gType','gDir','gLow','gHigh','gUnit'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', applyGlobalScale);
+});
+/* 预置「低温续航达成率」示例图表（仅首次生成，原图表保留） */
+function seedSampleChart(){
+  const names = ['mmm（实测）','mmm（修正后）','竞品1','竞品2','竞品3','竞品4'];
+  const vals  = [22.1, 30.2, 42.4, 35.1, 40.5, 28.8];
+  const dims = names.map((n,i) => ({ id:'lc'+(i+1), name:n, scale:{ type:'fixed', low:20, high:40, dir:'up', unit:'%' }, _scaleOn:false }));
+  const raw = {}; dims.forEach((d,i) => { raw[d.id] = vals[i]; });
+  const bvals = {}; dims.forEach(d => { bvals[d.id] = Math.round(((30.1 - 20) / 20) * 10000) / 10000; }); /* 中位数 30.1% */
+  return {
+    version:5, mode:'scale', themeVer:2, padVer:7, dims,
+    series:[ { id:_chartId(), name:'低温续航达成率', color:'#4a86d8', visible:true, dash:false, shape:'circle', raw } ],
+    showBands:true, showGrid:true, showFill:true, showScore:false,
+    bands:{ med:{ name:'中位数30.1%', r:0.5, color:'#9aa8bd', dash:true, shape:'none', visible:true, vals:bvals } },
+    text: Object.assign(defaultText(), { title:'低温续航达成率对比', titleShow:true, bg:'#ffffff', showTicks:true, axisDist:1.12 }),
+  };
+}
+(function initWorkspace(){
+  let parsed = null;
+  try { const raw = localStorage.getItem(WS_KEY); if (raw) parsed = JSON.parse(raw); } catch(e){}
+  if (parsed && Array.isArray(parsed.charts) && parsed.charts.length){
+    ws = parsed;
+    if (!ws.charts.some(c => c.id === ws.activeId)) ws.activeId = ws.charts[0].id;
+    const act = ws.charts.find(c => c.id === ws.activeId);
+    if (act && act.data) state = _clone(act.data);
+  } else {
+    const id = _chartId();
+    const nm = String((state.text && state.text.title) || '').trim() || '图表1';
+    ws = { activeId:id, seeded:false, charts:[ { id, name:nm, data:_clone(state) } ] };
+  }
+  if (!ws.seeded){
+    ws.seeded = true;
+    const sid = _chartId();
+    ws.charts.push({ id:sid, name:'低温续航达成率', data:seedSampleChart() });
+    ws.activeId = sid;
+    const act = ws.charts.find(c => c.id === sid);
+    if (act && act.data) state = _clone(act.data);
+  }
+  persistWorkspace();
+})();
+
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} persistWorkspace(); };
+
+/* ============ 渲染：表格 ============ */
+const table  = document.getElementById('scoreTable');
+const radar  = document.getElementById('radar');
+const legend = document.getElementById('legend');
+
+/* 焦点守卫：renderTable 前记住当前聚焦 input 的值和光标位置，重建后精准恢复 */
+let _savedFocus = null;
+function saveFocus(){
+  const el = document.activeElement;
+  if (el && (el.dataset.dimname || el.classList.contains('raw') || el.dataset.plow || el.dataset.phigh || el.dataset.punit)){
+    _savedFocus = { el, id: el.id || el.dataset.dimname || el.dataset.seriesname || el.dataset.rawser || '', value: el.value, start: el.selectionStart||0, end: el.selectionEnd||0 };
+  } else _savedFocus = null;
+}
+function restoreFocus(){
+  if (!_savedFocus) return;
+  const { value, start, end } = _savedFocus;
+  const id = _savedFocus.el && (_savedFocus.el.id || _savedFocus.el.dataset.dimname || _savedFocus.el.dataset.seriesname || _savedFocus.el.dataset.rawser);
+  if (!id) return;
+  const selector = _savedFocus.el && _savedFocus.el.classList.contains('raw')
+    ? 'input.raw[data-rawser="'+_savedFocus.el.dataset.rawser+'"][data-rawdim="'+_savedFocus.el.dataset.rawdim+'"]'
+    : _savedFocus.el && _savedFocus.el.dataset.dimname
+    ? 'input[data-dimname="'+_savedFocus.el.dataset.dimname+'"]'
+    : _savedFocus.el && _savedFocus.el.dataset.seriesname
+    ? 'input[data-seriesname="'+_savedFocus.el.dataset.seriesname+'"]'
+    : _savedFocus.el && _savedFocus.el.dataset.plow
+    ? 'input[data-plow="'+_savedFocus.el.dataset.plow+'"]'
+    : _savedFocus.el && _savedFocus.el.dataset.phigh
+    ? 'input[data-phigh="'+_savedFocus.el.dataset.phigh+'"]'
+    : _savedFocus.el && _savedFocus.el.dataset.punit
+    ? 'input[data-punit="'+_savedFocus.el.dataset.punit+'"]'
+    : null;
+  if (!selector) return;
+  const el = table.querySelector(selector);
+  if (!el) return;
+  el.focus();
+  /* 关键：用用户刚刚输入的值覆盖 renderTable 生成的 value（防任何缓存/异步导致的 state 滞后） */
+  if (value !== undefined && value !== null && value !== ''){
+    el.value = value;
+    try { el.setSelectionRange(start, end); } catch(e){}
+  }
+}
+
+function renderTable(){
+  saveFocus();
+  ensureBandVals();
+  const _wrap = document.querySelector('.table-wrap');
+  const _scLeft = _wrap ? _wrap.scrollLeft : 0;
+  let h = '<thead><tr><th class="series-col">系列</th>';
+  state.dims.forEach(d => {
+    h += '<th class="dim-th">'
+       + '<div class="dim-head">'
+       + '<input class="dim-name appearance-none" data-dimname="'+d.id+'" value="'+esc(d.name)+'">'
+       + '<button class="dim-del" data-dimdel="'+d.id+'" title="删除">×</button>'
+       + '</div>'
+       + '</th>';
+  });
+  h += '<th class="add-col"><button class="add-dim" data-adddim title="添加维度">＋</button></th></tr></thead><tbody>';
+
+  state.series.forEach(s => {
+    h += '<tr data-series="'+s.id+'"><td class="series-col"><div class="series-cell">'
+       + '<input type="color" class="series-color" data-seriescolor="'+s.id+'" value="'+s.color+'" title="线条颜色">'
+       + '<label class="dash-chk" title="虚线"><input type="checkbox" data-seriesdash="'+s.id+'"'
+       + (s.dash?' checked':'')+'>虚</label>'
+       + '<select class="shape-sel appearance-none" data-seriesshape="'+s.id+'" title="标记形状">'+shapeOptions(s.shape)+'</select>'
+       + '<input class="series-name appearance-none" data-seriesname="'+s.id+'" value="'+esc(s.name)+'">'
+       + '<label class="eye"><input type="checkbox" class="series-vis" data-seriesvis="'+s.id+'"'+(s.visible?' checked':'')+'></label>'
+       + '<button class="series-del" data-seriesdel="'+s.id+'" title="删除">×</button></div></td>';
+    state.dims.forEach(d => {
+      const raw = s.raw ? s.raw[d.id] : '';
+      const sc = dimToScore(d, raw, state.series);
+      const rt = dimToRatio(d, raw, state.series);
+      const missing = (raw==null||raw==='');
+      const outside = dimIsOutside(d, raw);
+      const cls = ['raw-cell'];
+      if (missing) cls.push('missing'); else if (outside) cls.push('outside');
+      const hintTxt = state.mode === 'scale' && rt != null ? '→ 标尺 '+(rt*100).toFixed(0)+'%'
+                    : (state.mode === 'score' && sc != null ? '→ '+sc.toFixed(1)+'分' : '');
+      h += '<td class="'+cls.join(' ')+'"><div class="raw-wrap">'
+         + '<input class="raw appearance-none" data-rawser="'+s.id+'" data-rawdim="'+d.id+'" value="'+(missing?'':esc(raw))+'">'
+         + '<span class="score-hint">'+hintTxt+'</span>'
+         + '</div></td>';
+    });
+    h += '<td></td></tr>';
+  });
+
+  /* 基准线行：与系列行同构，可改名/改色/改虚实/删除，每个维度单独填 0–1 占比 */
+  Object.keys(state.bands).forEach(k => {
+    const b = state.bands[k];
+    h += '<tr class="band-row-tr"><td class="series-col"><div class="series-cell">'
+       + '<input type="color" class="series-color" data-bandcolor="'+k+'" value="'+b.color+'" title="线条颜色">'
+       + '<label class="dash-chk" title="虚线"><input type="checkbox" data-banddash="'+k+'"'
+       + (b.dash?' checked':'')+'>虚</label>'
+       + '<select class="shape-sel appearance-none" data-bandshape="'+k+'" title="标记形状">'+shapeOptions(b.shape)+'</select>'
+       + '<input class="series-name band-name-input appearance-none" data-bandname="'+k+'" value="'+esc(b.name||k)+'">'
+       + '<label class="eye" title="显示/隐藏"><input type="checkbox" data-bandvis="'+k+'"'
+       + (b.visible!==false?' checked':'')+'></label>'
+       + '<span class="band-tag">基准</span>'
+       + '<button class="series-del" data-banddel="'+k+'" title="删除">×</button></div></td>';
+    state.dims.forEach(d => {
+      const v = isFinite(Number(b.vals[d.id])) ? Number(b.vals[d.id]) : (isFinite(Number(b.r)) ? Number(b.r) : 0.5);
+      h += '<td class="raw-cell band-cell"><div class="raw-wrap">'
+         + '<input class="bandval appearance-none" data-bandval="'+k+'" data-banddim="'+d.id+'" value="'+v+'">'
+         + '</div></td>';
+    });
+    h += '<td></td></tr>';
+  });
+
+  h += '</tbody>';
+  table.innerHTML = h;
+  /* 保持横向滚动位置，避免重绘后表格跳回最左、看不到右侧新增维度 */
+  if (_wrap) _wrap.scrollLeft = _scLeft;
+  bindAllBlurs();
+  restoreFocus();
+}
+
+/* ============ 渲染：雷达 ============ */
+function renderRadar(){
+  const dims = state.dims;
+  const N = dims.length;
+  const visibleSeries = state.series.filter(s => s.visible);
+  if (N < 3){ radar.innerHTML = '<div class="radar-empty">至少需要 3 个维度</div>'; renderLegend(); return; }
+  if (!state.series.some(s => s.raw && dims.some(d => s.raw[d.id]!=null && s.raw[d.id]!==''))){
+    radar.innerHTML = '<div class="radar-empty">录入评分后在此预览</div>'; renderLegend(); return;
+  }
+  if (!visibleSeries.length){ radar.innerHTML = '<div class="radar-empty">所有系列已隐藏</div>'; renderLegend(); return; }
+
+  const H=540, cx=280, cy=270, R=184;
+  let W=560;
+  const ang = i => -Math.PI/2 + i*2*Math.PI/N;
+  const pt  = (i, ratio) => [cx + R*ratio*Math.cos(ang(i)), cy + R*ratio*Math.sin(ang(i))];
+  const f1 = x => x.toFixed(1);
+  const ringPts = r => dims.map((_,i) => pt(i,r).map(f1).join(',')).join(' ');
+
+  let svg = '';
+  /* 图内标题 */
+  if (state.text.titleShow && String(state.text.title||'').trim()){
+    const _tSize = Number(state.text.titleSize) || (state.text.axisSize + 3);
+    const _tColor = state.text.titleColor || state.text.axisColor;
+    const _tY = _tSize + 8;
+    svg += '<text x="'+cx+'" y="'+f1(_tY)+'" fill="'+_tColor+'" font-size="'+_tSize+'" font-weight="600" text-anchor="middle">'+esc(state.text.title)+'</text>';
+  }
+  if (state.showGrid){
+    /* 无论评分模式 / 标尺模式：每格 = 标尺区间的 10%，共 10 格
+       若所有维度共用同一基准区间，刻度直接标实际数值（6~8 → 每格 0.2） */
+    const fixedDims = dims.filter(d => d.scale && isFinite(Number(d.scale.low)) && isFinite(Number(d.scale.high)) && Number(d.scale.high) !== Number(d.scale.low));
+    let ref = null;
+    if (fixedDims.length){
+      const l0 = Number(fixedDims[0].scale.low), h0 = Number(fixedDims[0].scale.high);
+      const same = fixedDims.every(d => Number(d.scale.low) === l0 && Number(d.scale.high) === h0);
+      if (same) ref = { low: l0, high: h0, dir: fixedDims[0].scale.dir };
+    }
+    for (let k=0; k<=10; k++){
+      const ratio = k/10;
+      svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+f1(R*ratio)+'" fill="none" stroke="'+state.text.gridColor+'" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 4"/>';
+      let label;
+      if (ref){
+        const inner = ref.dir === 'down' ? ref.high : ref.low;
+        const outer = ref.dir === 'down' ? ref.low  : ref.high;
+        const step = Math.abs(outer - inner) / 10;
+        const v = inner + (outer - inner) * ratio;
+        label = fmtTick(v, step);
+      } else {
+        label = (k*10) + '%';
+      }
+      const labelY = cy - R*ratio + (ratio===0 ? 18 : 12);
+      if (state.text.showTicks){
+        svg += '<text x="'+cx+'" y="'+labelY+'" fill="'+state.text.tickColor+'" font-size="'+state.text.tickSize+'" text-anchor="middle">'+label+'</text>';
+      }
+    }
+  }
+  svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+f1(R)+'" fill="none" stroke="'+state.text.gridColor+'" stroke-width="1.6"/>';
+
+  if (state.showBands){
+    bandsAsList().forEach(b => {
+      if (b.visible === false) return;
+      /* 逐维度取基准线值，形成任意形状；缺失时回落到统一比例 b.r */
+      const pts = dims.map((d,i) => {
+        let v = Number(b.vals ? b.vals[d.id] : NaN);
+        if (!isFinite(v)) v = isFinite(Number(b.r)) ? Number(b.r) : 0.5;
+        v = Math.max(0.02, Math.min(1, v));
+        return pt(i, v).map(f1).join(',');
+      }).join(' ');
+      svg += '<polygon points="'+pts+'" fill="none" stroke="'+b.color+'" stroke-width="1.6"'
+           + (b.dash ? ' stroke-dasharray="5 4"' : '') + '/>';
+    });
+  }
+  const _axisDist = Number(state.text.axisDist) || 1.12;
+  dims.forEach((d,i) => {
+    const [x1,y1] = pt(i,1);
+    const [nx,ny] = pt(i,_axisDist);
+    const anchor = Math.abs(nx-cx)<12 ? 'middle' : (nx>cx ? 'start' : 'end');
+    const fs = N>9 ? Math.max(9,state.text.axisSize-2) : state.text.axisSize;
+    svg += '<line x1="'+cx+'" y1="'+cy+'" x2="'+f1(x1)+'" y2="'+f1(y1)+'" stroke="'+state.text.gridColor+'" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="4 4"/>';
+    /* 单行标签，贴近所属轴端 */
+    svg += '<text x="'+f1(nx)+'" y="'+f1(ny+4)+'" fill="'+state.text.axisColor+'" font-size="'+fs+'" font-weight="600" text-anchor="'+anchor+'">'+esc(d.name)+'</text>';
+  });
+
+  visibleSeries.forEach(s => {
+    const coords = dims.map((d,i) => {
+      const raw = s.raw ? s.raw[d.id] : '';
+      const rrRaw = dimToRatio(d, raw, state.series);
+      if (rrRaw == null) return null;
+      const rr = Math.max(0.03, rrRaw);
+      const [x,y] = pt(i, rr);
+      return { x, y, ratio: rrRaw, raw, d };
+    });
+    const firstNull = coords.findIndex(p => !p);
+    let path = '';
+    if (firstNull === -1) path = 'M' + coords.map(p => f1(p.x)+' '+f1(p.y)).join('L') + 'Z';
+    else {
+      for (let k=0; k<N; k++){
+        const i = (firstNull+k)%N;
+        const p = coords[i]; if (!p) continue;
+        const prev = (i+N-1)%N;
+        path += (coords[prev]?'L':'M') + f1(p.x)+' '+f1(p.y)+' ';
+      }
+    }
+    if (path) svg += '<path d="'+path.trim()+'" fill="'+s.color+'" fill-opacity="'+(state.showFill?0.10:0)+'"'
+      + ' stroke="'+s.color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
+      + (s.dash ? ' stroke-dasharray="8 5"' : '') + '/>';
+    coords.forEach(p => {
+      if (!p) return;
+      const unit = p.d.scale.unit || '';
+      const tip = state.mode === 'score'
+        ? '\n评分：'+Number(p.raw).toFixed(1)+' 分（展示区间 6–10）'
+        : '\n标尺位置：'+(p.ratio*100).toFixed(0)+'%（'+(p.d.scale.type==='fixed'?('基准 '+p.d.scale.low+' ~ '+p.d.scale.high):'按当前系列自动归一')+'）';
+      svg += '<g><title>'+esc(s.name)+' · '+esc(p.d.name)+'\n数值：'+p.raw+(unit?(' '+unit):'')+tip+'</title>'
+        + markerSvg(p.x, p.y, s.shape, s.color) + '</g>';
+    });
+  });
+
+  /* 右上角线条标注（图内图例） */
+  const legItems = [];
+  state.series.forEach(s => {
+    if (s.visible === false) return;
+    legItems.push({ name:s.name || '未命名', color:s.color, dash:s.dash, shape:s.shape });
+  });
+  if (state.showBands){
+    bandsAsList().forEach(b => {
+      if (b.visible === false) return;
+      legItems.push({ name:b.name || b.key, color:b.color, dash:b.dash, shape:b.shape });
+    });
+  }
+  if (legItems.length){
+    /* 与最右侧维度标签左边缘对齐 */
+    let alignX = null;
+    dims.forEach((_, i) => {
+      const [nx] = pt(i, _axisDist);
+      if (Math.abs(nx - cx) >= 12 && nx > cx) alignX = (alignX == null) ? nx : Math.max(alignX, nx);
+    });
+    const lx = alignX != null ? alignX : cx + R * 1.1;
+    /* 图例线段/标记随文字大小同步缩放，底框宽度按实际文字宽度紧贴 */
+    const fs = state.text.legSize;
+    const rowH = Math.max(14, Math.round(fs * 1.55));
+    const lineLen = Math.round(fs * 1.9);
+    const sw = Math.max(1.8, fs * 0.22);
+    const mr = Math.max(2.6, fs * 0.38);
+    let maxTextW = 0;
+    legItems.forEach(it => {
+      let nm = String(it.name);
+      if (nm.length > 11) nm = nm.slice(0, 10) + '…';
+      maxTextW = Math.max(maxTextW, textWidth(nm, fs));
+    });
+    const boxW = Math.ceil(lineLen + 6 + maxTextW + 6);
+    W = Math.max(W, lx + boxW + 2);
+    const ly = 26;
+    const boxH = legItems.length * rowH + 8;
+    svg += '<rect x="'+(lx-8)+'" y="'+(ly-11)+'" width="'+boxW+'" height="'+boxH+'" rx="6"'
+         + ' fill="'+(state.text.bg || '#0b1220')+'" fill-opacity="0.92"/>';
+    legItems.forEach((it, i) => {
+      const y = ly + i*rowH;
+      let nm = String(it.name);
+      if (nm.length > 11) nm = nm.slice(0, 10) + '…';
+      svg += '<line x1="'+lx+'" y1="'+y+'" x2="'+(lx+lineLen)+'" y2="'+y+'" stroke="'+it.color+'"'
+           + ' stroke-width="'+f1(sw)+'" stroke-linecap="round"'+(it.dash ? ' stroke-dasharray="6 4"' : '')+'/>';
+      svg += markerSvg(lx + lineLen/2, y, it.shape, it.color, mr, Math.max(1.2, mr*0.32));
+      svg += '<text x="'+(lx+lineLen+6)+'" y="'+(y+fs*0.33)+'" fill="'+state.text.legColor+'" font-size="'+fs+'">'+esc(nm)+'</text>';
+    });
+  }
+
+  radar.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'
+    + '<rect id="bgRect" x="0" y="0" width="'+W+'" height="'+H+'" fill="'+(state.text.bg || 'none')+'"/>'
+    + '<g id="plotRoot">' + svg + '</g></svg>';
+  /* 白底由 SVG 内部的背景矩形提供，画板紧贴图形，四周留白 = 导出边距 */
+  radar.style.background = 'transparent';
+  try {
+    const svgNode = radar.querySelector('svg');
+    const g = svgNode && svgNode.querySelector('#plotRoot');
+    if (g){
+      const bb = g.getBBox();
+      if (bb && bb.width > 0 && bb.height > 0){
+        const pt_ = isFinite(Number(state.text.padTop)) ? Number(state.text.padTop) : 20;
+        const pb_ = isFinite(Number(state.text.padBottom)) ? Number(state.text.padBottom) : 20;
+        const pl_ = isFinite(Number(state.text.padLeft)) ? Number(state.text.padLeft) : 20;
+        const pr_ = isFinite(Number(state.text.padRight)) ? Number(state.text.padRight) : 20;
+        const vx = bb.x-pl_, vy = bb.y-pt_, vw = bb.width+pl_+pr_, vh = bb.height+pt_+pb_;
+        svgNode.setAttribute('viewBox', vx.toFixed(1)+' '+vy.toFixed(1)+' '+vw.toFixed(1)+' '+vh.toFixed(1));
+        const bgR = svgNode.querySelector('#bgRect');
+        if (bgR){
+          bgR.setAttribute('x', vx.toFixed(1));
+          bgR.setAttribute('y', vy.toFixed(1));
+          bgR.setAttribute('width', vw.toFixed(1));
+          bgR.setAttribute('height', vh.toFixed(1));
+        }
+      }
+    }
+  } catch(_) {}
+}
+
+function renderLegend(){
+  const bandBadges = state.showBands
+    ? '<div class="band-legend">'+bandsAsList().map(b =>
+        '<span class="band-badge" style="'+(b.visible===false?'opacity:.35;':'')+'" title="基准线">'
+        + '<i style="background:'+b.color+'"></i>' + esc(b.name||b.key) + '</span>'
+      ).join('')+'</div>'
+    : '';
+  const seriesLeg = state.series.length
+    ? '<div class="series-legend">'+state.series.map(s =>
+        '<div class="leg'+(s.visible?'':' off')+'" data-leg="'+s.id+'"><i style="background:'+s.color+'"></i>'+esc(s.name||'未命名')+'</div>'
+      ).join('')+'</div>'
+    : '';
+  legend.innerHTML = bandBadges + seriesLeg;
+}
+
+/* ============ 核心：输入事件处理 ============
+   铁律：input/compositionend 事件里只改 state，绝对不调任何 DOM 更新（renderRadar / renderTable / save）
+   刷新统一放在 blur / change 里，输入过程 DOM 零变化，焦点绝不丢失。 */
+
+/* compositionstart/end 保护中文输入法合成
+   compositionend 后浏览器可能延迟一帧才把完整合成结果填入 el.value，
+   所以等一帧再恢复 composing 标志，确保 handleInput 读到最终值。 */
+document.addEventListener('compositionstart', () => { _composing = true; });
+document.addEventListener('compositionend',   e => {
+  /* 让浏览器先把合成结果写入 el.value，再允许 input 事件处理 */
+  requestAnimationFrame(() => {
+    _composing = false;
+    /* 手动补一次：有些浏览器 compositionend 后不再触发 input，这里兜底 */
+    if (e.target) handleInput(e.target);
+  });
+});
+
+/* 是否存在"脏"的 state 改变，等待 blur 后统一刷新 */
+let _dirty = false;
+let _flushScheduled = false;
+let _needTable = false;
+function markDirty(){ _dirty = true; }
+function flushUI(){
+  if (!_dirty || _flushScheduled) return;
+  _flushScheduled = true;
+  requestAnimationFrame(() => {
+    _flushScheduled = false;
+    if (!_dirty) return;
+    _dirty = false;
+    if (_needTable){ _needTable = false; renderTable(); }
+    renderRadar();
+    try { save(); } catch(e){}
+  });
+}
+
+/* 模式切换：只改状态和勾选框，不重建表格（避免打断输入） */
+function setMode(m){
+  const target = (m === 'scale') ? 'scale' : 'score';
+  if (state.mode !== target) _needTable = true;
+  state.mode = target;
+  const cb = document.getElementById('toggleScoreMode');
+  if (cb) cb.checked = (state.mode === 'score');
+}
+
+/* input 事件：只改 state，不碰 DOM */
+function handleInput(el){
+  if (!el) return;
+  if (el.dataset.dimname){
+    const d = state.dims.find(x => x.id === el.dataset.dimname);
+    if (d && d.name !== el.value){ d.name = el.value; markDirty(); }
+    return;
+  }
+  if (el.dataset.seriesname){
+    const s = state.series.find(x => x.id === el.dataset.seriesname);
+    if (s && s.name !== el.value){ s.name = el.value; markDirty(); }
+    return;
+  }
+  /* 系列线条颜色 */
+  if (el.dataset.seriescolor){
+    const s = state.series.find(x => x.id === el.dataset.seriescolor);
+    if (s){ s.color = el.value; renderRadar(); renderLegend(); save(); }
+    return;
+  }
+  /* 系列虚实 */
+  if (el.dataset.seriesdash){
+    const s = state.series.find(x => x.id === el.dataset.seriesdash);
+    if (s){ s.dash = el.checked; renderRadar(); save(); }
+    return;
+  }
+  /* 系列标记形状 */
+  if (el.dataset.seriesshape){
+    const s = state.series.find(x => x.id === el.dataset.seriesshape);
+    if (s){ s.shape = el.value; renderRadar(); save(); }
+    return;
+  }
+  if (el.dataset.bandval){
+    const k = el.dataset.bandval;
+    const raw = el.value.trim();
+    if (raw === '' || raw === '.' || raw === '0.') return;
+    const n = Number(raw);
+    if (!isFinite(n)) return;
+    const v = Math.max(0, Math.min(1, n));
+    const b = state.bands[k];
+    if (!b.vals) b.vals = {};
+    if (Number(b.vals[el.dataset.banddim]) !== v){ b.vals[el.dataset.banddim] = v; markDirty(); }
+    return;
+  }
+  /* 基准线改名 / 改色 / 改虚实 */
+  if (el.dataset.bandname){
+    const b = state.bands[el.dataset.bandname];
+    if (b && b.name !== el.value){ b.name = el.value; markDirty(); }
+    return;
+  }
+  if (el.dataset.bandcolor){
+    const b = state.bands[el.dataset.bandcolor];
+    if (b){ b.color = el.value; renderRadar(); renderLegend(); save(); }
+    return;
+  }
+  if (el.dataset.banddash){
+    const b = state.bands[el.dataset.banddash];
+    if (b){ b.dash = el.checked; renderRadar(); renderLegend(); save(); }
+    return;
+  }
+  /* 基准线标记形状 */
+  if (el.dataset.bandshape){
+    const b = state.bands[el.dataset.bandshape];
+    if (b){ b.shape = el.value; renderRadar(); renderLegend(); save(); }
+    return;
+  }
+  if (el.classList.contains('raw')){
+    const s = state.series.find(x => x.id === el.dataset.rawser);
+    if (!s) return;
+    const val = el.value;
+    if (val === ''){ if (s.raw[el.dataset.rawdim] !== ''){ s.raw[el.dataset.rawdim] = ''; markDirty(); } return; }
+    if (val === '-' || val === '.' || val === '-.' || val === '-.') return; /* 中间态，不写回 */
+    const n = Number(val);
+    if (isNaN(n)) return;
+    if (s.raw[el.dataset.rawdim] !== n){ s.raw[el.dataset.rawdim] = n; markDirty(); }
+    return;
+  }
+  const dPlow  = el.dataset.plow;
+  const dPhigh = el.dataset.phigh;
+  const dPunit = el.dataset.punit;
+  if (dPlow || dPhigh || dPunit){
+    const d = state.dims.find(x => x.id === (dPlow || dPhigh || dPunit));
+    if (!d) return;
+    /* 改标尺即视为使用标尺模式：否则评分直填模式下改标尺不生效 */
+    if (state.mode !== 'scale') setMode('scale');
+    if (dPlow){
+      const v = el.value;
+      if (v === '' || v === '-' || v === '.' || v === '-.' || v === '-.') return;
+      const n = Number(v); if (isNaN(n)) return;
+      if (d.scale.low !== n){ d.scale.low = n; markDirty(); }
+    } else if (dPhigh){
+      const v = el.value;
+      if (v === '' || v === '-' || v === '.' || v === '-.' || v === '-.') return;
+      const n = Number(v); if (isNaN(n)) return;
+      if (d.scale.high !== n){ d.scale.high = n; markDirty(); }
+    } else if (dPunit){
+      if (d.scale.unit !== el.value){ d.scale.unit = el.value; markDirty(); }
+    }
+    return;
+  }
+  if (el.dataset.band){
+    const raw = el.value.trim();
+    if (raw === '' || raw === '.' || raw === '0.') return;
+    const n = Number(raw);
+    if (!isFinite(n) || n <= 0 || n >= 1) return;
+    const k = el.dataset.band;
+    const rr = Math.round(n*1000)/1000;
+    if (state.bands[k].r !== rr){ state.bands[k].r = rr; markDirty(); }
+    return;
+  }
+}
+
+table.addEventListener('input', e => { if (!_composing) handleInput(e.target); });
+
+/* blur：统一刷新 DOM（此时所有 state 改动已完成，输入焦点已自然结束）*/
+function bindBlur(el){
+  el.addEventListener('blur', () => {
+    /* 输入框确认值 → 写回 state（如 0. 补成 0.3）→ 刷新 */
+    if (el.dataset.band){
+      const raw = el.value.trim();
+      let n = raw === '' ? state.bands[el.dataset.band].r : Number(raw);
+      if (!isFinite(n) || n<=0 || n>=1) n = state.bands[el.dataset.band].r;
+      state.bands[el.dataset.band].r = Math.round(n*1000)/1000;
+      el.value = fmtTick(state.bands[el.dataset.band].r, 0.01);
+    }
+    if (el.dataset.bandval){
+      const k = el.dataset.bandval, id = el.dataset.banddim;
+      const b = state.bands[k];
+      if (!b.vals) b.vals = {};
+      let n = el.value.trim() === '' ? 0.5 : Number(el.value);
+      if (!isFinite(n)) n = 0.5;
+      n = Math.max(0, Math.min(1, n));
+      b.vals[id] = Math.round(n*1000)/1000;
+      el.value = fmtTick(b.vals[id], 0.01);
+    }
+    if (el.classList.contains('raw')){
+      if (el.value === ''){ state.series.find(x => x.id === el.dataset.rawser).raw[el.dataset.rawdim] = ''; }
+      else {
+        const n = Number(el.value);
+        if (!isNaN(n)) state.series.find(x => x.id === el.dataset.rawser).raw[el.dataset.rawdim] = n;
+      }
+    }
+    flushUI();
+  });
+}
+/* 动态绑定：每次 renderTable 后给表格内 input 绑 blur（基准线输入由 renderBandEditor 自行绑定） */
+function bindAllBlurs(){
+  table.querySelectorAll('input').forEach(bindBlur);
+}
+
+/* change：离散控件（select/checkbox）→ 可以安全重建表格 */
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.seriesvis){
+    const s = state.series.find(x => x.id === el.dataset.seriesvis);
+    if (s){ s.visible = el.checked; renderTable(); renderRadar(); save(); }
+    return;
+  }
+  if (el.dataset.bandvis){
+    const b = state.bands[el.dataset.bandvis];
+    if (b){ b.visible = el.checked; renderRadar(); renderLegend(); save(); }
+    return;
+  }
+  if (el.dataset.ptype){
+    const d = state.dims.find(x => x.id === el.dataset.ptype);
+    if (d){
+      d.scale.type = el.value;
+      /* auto→fixed 时用建议值填充；fixed→auto 时保留 low/high（以便下次切回来） */
+      if (el.value === 'fixed') Object.assign(d.scale, suggestFixed(d.name));
+      if (state.mode !== 'scale') setMode('scale');
+      renderTable(); renderRadar(); save();
+    }
+    return;
+  }
+  if (el.dataset.pdir){
+    const d = state.dims.find(x => x.id === el.dataset.pdir);
+    if (d){
+      d.scale.dir = el.value;
+      if (state.mode !== 'scale') setMode('scale');
+      renderTable(); renderRadar(); save();
+    }
+  }
+});
+
+/* click：离散操作 */
+table.addEventListener('click', async e => {
+  if (e.target.closest('[data-adddim]')){ addDim(); return; }
+  const toggle = e.target.closest('[data-toggle]');
+  if (toggle){
+    const d = state.dims.find(x => x.id === toggle.dataset.toggle);
+    if (d){ d._scaleOn = !d._scaleOn; renderTable(); save(); }
+    return;
+  }
+  const delDim = e.target.closest('[data-dimdel]');
+  if (delDim){
+    if (state.dims.length <= 2){ alert('至少保留 2 个维度'); return; }
+    const id = delDim.dataset.dimdel;
+    const d = state.dims.find(x => x.id === id);
+    if (!(await confirmModal('删除维度', '确定要删除维度「'+(d?d.name:'')+'」吗？'))) return;
+    state.dims = state.dims.filter(x => x.id !== id);
+    state.series.forEach(s => { delete s.raw[id]; });
+    renderTable(); renderRadar(); save();
+    return;
+  }
+  const delSeries = e.target.closest('[data-seriesdel]');
+  if (delSeries){
+    const s = state.series.find(x => x.id === delSeries.dataset.seriesdel);
+    if (!(await confirmModal('删除系列', '确定要删除系列「'+(s?s.name:'')+'」吗？'))) return;
+    state.series = state.series.filter(s => s.id !== delSeries.dataset.seriesdel);
+    if (!state.series.length) addSeries();
+    renderTable(); renderRadar(); save();
+    return;
+  }
+  const delBand = e.target.closest('[data-banddel]');
+  if (delBand){
+    const k = delBand.dataset.banddel;
+    const b = state.bands[k];
+    if (!(await confirmModal('删除基准线', '确定要删除基准线「'+(b?b.name:k)+'」吗？'))) return;
+    delete state.bands[k];
+    renderTable(); renderRadar(); renderLegend(); save();
+    return;
+  }
+});
+legend.addEventListener('click', e => {
+  const leg = e.target.closest('[data-leg]');
+  if (!leg) return;
+  const s = state.series.find(x => x.id === leg.dataset.leg);
+  if (!s) return;
+  s.visible = !s.visible; renderTable(); renderRadar(); save();
+});
+
+/* ============ 应用更改：把当前 DOM 里所有输入一次性写入 state 并重绘 ============ */
+function pullFromDOM(){
+  /* 维度名 + 标尺 */
+  table.querySelectorAll('[data-dimname]').forEach(el => {
+    const d = state.dims.find(x => x.id === el.dataset.dimname);
+    if (d) d.name = el.value;
+  });
+  table.querySelectorAll('[data-ptype]').forEach(el => {
+    const d = state.dims.find(x => x.id === el.dataset.ptype);
+    if (d) d.scale.type = el.value;
+  });
+  table.querySelectorAll('[data-pdir]').forEach(el => {
+    const d = state.dims.find(x => x.id === el.dataset.pdir);
+    if (d) d.scale.dir = el.value;
+  });
+  table.querySelectorAll('[data-plow]').forEach(el => {
+    const d = state.dims.find(x => x.id === el.dataset.plow);
+    const n = Number(el.value);
+    if (d && el.value.trim() !== '' && !isNaN(n)) d.scale.low = n;
+  });
+  table.querySelectorAll('[data-phigh]').forEach(el => {
+    const d = state.dims.find(x => x.id === el.dataset.phigh);
+    const n = Number(el.value);
+    if (d && el.value.trim() !== '' && !isNaN(n)) d.scale.high = n;
+  });
+  table.querySelectorAll('[data-punit]').forEach(el => {
+    const d = state.dims.find(x => x.id === el.dataset.punit);
+    if (d) d.scale.unit = el.value;
+  });
+  /* 系列名 + 原始值 */
+  table.querySelectorAll('[data-seriesname]').forEach(el => {
+    const s = state.series.find(x => x.id === el.dataset.seriesname);
+    if (s) s.name = el.value;
+  });
+  table.querySelectorAll('input.raw').forEach(el => {
+    const s = state.series.find(x => x.id === el.dataset.rawser);
+    if (!s) return;
+    const v = el.value.trim();
+    if (v === '' || v === '-' || v === '.' || v === '-.' || v === '-.'){ s.raw[el.dataset.rawdim] = ''; return; }
+    const n = Number(v);
+    if (!isNaN(n)) s.raw[el.dataset.rawdim] = n;
+  });
+  /* 基准线逐维度值 */
+  table.querySelectorAll('.bandval').forEach(el => {
+    const k = el.dataset.bandval, id = el.dataset.banddim;
+    const b = state.bands[k];
+    if (!b.vals) b.vals = {};
+    let n = Number(el.value.trim());
+    if (!isFinite(n)) return;
+    b.vals[id] = Math.max(0, Math.min(1, Math.round(n*1000)/1000));
+  });
+  /* 基准线改名 */
+  table.querySelectorAll('[data-bandname]').forEach(el => {
+    const b = state.bands[el.dataset.bandname];
+    if (b) b.name = el.value;
+  });
+  state.bands = sanitizeBands(state.bands).bands;
+  ensureBandVals();
+}
+document.getElementById('btnApply').addEventListener('click', () => {
+  pullFromDOM();
+  renderTable(); renderRadar(); save();
+});
+/* 标尺改动：失焦/回车即时生效（无需再点“应用更改”） */
+table.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.plow || el.dataset.phigh || el.dataset.punit || el.dataset.pdir || el.dataset.ptype){
+    pullFromDOM(); renderTable(); renderRadar(); save();
+  }
+});
+/* 标尺输入框回车即应用 */
+table.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const el = e.target;
+  if (el.dataset.plow || el.dataset.phigh || el.dataset.punit){
+    e.preventDefault();
+    pullFromDOM(); renderTable(); renderRadar(); save();
+    return;
+  }  /* 数值格：回车跳到同列下一行（类 WPS 操作） */
+  if (el.classList.contains('raw') || el.classList.contains('bandval')){
+    e.preventDefault();
+    const td = el.closest('td'), tr = el.closest('tr');
+    if (!td || !tr) return;
+    const col = Array.prototype.indexOf.call(tr.children, td);
+    const rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+    const nx = rows[rows.indexOf(tr) + 1];
+    el.blur();
+    if (nx && nx.children[col]){
+      const inp = nx.children[col].querySelector('input');
+      if (inp){ inp.focus(); }
+    }
+  }
+});
+
+/* 点击/切入单元格即全选，直接输入覆盖（类 WPS） */
+table.addEventListener('focusin', e => {
+  const el = e.target;
+  if (el && el.tagName === 'INPUT' && el.type === 'text'){
+    try { el.select(); } catch(_) {}
+  }
+});
+
+/* ============ 增删 / 预设 ============ */
+function scrollTableRight(){
+  const wrap = document.querySelector('.table-wrap');
+  if (!wrap) return;
+  requestAnimationFrame(() => {
+    wrap.scrollLeft = wrap.scrollWidth;
+    /* 新增的维度在最后一列：滚动到位并聚焦其名称，方便立刻编辑 */
+    const ths = table.querySelectorAll('th.dim-th');
+    const th = ths[ths.length - 1];
+    const inp = th && th.querySelector('.dim-name');
+    if (inp){ try { inp.focus(); inp.select(); } catch(_){} }
+  });
+}
+function addSeries(){
+  const raw = {}; state.dims.forEach(d => { raw[d.id] = ''; });
+  state.series.push({ id:uid(), name:'系列'+String.fromCharCode(65+state.series.length), color:PALETTE[state.series.length % PALETTE.length], visible:true, dash:false, shape:SHAPE_CYCLE[state.series.length % SHAPE_CYCLE.length], raw });
+}
+function addDim(){
+  const base = (state.dims[0] && state.dims[0].scale) ? Object.assign({}, state.dims[0].scale) : { type:'auto', dir:'up', low:0, high:100, unit:'' };
+  const d = { id:uid(), name:'新维度', scale:base };
+  state.dims.push(d);
+  state.series.forEach(s => { if (!s.raw) s.raw = {}; s.raw[d.id] = ''; });
+  renderTable(); renderRadar(); save();
+  scrollTableRight();
+}
+document.getElementById('btnAddSeries').addEventListener('click', () => { addSeries(); renderTable(); renderRadar(); save(); });
+document.getElementById('btnAddDim').addEventListener('click', addDim);
+
+/* ===== 图表切换 ===== */
+function refreshAllUI(){
+  syncTextPanel();
+  const tb = document.getElementById('toggleBands'); if (tb) tb.checked = !!state.showBands;
+  const be = document.getElementById('bandEditor'); if (be) be.style.display = state.showBands ? '' : 'none';
+  const ts = document.getElementById('toggleScoreMode'); if (ts) ts.checked = (state.mode === 'score');
+  const tg = document.getElementById('toggleGrid'); if (tg) tg.checked = (state.showGrid !== false);
+  const tf = document.getElementById('toggleFill'); if (tf) tf.checked = (state.showFill !== false);
+  syncGlobalScale();
+  renderTable(); renderRadar(); renderLegend();
+  refreshChartSelect();
+}
+function applyChartSwitch(id){
+  if (!ws || id === ws.activeId){ refreshChartSelect(); return; }
+  persistWorkspace();
+  ws.activeId = id;
+  const act = ws.charts.find(c => c.id === id);
+  if (act && act.data) state = _clone(act.data);
+  persistWorkspace();
+  refreshAllUI();
+}
+document.getElementById('chartSel').addEventListener('change', e => applyChartSwitch(e.target.value));
+document.getElementById('btnNewChart').addEventListener('click', () => {
+  if (!ws) return;
+  persistWorkspace();
+  const id = _chartId();
+  const ns = defaultState();
+  ns.text.title = ''; ns.text.titleShow = false;
+  ws.charts.push({ id, name:'图表'+(ws.charts.length+1), data:ns });
+  ws.activeId = id; state = _clone(ns); persistWorkspace(); refreshAllUI();
+});
+document.getElementById('btnCopyChart').addEventListener('click', () => {
+  if (!ws) return;
+  persistWorkspace();
+  const cur = ws.charts.find(c => c.id === ws.activeId);
+  const id = _chartId();
+  ws.charts.push({ id, name:(cur ? cur.name : '图表')+' 副本', data:_clone(state) });
+  ws.activeId = id; persistWorkspace(); refreshAllUI();
+});
+document.getElementById('btnRenameChart').addEventListener('click', () => {
+  if (!ws) return;
+  const cur = ws.charts.find(c => c.id === ws.activeId); if (!cur) return;
+  const n = prompt('图表名称', cur.name || '图表');
+  if (n != null && n.trim()){ cur.name = n.trim(); try { localStorage.setItem(WS_KEY, JSON.stringify(ws)); } catch(e){} refreshChartSelect(); }
+});
+document.getElementById('btnDelChart').addEventListener('click', async () => {
+  if (!ws) return;
+  if (ws.charts.length <= 1){ alert('至少保留一套图表'); return; }
+  const cur = ws.charts.find(c => c.id === ws.activeId); if (!cur) return;
+  if (!(await confirmModal('删除图表', '确定要删除图表「'+(cur.name || '图表')+'」吗？'))) return;
+  ws.charts = ws.charts.filter(c => c.id !== ws.activeId);
+  ws.activeId = ws.charts[0].id;
+  state = _clone(ws.charts[0].data);
+  persistWorkspace(); refreshAllUI();
+});
+document.getElementById('presetDim').addEventListener('change', e => { const k = e.target.value; e.target.value = ''; if (DIM_PRESETS[k]) applyDimPreset(DIM_PRESETS[k]); });
+document.getElementById('presetSeries').addEventListener('change', e => { const k = e.target.value; e.target.value = ''; if (SERIES_PRESETS[k]) applySeriesPreset(SERIES_PRESETS[k]); });
+function applyDimPreset(names){
+  const oldMap = {}; state.dims.forEach(d => { oldMap[d.name] = d.id; });
+  const common = commonScale();
+  const dims = names.map(name => ({ id:uid(), name, scale: common ? Object.assign({}, common) : inferScale(name) }));
+  state.series.forEach(s => {
+    const next = {};
+    dims.forEach(d => {
+      const oldId = oldMap[d.name];
+      next[d.id] = oldId && s.raw[oldId]!=null ? s.raw[oldId] : '';
+    });
+    s.raw = next;
+  });
+  state.dims = dims; renderTable(); renderRadar(); save(); syncGlobalScale();
+}
+function applySeriesPreset(presets){
+  const raw = {}; state.dims.forEach(d => { raw[d.id] = ''; });
+  state.series = presets.map((p,i) => ({
+    id:uid(), name:p.name||('系列'+(i+1)), color:p.color||PALETTE[i%PALETTE.length],
+    visible:true, dash:false, shape:SHAPE_CYCLE[i % SHAPE_CYCLE.length], raw:JSON.parse(JSON.stringify(raw)),
+  }));
+  renderTable(); renderRadar(); save();
+}
+
+/* ============ 基准线：添加 / 重置（编辑全在表格底部行内完成） ============ */
+const bandEditor = document.getElementById('bandEditor');
+document.getElementById('btnAddBand').addEventListener('click', () => {
+  const id = 'b' + uid();
+  const idx = Object.keys(state.bands).length;
+  state.bands[id] = {
+    name: '基准' + (idx + 1),
+    r: 0.6, color: PALETTE[idx % PALETTE.length], dash: true, visible: true, vals: {},
+  };
+  ensureBandVals();
+  renderTable(); renderRadar(); renderLegend(); save();
+});
+document.getElementById('resetBands').addEventListener('click', () => {
+  state.bands = defaultBands();
+  normalizeBandVals();
+  renderTable(); renderRadar(); renderLegend(); save();
+});
+
+/* ============ 图内文字样式 ============ */
+const textEditor = document.getElementById('textEditor');
+const TX_IDS = { txTitle:'title', txTitleSize:'titleSize', txTitleColor:'titleColor',
+                 txAxisSize:'axisSize', txAxisColor:'axisColor',
+                 txTickSize:'tickSize', txTickColor:'tickColor', txLegSize:'legSize', txLegColor:'legColor',
+                 txGrid:'gridColor' };
+function syncTextPanel(){
+  Object.keys(TX_IDS).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = state.text[TX_IDS[id]];
+  });
+  const bgEl = document.getElementById('txBg'); if (bgEl) bgEl.value = state.text.bg || '#0b1220';
+  const ep = document.getElementById('padTop'); if (ep) ep.value = state.text.padTop;
+  const lr = document.getElementById('padLR');
+  if (lr){
+    const v = Math.round((Number(state.text.padLeft) || 0));
+    lr.value = v;
+    const lv = document.getElementById('padLRVal'); if (lv) lv.textContent = padWord(v);
+  }
+  const es = document.getElementById('expScale'); if (es) es.value = state.text.exportScale;
+  const sr = document.getElementById('scaleRange');
+  if (sr){
+    sr.value = state.text.exportScale || 3;
+    const sv = document.getElementById('scaleVal'); if (sv) sv.textContent = (state.text.exportScale || 3) + '×';
+  }
+  const ts = document.getElementById('txTitleShow'); if (ts) ts.checked = !!state.text.titleShow;
+  const tk = document.getElementById('txTicks'); if (tk) tk.checked = state.text.showTicks !== false;
+  const ct = document.getElementById('chartTitle'); if (ct) ct.value = state.text.title || '';
+  const ad = document.getElementById('txAxisDist');
+  if (ad){
+    ad.value = Math.round((Number(state.text.axisDist) || 1.12) * 100);
+    const adv = document.getElementById('txAxisDistVal'); if (adv) adv.textContent = (Number(state.text.axisDist) || 1.12).toFixed(2);
+  }
+  syncTitleBarStyle();
+}
+/* 顶部标题栏跟随标题字号（编辑栏保持浅色文字，避免与深色面板同色看不见） */
+function syncTitleBarStyle(){
+  const ct = document.getElementById('chartTitle');
+  if (!ct) return;
+  ct.style.fontSize = (Number(state.text.titleSize) || 16) + 'px';
+}
+document.getElementById('btnTextCfg').addEventListener('click', () => {
+  textEditor.style.display = (textEditor.style.display === 'none' || !textEditor.style.display) ? 'flex' : 'none';
+});
+['txTitle','txTitleSize','txTitleColor','txAxisSize','txAxisColor','txTickSize','txTickColor','txLegSize','txLegColor'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    const key = TX_IDS[id];
+    if (key === 'title'){ state.text.title = el.value; const ct = document.getElementById('chartTitle'); if (ct) ct.value = el.value; }
+    else if (key.indexOf('Size') > -1){
+      const n = Number(el.value);
+      const max = key === 'titleSize' ? 40 : 30;
+      if (!isFinite(n) || n < 6 || n > max) return;
+      state.text[key] = n;
+    } else {
+      state.text[key] = el.value;
+    }
+    syncTitleBarStyle();
+    renderRadar(); save();
+  });
+  el.addEventListener('blur', () => {
+    const key = TX_IDS[id];
+    if (key.indexOf('Size') > -1){
+      let n = Number(el.value);
+      if (!isFinite(n)) n = defaultText()[key];
+      const max = key === 'titleSize' ? 40 : 30;
+      n = Math.max(6, Math.min(max, n));
+      state.text[key] = n; el.value = n;
+      syncTitleBarStyle();
+      renderRadar(); save();
+    }
+  });
+});
+document.getElementById('txBg').addEventListener('input', e => {
+  state.text.bg = e.target.value; renderRadar(); save();
+});
+/* 顶部标题栏：直接编辑，自动同步到图内标题并开启显示 */
+const chartTitleEl = document.getElementById('chartTitle');
+if (chartTitleEl){
+  chartTitleEl.addEventListener('input', () => {
+    const v = chartTitleEl.value;
+    state.text.title = v;
+    state.text.titleShow = String(v).trim() !== '';
+    const t = document.getElementById('txTitle'); if (t) t.value = v;
+    renderRadar(); save();
+  });
+}
+/* 维度名到圆心的距离（可编辑） */
+const axisDistEl = document.getElementById('txAxisDist');
+if (axisDistEl){
+  axisDistEl.addEventListener('input', () => {
+    const n = Math.max(1, Math.min(1.6, (Number(axisDistEl.value) || 112) / 100));
+    state.text.axisDist = n;
+    const adv = document.getElementById('txAxisDistVal'); if (adv) adv.textContent = n.toFixed(2);
+    renderRadar(); save();
+  });
+}
+document.getElementById('txWhite').addEventListener('click', () => {
+  Object.assign(state.text, {
+    bg:'#ffffff', gridColor:'#c9d4e6', axisColor:'#33445f',
+    tickColor:'#6f7f96', legColor:'#33445f', titleColor:'#33445f',
+  });
+  syncTextPanel(); renderRadar(); renderLegend(); save();
+});
+document.getElementById('txDark').addEventListener('click', () => {
+  Object.assign(state.text, {
+    bg:'', gridColor:'#22304c', axisColor:'#a9b8cd',
+    tickColor:'#4d5f7d', legColor:'#c6d2e3', titleColor:'#dbe4f2',
+  });
+  syncTextPanel(); renderRadar(); renderLegend(); save();
+});
+/* 左右留白：单一滑杆，同时作用于左右两边；上下固定 24 */
+function padWord(v){
+  if (v <= 8) return '很窄';
+  if (v <= 24) return '适中';
+  if (v <= 45) return '较宽';
+  return '很宽';
+}
+const padLR = document.getElementById('padLR');
+if (padLR){
+  padLR.addEventListener('input', () => {
+    const n = Math.max(0, Math.min(80, Number(padLR.value) || 0));
+    state.text.padLeft = n; state.text.padRight = n;
+    const lv = document.getElementById('padLRVal'); if (lv) lv.textContent = padWord(n);
+    renderRadar(); save();
+  });
+}
+const scaleRange = document.getElementById('scaleRange');
+if (scaleRange){
+  scaleRange.addEventListener('input', () => {
+    const n = Math.max(1, Math.min(6, Math.round(Number(scaleRange.value) || 3)));
+    state.text.exportScale = n;
+    const sv = document.getElementById('scaleVal'); if (sv) sv.textContent = n + '×';
+    save();
+  });
+}
+document.getElementById('txTitleShow').addEventListener('change', e => {
+  state.text.titleShow = e.target.checked; renderRadar(); save();
+});
+document.getElementById('txTicks').addEventListener('change', e => {
+  state.text.showTicks = e.target.checked; renderRadar(); save();
+});
+document.getElementById('txReset').addEventListener('click', () => {
+  state.text = defaultText(); syncTextPanel(); renderRadar(); save();
+});
+
+/* ============ 视图开关 ============ */
+const toggleBands = document.getElementById('toggleBands');
+toggleBands.addEventListener('change', e => { state.showBands = e.target.checked; bandEditor.style.display = e.target.checked ? '' : 'none'; renderRadar(); save(); });
+toggleBands.checked = state.showBands;
+const toggleScoreMode = document.getElementById('toggleScoreMode');
+toggleScoreMode.checked = state.mode === 'score';
+toggleScoreMode.addEventListener('change', e => {
+  state.mode = e.target.checked ? 'score' : 'scale';
+  renderTable(); renderRadar(); save();
+});
+document.getElementById('toggleGrid').checked = state.showGrid;
+document.getElementById('toggleFill').checked = state.showFill;
+document.getElementById('toggleGrid').addEventListener('change', e => { state.showGrid = e.target.checked; renderRadar(); save(); });
+document.getElementById('toggleFill').addEventListener('change', e => { state.showFill = e.target.checked; renderRadar(); save(); });
+bandEditor.style.display = state.showBands ? '' : 'none';
+
+/* ============ 粘贴 / 导入 / 导出 ============ */
+const pasteDlg = document.getElementById('pasteDlg');
+document.getElementById('btnPaste').addEventListener('click', () => { pasteDlg.showModal(); document.getElementById('pasteArea').focus(); });
+document.getElementById('pasteCancel').addEventListener('click', () => pasteDlg.close());
+document.getElementById('pasteOk').addEventListener('click', () => {
+  try { applyRows(parseDelimited(document.getElementById('pasteArea').value)); pasteDlg.close(); document.getElementById('pasteArea').value = ''; renderTable(); renderRadar(); save(); }
+  catch(err){ alert('导入失败：'+err.message); }
+});
+
+const fileInput = document.getElementById('fileInput');
+document.getElementById('btnImport').addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', () => {
+  const f = fileInput.files && fileInput.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const text = String(r.result);
+      if (/\.json$/i.test(f.name) || text.trim().charAt(0)==='{') applyJson(JSON.parse(text));
+      else applyRows(parseDelimited(text));
+      renderTable(); renderRadar(); save();
+    } catch(err){ alert('导入失败：'+err.message); }
+  };
+  r.readAsText(f, 'utf-8'); fileInput.value = '';
+});
+
+function parseDelimited(text){
+  const lines = text.replace(/\r\n?/g,'\n').trim().split('\n').filter(l => l.trim()!=='');
+  if (!lines.length) return [];
+  const delim = lines[0].indexOf('\t')>=0 ? '\t' : ',';
+  const splitLine = line => {
+    if (delim==='\t') return line.split('\t');
+    const out = []; let cur = ''; let q = false;
+    for (let i=0;i<line.length;i++){
+      const ch = line[i];
+      if (q){ if (ch==='"'){ if (line[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=ch; }
+      else { if (ch==='"') q=true; else if (ch===','){ out.push(cur); cur=''; } else cur+=ch; }
+    }
+    out.push(cur); return out;
+  };
+  return lines.map(splitLine);
+}
+function applyRows(rows){
+  if (!rows || rows.length<2) throw new Error('至少需要一行表头和一行数据');
+  const dimNames = rows[0].slice(1).map(s => String(s).trim()).filter(Boolean);
+  if (dimNames.length<3) throw new Error('维度数量不足 3 个');
+  const dims = dimNames.map(n => ({ id:uid(), name:n, scale:inferScale(n), _scaleOn:true }));
+  const series = [];
+  rows.slice(1).forEach(r => {
+    const name = String(r[0]||'').trim(); if (!name) return;
+    const raw = {};
+    dims.forEach((d,i) => {
+      const v = parseFloat(r[i+1]);
+      raw[d.id] = isNaN(v) ? '' : v;
+    });
+    series.push({ id:uid(), name, color:PALETTE[series.length%PALETTE.length], visible:true, dash:false, raw });
+  });
+  if (!series.length) throw new Error('没有有效的系列行');
+  state.dims = dims; state.series = series;
+}
+function applyJson(obj){
+  if (obj && obj.state) obj = obj.state;
+  if (!obj || !Array.isArray(obj.dims) || !Array.isArray(obj.series)) throw new Error('JSON 结构不符');
+  state.dims = obj.dims.map((d,i) => {
+    const name = typeof d==='string' ? d : (d.name || ('维度'+(i+1)));
+    let scale;
+    if (d.scale && typeof d.scale==='object') scale = Object.assign({ type:'auto', dir:'up', low:0, high:100, unit:'' }, d.scale);
+    else scale = inferScale(name);
+    return { id:uid(), name, scale, _scaleOn:true };
+  });
+  if (obj.text && typeof obj.text === 'object'){
+    state.text = Object.assign(defaultText(), obj.text);
+    syncTextPanel();
+  }
+  if (obj.bands && typeof obj.bands==='object'){
+    state.bands = sanitizeBands(obj.bands).bands;
+    normalizeBandVals();
+  }
+  state.series = obj.series.map((s,i) => {
+    const raw = {};
+    state.dims.forEach((d,j) => {
+      let v = null;
+      if (Array.isArray(s.raw)) v = s.raw[j];
+      else if (Array.isArray(s.vals)) v = s.vals[j];
+      else if (s.raw && typeof s.raw === 'object') v = s.raw[state.dims[j].id];
+      else if (s.scores && typeof s.scores === 'object') v = s.scores[Object.keys(s.scores)[j]];
+      raw[d.id] = (v==null || v==='' || isNaN(Number(v))) ? '' : Number(v);
+    });
+    return { id:uid(), name:String(s.name||('系列'+(i+1))), color:s.color||PALETTE[i%PALETTE.length], visible:s.visible!==false, dash:!!s.dash, raw };
+  });
+  if (!state.series.length) throw new Error('没有有效系列');
+}
+
+function download(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+}
+document.getElementById('btnJson').addEventListener('click', () => {
+  const bandsOut = {};
+  Object.keys(state.bands).forEach(k => {
+    const b = state.bands[k];
+    bandsOut[k] = {
+      name: b.name, r: b.r, color: b.color, dash: b.dash, visible: b.visible !== false,
+      vals: state.dims.map(d => (b.vals && isFinite(Number(b.vals[d.id]))) ? Number(b.vals[d.id]) : b.r),
+    };
+  });
+  download(new Blob([JSON.stringify({
+    version:4, bands:bandsOut, text:state.text,
+    dims:state.dims.map(d => ({ name:d.name, scale:d.scale })),
+    series:state.series.map(s => ({
+      name:s.name, color:s.color, visible:s.visible, dash:s.dash,
+      raw:state.dims.map(d => { const v=s.raw[d.id]; return v==null||v===''?null:v; }),
+    })),
+  }, null, 2)], { type:'application/json' }), '雷达图数据.json');
+});
+document.getElementById('btnPng').addEventListener('click', () => exportImage('png'));
+document.getElementById('btnJpg').addEventListener('click', () => exportImage('jpeg'));
+function exportImage(fmt){
+  const svgEl = radar.querySelector('svg');
+  if (!svgEl){ alert('暂无可导出的雷达图'); return; }
+  const clone = svgEl.cloneNode(true);
+  const vb = (svgEl.getAttribute('viewBox')||'0 0 560 540').split(/\s+/).map(Number);
+  const baseW = vb[2]||560, baseH = vb[3]||540;
+  const scale = state.text.exportScale || 3;
+  const padT = isFinite(Number(state.text.padTop)) ? Number(state.text.padTop) : 20;
+  const padB = isFinite(Number(state.text.padBottom)) ? Number(state.text.padBottom) : 20;
+  const padL = isFinite(Number(state.text.padLeft)) ? Number(state.text.padLeft) : 20;
+  const padR = isFinite(Number(state.text.padRight)) ? Number(state.text.padRight) : 20;
+
+  /* 按实际内容包围盒裁切，避免左侧被切、右侧留白 */
+  let bx = 0, by = 0, bw = baseW, bh = baseH;
+  try {
+    const g = svgEl.querySelector('#plotRoot');
+    if (g){
+      const bb = g.getBBox();
+      if (bb && bb.width > 0 && bb.height > 0){
+        bx = bb.x; by = bb.y; bw = bb.width; bh = bb.height;
+      }
+    }
+  } catch(_) {}
+  const vx = bx - padL, vy = by - padT;
+  const vw = bw + padL + padR, vh = bh + padT + padB;
+
+  const oldBg = clone.querySelector('#bgRect');
+  if (oldBg) oldBg.parentNode.removeChild(oldBg);
+  clone.setAttribute('width', vw); clone.setAttribute('height', vh);
+  clone.setAttribute('viewBox', vx+' '+vy+' '+vw+' '+vh);
+  clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const bg = document.createElementNS('http://www.w3.org/2000/svg','rect');
+  bg.setAttribute('x',String(vx)); bg.setAttribute('y',String(vy));
+  bg.setAttribute('width',String(vw)); bg.setAttribute('height',String(vh));
+  bg.setAttribute('fill', (fmt==='jpeg' ? (state.text.bg || '#ffffff') : (state.text.bg || 'none')));
+  clone.insertBefore(bg, clone.firstChild);
+  const txt = new XMLSerializer().serializeToString(clone);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(scale*vw); canvas.height = Math.round(scale*vh);
+    const ctx = canvas.getContext('2d');
+    const fill = state.text.bg || (fmt==='jpeg' ? '#ffffff' : 'rgba(0,0,0,0)');
+    ctx.fillStyle = fill; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob(b => download(b, '雷达图.' + (fmt==='jpeg'?'jpg':'png')),
+      'image/' + fmt, fmt==='jpeg' ? 0.95 : undefined);
+  };
+  img.onerror = () => alert('导出失败，请刷新页面后重试');
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(txt);
+}
+
+/* ============ 初始化 ============ */
+syncTextPanel();
+renderTable();
+renderRadar();
+renderLegend();
+refreshChartSelect();
+syncGlobalScale();
+
+})();
+</script>
+</body>
+</html>
