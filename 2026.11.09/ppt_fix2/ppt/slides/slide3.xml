@@ -1,0 +1,1792 @@
+<?xml version="1.0" encoding="utf-8"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="1" name=""/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr/>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="2" name="Rectangle 1"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="548640" y="457200"/>
+            <a:ext cx="50292" cy="822960"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="C00000"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="3" name="TextBox 2"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="786384" y="438912"/>
+            <a:ext cx="10515600" cy="237744"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPct val="130000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1000" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="C00000"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>二、党课主线</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="4" name="TextBox 3"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="786384" y="694944"/>
+            <a:ext cx="10899648" cy="566928"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPct val="112000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="2600" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>五把&#x201C;刀&#x201D;切五块&#x201C;骨头&#x201D;</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="5" name="Rectangle 4"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="548640" y="1389888"/>
+            <a:ext cx="11091672" cy="9525"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="D9D9D9"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="6" name="TextBox 5"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="566928" y="1517904"/>
+            <a:ext cx="11064240" cy="274320"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPct val="130000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1250" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>每一个现实卡点，都对应一条《毛选》里现成的方法；</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1250" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="8B1A1A"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>关键是把方法变成动作。</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="7" name="Rectangle 6"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="566928" y="1938528"/>
+            <a:ext cx="5257800" cy="3749039"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="FAFAFA"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="8" name="TextBox 7"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="786384" y="2066543"/>
+            <a:ext cx="4846320" cy="274320"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPct val="130000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1250" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>现实问题：五块最难啃的&#x201C;骨头&#x201D;</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="9" name="TextBox 8"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="2487168"/>
+            <a:ext cx="4846320" cy="603504"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr sz="1100" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="C00000"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">1  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1250" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>机制已建</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1100" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="BFBFBF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">  →  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1200" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>组织战力未完全跨越</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="10" name="Rectangle 9"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="3035808"/>
+            <a:ext cx="4617720" cy="7620"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="ECECEC"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="11" name="TextBox 10"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="3182112"/>
+            <a:ext cx="4846320" cy="603504"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr sz="1100" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="C00000"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">2  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1250" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>纸面制度</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1100" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="BFBFBF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">  →  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1200" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>经营业绩未完全转化</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="12" name="Rectangle 11"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="3730752"/>
+            <a:ext cx="4617720" cy="7620"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="ECECEC"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="13" name="TextBox 12"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="3877056"/>
+            <a:ext cx="4846320" cy="603504"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr sz="1100" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="C00000"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">3  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1250" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>重投入</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1100" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="BFBFBF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">  →  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1200" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>轻转化惯性仍在</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="14" name="Rectangle 13"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="4425696"/>
+            <a:ext cx="4617720" cy="7620"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="ECECEC"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="15" name="TextBox 14"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="4572000"/>
+            <a:ext cx="4846320" cy="603504"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr sz="1100" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="C00000"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">4  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1250" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>矩阵协同</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1100" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="BFBFBF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">  →  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1200" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>接口仍有堵点</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="16" name="Rectangle 15"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="5120640"/>
+            <a:ext cx="4617720" cy="7620"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="ECECEC"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="17" name="TextBox 16"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="822960" y="5266944"/>
+            <a:ext cx="4846320" cy="603504"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr sz="1100" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="C00000"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">5  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1250" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>卡脖子攻关</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1100" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="BFBFBF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve">  →  </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1200" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>需要心理定力</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="18" name="Right Arrow 17"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="5943600" y="3749039"/>
+            <a:ext cx="685800" cy="384048"/>
+          </a:xfrm>
+          <a:prstGeom prst="rightArrow">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="C00000"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="19" name="TextBox 18"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="5779008" y="4187952"/>
+            <a:ext cx="1005840" cy="365760"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="130000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="950" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="C00000"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>五把刀</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="20" name="Rectangle 19"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6748272" y="1938528"/>
+            <a:ext cx="4892040" cy="3749039"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="FFFFFF"/>
+          </a:solidFill>
+          <a:ln w="9525">
+            <a:solidFill>
+              <a:srgbClr val="ECDCD9"/>
+            </a:solidFill>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="21" name="Rectangle 20"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6748272" y="1938528"/>
+            <a:ext cx="4892040" cy="50292"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="C00000"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="22" name="TextBox 21"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6967728" y="2084831"/>
+            <a:ext cx="4572000" cy="274320"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPct val="130000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1250" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="8B1A1A"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>五把&#x201C;刀&#x201D;：还能用的方法论</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="23" name="Oval 22"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6967728" y="2487168"/>
+            <a:ext cx="274320" cy="274320"/>
+          </a:xfrm>
+          <a:prstGeom prst="ellipse">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="C00000"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" lIns="0" rIns="0" tIns="0" bIns="0"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:r>
+              <a:rPr sz="950" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="FFFFFF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>1</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="24" name="TextBox 23"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7351775" y="2468880"/>
+            <a:ext cx="4114800" cy="658368"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="116000"/>
+              </a:lnSpc>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1150" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>《实践论》</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1050" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="8B1A1A"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve"> · 第二次飞跃</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="112000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="100"/>
+              </a:spcBef>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1050" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>方案要打到项目一线</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="25" name="Oval 24"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6967728" y="3182112"/>
+            <a:ext cx="274320" cy="274320"/>
+          </a:xfrm>
+          <a:prstGeom prst="ellipse">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="C00000"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" lIns="0" rIns="0" tIns="0" bIns="0"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:r>
+              <a:rPr sz="950" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="FFFFFF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>2</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="26" name="TextBox 25"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7351775" y="3163824"/>
+            <a:ext cx="4114800" cy="658368"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="116000"/>
+              </a:lnSpc>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1150" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>《矛盾论》</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1050" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="8B1A1A"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve"> · 主要矛盾转移</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="112000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="100"/>
+              </a:spcBef>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1050" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>技术是手段，价值创造是目的</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="27" name="Oval 26"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6967728" y="3877055"/>
+            <a:ext cx="274320" cy="274320"/>
+          </a:xfrm>
+          <a:prstGeom prst="ellipse">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="C00000"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" lIns="0" rIns="0" tIns="0" bIns="0"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:r>
+              <a:rPr sz="950" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="FFFFFF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>3</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="28" name="TextBox 27"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7351775" y="3858768"/>
+            <a:ext cx="4114800" cy="658368"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="116000"/>
+              </a:lnSpc>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1150" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>集中优势兵力</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1050" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="8B1A1A"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve"> · 资源收拢再配置</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="112000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="100"/>
+              </a:spcBef>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1050" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>打穿上甘岭</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="29" name="Oval 28"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6967728" y="4571999"/>
+            <a:ext cx="274320" cy="274320"/>
+          </a:xfrm>
+          <a:prstGeom prst="ellipse">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="C00000"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" lIns="0" rIns="0" tIns="0" bIns="0"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:r>
+              <a:rPr sz="950" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="FFFFFF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>4</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="30" name="TextBox 29"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7351775" y="4553712"/>
+            <a:ext cx="4114800" cy="658368"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="116000"/>
+              </a:lnSpc>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1150" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>群众路线 / 两参一改三结合</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1050" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="8B1A1A"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve"> · 听得见炮声的人</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="112000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="100"/>
+              </a:spcBef>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1050" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>进入决策接口</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="31" name="Oval 30"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6967728" y="5266943"/>
+            <a:ext cx="274320" cy="274320"/>
+          </a:xfrm>
+          <a:prstGeom prst="ellipse">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="C00000"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr" wrap="square" lIns="0" rIns="0" tIns="0" bIns="0"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:r>
+              <a:rPr sz="950" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="FFFFFF"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>5</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="32" name="TextBox 31"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7351775" y="5248655"/>
+            <a:ext cx="4114800" cy="658368"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="116000"/>
+              </a:lnSpc>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1150" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="1F1F1F"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>自力更生 / 马灯精神</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1050" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="8B1A1A"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t xml:space="preserve"> · 定力与科学方法</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:lnSpc>
+                <a:spcPct val="112000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="100"/>
+              </a:spcBef>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1050" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="595959"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>卡脖子攻关</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="33" name="Rectangle 32"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="548640" y="6455664"/>
+            <a:ext cx="11091672" cy="7620"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="D9D9D9"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst/>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="34" name="TextBox 33"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="548640" y="6510528"/>
+            <a:ext cx="7315200" cy="256032"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPct val="130000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="808080"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>东风研发总院党委党课课件 · 从《毛泽东选集》找研发攻坚的方法论</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="35" name="TextBox 34"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="10241280" y="6510528"/>
+            <a:ext cx="1399032" cy="256032"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="r">
+              <a:lnSpc>
+                <a:spcPct val="130000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="900" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="808080"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>03 / 10</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="36" name="TextBox 35"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="566928" y="5833872"/>
+            <a:ext cx="11064240" cy="384048"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" anchor="t" lIns="0" rIns="0" tIns="0" bIns="0">
+            <a:noAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPct val="130000"/>
+              </a:lnSpc>
+              <a:spcBef>
+                <a:spcPts val="0"/>
+              </a:spcBef>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+            </a:pPr>
+            <a:r>
+              <a:rPr sz="1500" b="0" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="8A8A8A"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>方法不落地，就还是&#x201C;纸面制度&#x201D;；</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr sz="1500" b="1" i="0">
+                <a:solidFill>
+                  <a:srgbClr val="C00000"/>
+                </a:solidFill>
+                <a:latin typeface="微软雅黑"/>
+                <a:ea typeface="微软雅黑"/>
+                <a:cs typeface="微软雅黑"/>
+              </a:rPr>
+              <a:t>落了地，才是&#x201C;组织战力&#x201D;。</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+  <p:clrMapOvr>
+    <a:masterClrMapping/>
+  </p:clrMapOvr>
+</p:sld>
