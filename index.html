@@ -1,10 +1,12 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>竞品技术情报站 · 2026年9月</title>
-  <link rel="stylesheet" href="css/style.css?v=20261016a">
+  <link rel="stylesheet" href="css/style.css?v=20261112a">
+  <link rel="stylesheet" href="css/voice.css?v=20261116f">
+  <link rel="stylesheet" href="css/voice_summary.css?v=20261111a">
 </head>
 <body>
   <!-- 顶部导航 -->
@@ -24,7 +26,11 @@
         <a href="#/overview" class="nav-link active" data-route="overview">总览</a>
         <a href="#/cars" class="nav-link" data-route="cars">新车型</a>
         <a href="#/tech" class="nav-link" data-route="tech">新技术</a>
-        <a href="#/compare" class="nav-link" data-route="compare">竞品对比</a>
+        <a href="#/radar" class="nav-link" data-route="radar">性能雷达图</a>
+        <a href="#/props" class="nav-link" data-route="props">配置基准</a>
+        <a href="#/voice" class="nav-link" data-route="voice">市场反馈</a>
+        <!-- v8.9.15：竞品对比板块暂不对外（文件保留，LACU 板块内已含逐车对比表） -->
+        <!-- <a href="#/compare" class="nav-link" data-route="compare">竞品对比</a> -->
       </nav>
       <div class="month-picker" id="monthPicker">
         <button class="mp-btn" onclick="toggleMonthPanel(event)">
@@ -76,11 +82,20 @@
     // agentId 复用为模型ID；换模型改这里与 ai_config.json 即可
     window.AI_LARK_CONFIG = { agentId: 'doubao-seed-2-1-lite-260915', proxyUrl: '/ai' };
   </script>
-  <script src="js/data.js?v=20261016a"></script>
-  <script src="js/data_base.js?v=20261016a"></script>
-  <script src="js/data_dcd.js?v=20261016a"></script>
-  <script src="js/app.js?v=20261016a"></script>
-  <script src="js/cmp.js?v=20261016a"></script>
-  <script src="js/analysis.js?v=20261016a"></script>
+  <script src="js/data.js?v=20261118b"></script>
+  <script src="js/data_base.js?v=20261106u"></script>
+  <script src="js/data_dcd.js?v=20261106u"></script>
+  <script src="js/data_ah.js?v=20261109b"></script>
+  <script src="js/data_voice.js?v=20261119a"></script>
+  <script src="js/data_voice_summary.js?v=20261119a"></script>
+  <!-- 所有功能模块必须在 app.js 前加载，app.js 末尾 navigate() 时需要 window.renderVoice 等已就绪 -->
+  <script src="js/cmp.js?v=20261109a"></script>
+  <script src="js/analysis.js?v=20261112b"></script>
+  <script src="js/voice_overrides.js?v=20261110c"></script>
+  <script src="js/l2_names.js?v=20261116a"></script>
+  <script src="js/voice.js?v=20261119a"></script>
+  <script src="js/voice_summary.js?v=20261116a"></script>
+  <!-- 路由与渲染入口放最后 -->
+  <script src="js/app.js?v=20261119a"></script>
 </body>
 </html>
