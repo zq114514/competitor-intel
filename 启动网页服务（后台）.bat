@@ -1,4 +1,8 @@
 @echo off
-start "" /b "%~dp0.venv\Scripts\pythonw.exe" -m http.server 8765 --bind 127.0.0.1 --directory "%~dp0webapp"
-echo Service started: http://127.0.0.1:8765/
+chcp 65001 >nul
+cd /d "%~dp0"
+REM 后台启动竞品技术情报站：pythonw 无控制台窗口，已在运行时静默退出
+start "" pythonw.exe serve.py
 timeout /t 2 /nobreak >nul
+start "" http://localhost:8765
+exit
