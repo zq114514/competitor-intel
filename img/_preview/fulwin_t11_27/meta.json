@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "sid": "7411",
+  "cid": "fulwin_t11_27",
+  "album": "220四驱Ultra版",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "220后驱Max智驾版",
+    "220四驱Max智驾版",
+    "220四驱Ultra版",
+    "220后驱伯牙巨幕奢享版",
+    "220后驱双IMAX影院版",
+    "220四驱双IMAX影院版",
+    "220四驱全家乐",
+    "试装车"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M06/77/B9/autohomecar__Chto52rkDc-AOsjYACeWMuZkfJ4012.jpg",
+      "local": "/img/_preview/fulwin_t11_27/00.webp",
+      "bg": 0.479,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M02/77/92/autohomecar__ChxpVmrkDc-AEFJPACR5YX5sRHM348.jpg",
+      "local": "/img/_preview/fulwin_t11_27/01.webp",
+      "bg": 0.504,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M02/77/92/autohomecar__ChxpVmrkDc-AbuZCACfXymp7Vys486.jpg",
+      "local": "/img/_preview/fulwin_t11_27/02.webp",
+      "bg": 0.479,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/77/10/autohomecar__ChxpVWrkDc-AJOk_ACeBT1NYwfg393.jpg",
+      "local": "/img/_preview/fulwin_t11_27/03.webp",
+      "bg": 0.493,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/77/10/autohomecar__ChxpVWrkDc-AHwFVACb8HOkBJhU669.jpg",
+      "local": "/img/_preview/fulwin_t11_27/04.webp",
+      "bg": 0.475,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/77/B9/autohomecar__Chto52rkDdGAWvgLACLKFTTumh8979.jpg",
+      "local": "/img/_preview/fulwin_t11_27/05.webp",
+      "bg": 0.521,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/77/92/autohomecar__ChxpVmrkDc-AIxdJACgVFKaqScM692.jpg",
+      "local": "/img/_preview/fulwin_t11_27/06.webp",
+      "bg": 0.482,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M02/75/9D/autohomecar__ChxpV2rkDc-AP2RJACflvvh4n_4825.jpg",
+      "local": "/img/_preview/fulwin_t11_27/07.webp",
+      "bg": 0.482,
+      "hint": "非白底"
+    }
+  ]
+}

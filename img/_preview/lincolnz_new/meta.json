@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "sid": "6477",
+  "cid": "lincolnz_new",
+  "album": "2.0T 高雅强混",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "2.0T 紫骥版",
+    "2.0T 高雅强混",
+    "2.0T 尊悦",
+    "2.0T 尊尚",
+    "2.0T 尊逸",
+    "2.0T 强混 尊尚",
+    "2.0T 强混 尊逸",
+    "2.0T 强混 尊耀",
+    "2.0T 骑士特别版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/54/20/autohomecar__ChxpVmr4CRWAfsKQABphcM1NI0U555.jpg",
+      "local": "/img/_preview/lincolnz_new/00.webp",
+      "bg": 0.429,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M07/54/4F/autohomecar__Chto52r4CRWAERrUABfPYUK6yas108.jpg",
+      "local": "/img/_preview/lincolnz_new/01.webp",
+      "bg": 0.468,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/53/A0/autohomecar__ChxpVWr4CRWAe8ESACVZ3dLNxfU817.jpg",
+      "local": "/img/_preview/lincolnz_new/02.webp",
+      "bg": 0.446,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M06/54/20/autohomecar__ChxpVmr4CRaAdrG2ABjXNUK5C1s322.jpg",
+      "local": "/img/_preview/lincolnz_new/03.webp",
+      "bg": 0.479,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/54/4F/autohomecar__Chto52r4CRWAXEXgABld-OM8qLg880.jpg",
+      "local": "/img/_preview/lincolnz_new/04.webp",
+      "bg": 0.443,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/53/A0/autohomecar__ChxpVWr4CRWADXYcABc57yIoMNU636.jpg",
+      "local": "/img/_preview/lincolnz_new/05.webp",
+      "bg": 0.479,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M08/54/4F/autohomecar__Chto52r4CRWADPX9ABmrISIlcYI719.jpg",
+      "local": "/img/_preview/lincolnz_new/06.webp",
+      "bg": 0.429,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/53/A0/autohomecar__ChxpVWr4CRWAZTozABiPdrN2Avc211.jpg",
+      "local": "/img/_preview/lincolnz_new/07.webp",
+      "bg": 0.496,
+      "hint": "非白底"
+    }
+  ]
+}

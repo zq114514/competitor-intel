@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "sid": "7730",
+  "cid": "zj-r7new",
+  "album": "纯电 Max+",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "纯电 Max",
+    "纯电 Max+",
+    "纯电 Max+ 长续航版",
+    "纯电 Ultra",
+    "纯电 Max(192线激光雷达）",
+    "纯电 Max+(192线激光雷达）",
+    "纯电 UItra(192线激光雷达）",
+    "增程 Max(192线激光雷达）",
+    "增程 Max+(192线激光雷达）",
+    "增程 Ultra(192线激光雷达）",
+    "纯电 Max(896线激光雷达）",
+    "纯电 Max+(896线激光雷达）",
+    "纯电 UItra(896线激光雷达）",
+    "增程 Max(896线激光雷达）",
+    "增程 Max+(896线激光雷达）",
+    "改装版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/C7/F6/autohomecar__ChxpWGrqyr-AJM9sAGiTM14TIaw482.jpg",
+      "local": "/img/_preview/202609_zj-r7new/00.webp",
+      "bg": 0.182,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/C7/F6/autohomecar__ChxpWGrqyriAB4IMAGj_nQ5ozJs616.jpg",
+      "local": "/img/_preview/202609_zj-r7new/01.webp",
+      "bg": 0.2,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/C3/F3/autohomecar__ChtpWGrqyrqAJ7KgAGzyOPPmmeY334.jpg",
+      "local": "/img/_preview/202609_zj-r7new/02.webp",
+      "bg": 0.329,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/C7/F6/autohomecar__ChxpWGrqyriAejpFAGKHSkz0g9Y279.jpg",
+      "local": "/img/_preview/202609_zj-r7new/03.webp",
+      "bg": 0.364,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/C3/F3/autohomecar__ChtpWGrqyruATDKtAGt9Ims3dvU825.jpg",
+      "local": "/img/_preview/202609_zj-r7new/04.webp",
+      "bg": 0.218,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0B/C7/F6/autohomecar__ChxpWGrqyrWAewhSAGwC2pME-S8608.jpg",
+      "local": "/img/_preview/202609_zj-r7new/05.webp",
+      "bg": 0.171,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/C7/F7/autohomecar__ChxpV2rqyrqAF8pXAHHWAP1OK38368.jpg",
+      "local": "/img/_preview/202609_zj-r7new/06.webp",
+      "bg": 0.064,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/C7/F6/autohomecar__ChxpWGrqyr2ARLagAHWAlLxIdA4816.jpg",
+      "local": "/img/_preview/202609_zj-r7new/07.webp",
+      "bg": 0.107,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/28/4D/autohomecar__ChxpV2rcQBOAHE2bADfHtAmPtwo377.jpg",
+      "local": "/img/_preview/202609_zj-r7new/08.webp",
+      "bg": 0.229,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M01/24/7D/autohomecar__ChtpWGrcQBOABDZWACd-BaIisCw033.jpg",
+      "local": "/img/_preview/202609_zj-r7new/09.webp",
+      "bg": 0.139,
+      "hint": "非白底"
+    }
+  ]
+}

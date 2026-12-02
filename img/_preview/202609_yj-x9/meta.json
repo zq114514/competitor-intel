@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "sid": "8527",
+  "cid": "yj-x9",
+  "album": "增程 Max 长续航版",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "增程 Max 长续航版",
+    "增程 四驱 Ultra",
+    "增程 四驱 Ultra+ 长续航版",
+    "增程 四驱 Ultra+旗舰 长续航版",
+    "试装车"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M09/55/02/autohomecar__ChxpWGrhYfmAfBJcAEDGKMYmxfw935.jpg",
+      "local": "/img/_preview/202609_yj-x9/00.webp",
+      "bg": 0.093,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/54/FE/autohomecar__ChxpV2rhYfyAByZjAG71fUFQ99Q776.jpg",
+      "local": "/img/_preview/202609_yj-x9/01.webp",
+      "bg": 0.1,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/55/02/autohomecar__ChxpWGrhYfuAVmWhAEB6CweGzjc815.jpg",
+      "local": "/img/_preview/202609_yj-x9/02.webp",
+      "bg": 0.089,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/54/FE/autohomecar__ChxpV2rhYf2AP8F2AG5exHdHSXc993.jpg",
+      "local": "/img/_preview/202609_yj-x9/03.webp",
+      "bg": 0.143,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M01/55/02/autohomecar__ChxpWGrhYf2AcCE0AHraWSn51IA522.jpg",
+      "local": "/img/_preview/202609_yj-x9/04.webp",
+      "bg": 0.125,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/54/FE/autohomecar__ChxpV2rhYf2AHqwgAHLcWmR29oU387.jpg",
+      "local": "/img/_preview/202609_yj-x9/05.webp",
+      "bg": 0.136,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/51/0D/autohomecar__ChtpWGrhYfuAXCLKAHoVMn3Vrzo013.jpg",
+      "local": "/img/_preview/202609_yj-x9/06.webp",
+      "bg": 0.068,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/55/02/autohomecar__ChxpWGrhYf2AdileAHAxy39tPbA197.jpg",
+      "local": "/img/_preview/202609_yj-x9/07.webp",
+      "bg": 0.136,
+      "hint": "非白底"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "sid": "8510",
+  "cid": "bick-e7",
+  "album": "1600 超满配Pro版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "1600 超满配Turbo版",
+    "1600 大满配版",
+    "1600 超满配版",
+    "改款 1600 大满配版",
+    "1600 超满配Pro版",
+    "1600 超满配Turbo版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/BA/D4/autohomecar__ChxpVWrp7JOAImGGABiP93sI3E4873.jpg",
+      "local": "/img/_preview/bick-e7/00.webp",
+      "bg": 0.446,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0A/BB/7E/autohomecar__Chto52rp7JOALSJNABcS-8IjqXI522.jpg",
+      "local": "/img/_preview/bick-e7/01.webp",
+      "bg": 0.436,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/BA/D4/autohomecar__ChxpVWrp7JOAa2W-ABfIjZBi2pM632.jpg",
+      "local": "/img/_preview/bick-e7/02.webp",
+      "bg": 0.45,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/BB/7E/autohomecar__Chto52rp7JOAf2wXABYcjOLYzo4304.jpg",
+      "local": "/img/_preview/bick-e7/03.webp",
+      "bg": 0.482,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/BB/57/autohomecar__ChxpVmrp7JSAO-RIABjGVRVyOtM726.jpg",
+      "local": "/img/_preview/bick-e7/04.webp",
+      "bg": 0.45,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/BB/57/autohomecar__ChxpVmrp7JOAbHqkABhfNsU2ZAg046.jpg",
+      "local": "/img/_preview/bick-e7/05.webp",
+      "bg": 0.464,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M06/BA/D4/autohomecar__ChxpVWrp7JSAWpQ9ABkldnXgZpA163.jpg",
+      "local": "/img/_preview/bick-e7/06.webp",
+      "bg": 0.45,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M02/BB/57/autohomecar__ChxpVmrp7JOAOZFcABceeb5de4M482.jpg",
+      "local": "/img/_preview/bick-e7/07.webp",
+      "bg": 0.479,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0B/20/5F/autohomecar__ChxpVmrbcxOADHn5ACwjCuUiPUw828.jpg",
+      "local": "/img/_preview/bick-e7/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M07/20/83/autohomecar__Chto52rbcxKACT1zADSrh5nOZJ8859.jpg",
+      "local": "/img/_preview/bick-e7/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

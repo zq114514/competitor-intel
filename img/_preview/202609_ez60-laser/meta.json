@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "sid": "7717",
+  "cid": "ez60-laser",
+  "album": "增程200 Max激光版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "增程200 Air",
+    "增程200 Pro",
+    "增程200 Pro激光版",
+    "增程200 Max激光版",
+    "纯电600 Max激光版",
+    "增程200 Pro",
+    "增程200 Max运动版",
+    "纯电600 Pro",
+    "纯电600 Max运动版",
+    "增程200 马年版",
+    "纯电600 马年版",
+    "增程200 Pro",
+    "增程200 Air",
+    "纯电600 Pro",
+    "增程200 Air+",
+    "增程200 Max",
+    "纯电600 Max",
+    "ARATA创 概念车"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/79/2A/autohomecar__ChtpWGrJpQqAby1SAIaET9b1J6w594.jpg",
+      "local": "/img/_preview/202609_ez60-laser/00.webp",
+      "bg": 0.286,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0B/79/2A/autohomecar__ChtpWGrJpQ2AfUw1AIDjRCaoknw064.jpg",
+      "local": "/img/_preview/202609_ez60-laser/01.webp",
+      "bg": 0.125,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/7C/F6/autohomecar__ChxpV2rJpQ2Ae0YIAIcsgFDXfOc213.jpg",
+      "local": "/img/_preview/202609_ez60-laser/02.webp",
+      "bg": 0.243,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M02/79/2A/autohomecar__ChtpWGrJpQyAPF0-AHxvLlCTgs0491.jpg",
+      "local": "/img/_preview/202609_ez60-laser/03.webp",
+      "bg": 0.364,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/7C/F6/autohomecar__ChxpV2rJpQyAeReIAIFZpzb8NnI856.jpg",
+      "local": "/img/_preview/202609_ez60-laser/04.webp",
+      "bg": 0.186,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/79/2A/autohomecar__ChtpWGrJpQqAQSZmAH4S8x_PLpE743.jpg",
+      "local": "/img/_preview/202609_ez60-laser/05.webp",
+      "bg": 0.125,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M01/79/2A/autohomecar__ChtpWGrJpQ2AWSTNAIHhRsbUxz0682.jpg",
+      "local": "/img/_preview/202609_ez60-laser/06.webp",
+      "bg": 0.139,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/7C/FC/autohomecar__ChxpWGrJpQ2AYmnMAIWtxGbdR-o660.jpg",
+      "local": "/img/_preview/202609_ez60-laser/07.webp",
+      "bg": 0.254,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/EC/7D/autohomecar__ChxpWGq6MSiAD3DJADF__C7c7dQ547.jpg",
+      "local": "/img/_preview/202609_ez60-laser/08.webp",
+      "bg": 0.086,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/E8/BC/autohomecar__ChtpWGq6MSiABXU4ACl2upT6m7w256.jpg",
+      "local": "/img/_preview/202609_ez60-laser/09.webp",
+      "bg": 0.282,
+      "hint": "非白底"
+    }
+  ]
+}

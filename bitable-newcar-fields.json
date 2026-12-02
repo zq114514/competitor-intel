@@ -1,0 +1,61 @@
+[
+  { "type": "select", "name": "品牌", "multiple": false,
+    "options": [
+      { "name": "理想", "hue": "Purple" },
+      { "name": "腾势", "hue": "Blue" },
+      { "name": "蔚来", "hue": "Wathet" },
+      { "name": "广汽埃安", "hue": "Green" },
+      { "name": "吉利银河", "hue": "Carmine" },
+      { "name": "一汽奔腾", "hue": "Orange" },
+      { "name": "小米", "hue": "Red" },
+      { "name": "极狐", "hue": "Turquoise" },
+      { "name": "广汽传祺", "hue": "Purple" }
+    ] },
+  { "type": "text", "name": "指导价/价格区间" },
+  { "type": "select", "name": "动力形式", "multiple": false,
+    "options": [
+      { "name": "纯电" }, { "name": "插混" }, { "name": "增程+纯电" }
+    ] },
+  { "type": "select", "name": "车型类别", "multiple": false,
+    "options": [
+      { "name": "大型MPV" }, { "name": "大六座SUV" }, { "name": "轿跑SUV" },
+      { "name": "家用SUV" }, { "name": "运动轿车" }, { "name": "跨界SUV" },
+      { "name": "高性能SUV" }, { "name": "中型SUV" }, { "name": "方盒子SUV" }
+    ] },
+  { "type": "text", "name": "续航" },
+  { "type": "datetime", "name": "上市日期", "style": { "format": "yyyy-MM-dd" } },
+  { "type": "select", "name": "覆盖维度", "multiple": true,
+    "options": [
+      { "name": "SE1-造型美学", "hue": "Yellow" },
+      { "name": "SE1-感知质量", "hue": "Yellow" },
+      { "name": "SE2-人机友好性", "hue": "Wathet" },
+      { "name": "SE2-空气质量", "hue": "Wathet" },
+      { "name": "SE2-热学舒适", "hue": "Wathet" },
+      { "name": "SE2-座椅舒适性", "hue": "Wathet" },
+      { "name": "SE2-NVH舒适性", "hue": "Wathet" },
+      { "name": "SE3-纵向动力性", "hue": "Red" },
+      { "name": "SE3-动态操稳", "hue": "Red" },
+      { "name": "SE3-越野通过性", "hue": "Red" },
+      { "name": "SE4-监控预防", "hue": "Carmine" },
+      { "name": "SE4-碰撞保护", "hue": "Carmine" },
+      { "name": "SE4-防盗防灾", "hue": "Carmine" },
+      { "name": "SE5-能耗与续航", "hue": "Green" },
+      { "name": "SE5-充放电", "hue": "Green" },
+      { "name": "SE5-用车成本", "hue": "Green" },
+      { "name": "SE6-人机交互", "hue": "Purple" },
+      { "name": "SE6-娱乐互联", "hue": "Purple" },
+      { "name": "SE6-智能驾驶", "hue": "Purple" },
+      { "name": "SE7-可靠耐久", "hue": "Gray" },
+      { "name": "SE7-防尘防水", "hue": "Gray" },
+      { "name": "SE7-整车耐候性", "hue": "Gray" },
+      { "name": "SE7-抗腐蚀老化", "hue": "Gray" },
+      { "name": "SE7-电磁兼容性", "hue": "Gray" },
+      { "name": "SE7-挥发和排放", "hue": "Gray" },
+      { "name": "SE7-回收再循环", "hue": "Gray" }
+    ] },
+  { "type": "text", "name": "USP卖点" },
+  { "type": "text", "name": "信息来源" },
+  { "type": "attachment", "name": "车型图" },
+  { "type": "checkbox", "name": "是否重点车型" },
+  { "type": "text", "name": "入选理由" }
+]

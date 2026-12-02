@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "sid": "8662",
+  "cid": "mona-l05",
+  "album": "纯电 635 Ultra SE",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "纯电 535 Max",
+    "纯电 635 Max",
+    "纯电 635 Ultra SE",
+    "增程 1310 Ultra SE"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/AA/74/autohomecar__ChxpVWrOGC2Ac1vkACZ81XONd2Y638.jpg",
+      "local": "/img/_preview/202610_mona-l05/00.webp",
+      "bg": 0.089,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/AA/76/autohomecar__ChxpVmrOGC6AAiRaACh41qCST6c181.jpg",
+      "local": "/img/_preview/202610_mona-l05/01.webp",
+      "bg": 0.175,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/AA/76/autohomecar__ChxpVmrOGC2ASx7vACnOprKS4zY181.jpg",
+      "local": "/img/_preview/202610_mona-l05/02.webp",
+      "bg": 0.086,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M00/AA/96/autohomecar__Chto52rOGC6AF9saAC3mNTKhzrA754.jpg",
+      "local": "/img/_preview/202610_mona-l05/03.webp",
+      "bg": 0.071,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M02/AA/74/autohomecar__ChxpVWrOGC2AXMCWACvEvI8kwJM710.jpg",
+      "local": "/img/_preview/202610_mona-l05/04.webp",
+      "bg": 0.089,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/AA/74/autohomecar__ChxpVWrOGC6AbADiACgVDIsvJYo872.jpg",
+      "local": "/img/_preview/202610_mona-l05/05.webp",
+      "bg": 0.1,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/AA/96/autohomecar__Chto52rOGC6AOStuACqnSkHZGhM980.jpg",
+      "local": "/img/_preview/202610_mona-l05/06.webp",
+      "bg": 0.093,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/AA/96/autohomecar__Chto52rOGC6AaFvcACrdRCZWyzo779.jpg",
+      "local": "/img/_preview/202610_mona-l05/07.webp",
+      "bg": 0.068,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/AA/0F/autohomecar__ChxpVWrOC4OAEVIAAFysxxCf1sU932.jpg",
+      "local": "/img/_preview/202610_mona-l05/08.webp",
+      "bg": 0.086,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/AA/0F/autohomecar__ChxpVWrOC4KAdFs8AFraQhs7HPE636.jpg",
+      "local": "/img/_preview/202610_mona-l05/09.webp",
+      "bg": 0.125,
+      "hint": "非白底"
+    }
+  ]
+}

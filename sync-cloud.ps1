@@ -175,6 +175,7 @@ function Sync-One($plat, $token, $owner, $repo, $branch, $items) {
       Invoke-RestMethod -Uri $url -Method $method -Headers $headers -Body $bodyBytes -ContentType 'application/json; charset=utf-8' -TimeoutSec 30 -ErrorAction Stop | Out-Null
       if ($remoteSha) { Write-Host ("  UPDATED  " + $it.Rel) -ForegroundColor Green; $nUpd++ }
       else           { Write-Host ("  NEW       " + $it.Rel) -ForegroundColor Cyan;  $nNew++ }
+      Start-Sleep -Milliseconds 300  # 节流，避免触发 GitHub 429/409
     } catch {
       $msg = $_.Exception.Message
       Write-Host ("  FAIL      " + $it.Rel + " : " + $msg.Substring(0,[Math]::Min(70,$msg.Length))) -ForegroundColor Red

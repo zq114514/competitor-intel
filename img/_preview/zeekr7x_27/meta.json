@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "sid": "7777",
+  "cid": "zeekr7x_27",
+  "album": "103kWh 后驱Max版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "75kWh 后驱Max版",
+    "85kWh 后驱Max+版",
+    "103kWh 后驱Max+版",
+    "103kWh 四驱Ultra版",
+    "75kWh 后驱Max版",
+    "103kWh 后驱Max版",
+    "103kWh 四驱Ultra版",
+    "中国香港车展版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/A9/A6/autohomecar__ChtpWGlvMoWANTwZADDsORdBY7Q659.jpg",
+      "local": "/img/_preview/zeekr7x_27/00.webp",
+      "bg": 0.279,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/A9/EF/autohomecar__ChxpWGlvMoWAfCwnAC_hVO-lvSA763.jpg",
+      "local": "/img/_preview/zeekr7x_27/01.webp",
+      "bg": 0.3,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M02/A9/E6/autohomecar__ChxpV2lvMoWAYLkcAC-AFiawlkk517.jpg",
+      "local": "/img/_preview/zeekr7x_27/02.webp",
+      "bg": 0.379,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/AE/75/autohomecar__Chto52lvMoSAZgt8AC7R3l7woxQ586.jpg",
+      "local": "/img/_preview/zeekr7x_27/03.webp",
+      "bg": 0.304,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M02/A9/EF/autohomecar__ChxpWGlvMoKAVatLAC-DieGtVbg482.jpg",
+      "local": "/img/_preview/zeekr7x_27/04.webp",
+      "bg": 0.396,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/A9/EF/autohomecar__ChxpWGlvMoWAJWiWAC4pJbZzaGY522.jpg",
+      "local": "/img/_preview/zeekr7x_27/05.webp",
+      "bg": 0.25,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M01/A9/EF/autohomecar__ChxpWGlvMoSAaDXzAC7ZBDoIjas078.jpg",
+      "local": "/img/_preview/zeekr7x_27/06.webp",
+      "bg": 0.371,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M04/A9/E6/autohomecar__ChxpV2lvMoSANXRNAC7mXMjZ_W0085.jpg",
+      "local": "/img/_preview/zeekr7x_27/07.webp",
+      "bg": 0.386,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/94/4D/autohomecar__ChxpVWlsdk2AK0pwADHgiCVCsoQ426.jpg",
+      "local": "/img/_preview/zeekr7x_27/08.webp",
+      "bg": 0.293,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/53/D1/autohomecar__Chto52lmK_iAX0ZaAC1gdVmG5_k132.jpg",
+      "local": "/img/_preview/zeekr7x_27/09.webp",
+      "bg": 0.004,
+      "hint": "非白底"
+    }
+  ]
+}

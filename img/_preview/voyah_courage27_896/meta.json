@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "sid": "7728",
+  "cid": "voyah_courage27_896",
+  "album": "后驱896线乾崑版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "后驱896线乾崑版",
+    "四驱896线乾崑版",
+    "后驱乾崑版",
+    "后驱乾崑Max",
+    "四驱乾崑版",
+    "超长续航乾崑版",
+    "长续航智享版",
+    "长续航超充版",
+    "超长续航智享版",
+    "四驱全球版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/6F/D3/autohomecar__ChxpVWr62q6AZMTxADTx7lQyT4A469.jpg",
+      "local": "/img/_preview/voyah_courage27_896/00.webp",
+      "bg": 0.339,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/6F/D3/autohomecar__ChxpVWr62rCAZi1KADF01H3WQgE636.jpg",
+      "local": "/img/_preview/voyah_courage27_896/01.webp",
+      "bg": 0.4,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0A/70/54/autohomecar__ChxpVmr62q6AMsfjAC_S3c3T7gA583.jpg",
+      "local": "/img/_preview/voyah_courage27_896/02.webp",
+      "bg": 0.411,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M06/70/54/autohomecar__ChxpVmr62q6AXa1uAC-SZysohsw269.jpg",
+      "local": "/img/_preview/voyah_courage27_896/03.webp",
+      "bg": 0.364,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/70/84/autohomecar__Chto52r62rCAfyKjADKkuGMKfu8897.jpg",
+      "local": "/img/_preview/voyah_courage27_896/04.webp",
+      "bg": 0.329,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/70/54/autohomecar__ChxpVmr62rCAE-bjADQHEjIMsiU582.jpg",
+      "local": "/img/_preview/voyah_courage27_896/05.webp",
+      "bg": 0.35,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/6F/D3/autohomecar__ChxpVWr62rGAM8pqADWvvUuBcDg846.jpg",
+      "local": "/img/_preview/voyah_courage27_896/06.webp",
+      "bg": 0.304,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/70/54/autohomecar__ChxpVmr62rCAO8-MADHM3LVMicY461.jpg",
+      "local": "/img/_preview/voyah_courage27_896/07.webp",
+      "bg": 0.382,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M04/47/05/autohomecar__ChxpWGr2hoWANOiYAGqlssvQTKs531.jpg",
+      "local": "/img/_preview/voyah_courage27_896/08.webp",
+      "bg": 0.029,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M07/42/D9/autohomecar__ChtpWGr2houASMJMAGR9Qdv5Wnk726.jpg",
+      "local": "/img/_preview/voyah_courage27_896/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

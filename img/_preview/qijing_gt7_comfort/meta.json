@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "sid": "8424",
+  "cid": "qijing_gt7_comfort",
+  "album": "标准版",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "增程 舒享版",
+    "标准版",
+    "Ultra",
+    "Ultra 超长续航",
+    "Ultra+三电机 四驱"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M05/40/47/autohomecar__Chto52oySD2ADCU4AEGUXT7oxs4674.jpg",
+      "local": "/img/_preview/qijing_gt7_comfort/00.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    }
+  ]
+}

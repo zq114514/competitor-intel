@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "sid": "4402",
+  "cid": "lynk03_27",
+  "album": "2.0TD 自动 Ultra",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "1.5T DCT Halo+",
+    "2.0T 自动 Ultra+",
+    "1.5TD DCT Plus",
+    "1.5TD DCT Pro",
+    "1.5TD DCT Halo",
+    "2.0TD 自动 Ultra",
+    "2.0TD 大尾翼版",
+    "03+ 2.0TD 自动 性能进阶版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/09/0C/autohomecar__ChtpWGjxBqCAaVv-ACI2L6ORLpI829.jpg",
+      "local": "/img/_preview/lynk03_27/00.webp",
+      "bg": 0.25,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/09/18/autohomecar__ChxpV2jxBqGAXaRqAB-RzM-B2ls788.jpg",
+      "local": "/img/_preview/lynk03_27/01.webp",
+      "bg": 0.254,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/09/0C/autohomecar__ChtpWGjxBqGAPUjQACEc-WUXO5Y756.jpg",
+      "local": "/img/_preview/lynk03_27/02.webp",
+      "bg": 0.261,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/09/0C/autohomecar__ChtpWGjxBqCABUtiAC3nkFSwH0o417.jpg",
+      "local": "/img/_preview/lynk03_27/03.webp",
+      "bg": 0.243,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0B/09/0C/autohomecar__ChtpWGjxBqCATdukACKOWYvzlgA329.jpg",
+      "local": "/img/_preview/lynk03_27/04.webp",
+      "bg": 0.229,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M01/09/0C/autohomecar__ChtpWGjxBqCADad_ACpNdq537-U974.jpg",
+      "local": "/img/_preview/lynk03_27/05.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/09/18/autohomecar__ChxpV2jxBqCAHUiJACIiCrFQGDI089.jpg",
+      "local": "/img/_preview/lynk03_27/06.webp",
+      "bg": 0.189,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M03/09/0C/autohomecar__ChtpWGjxBqGATfwlACwqCoq8W34935.jpg",
+      "local": "/img/_preview/lynk03_27/07.webp",
+      "bg": 0.204,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/EB/7E/autohomecar__Chto52jvDJeASmPVAEP1D56KKGk019.jpg",
+      "local": "/img/_preview/lynk03_27/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/EB/5E/autohomecar__ChxpVmjvC-KAN0SeAERiGg0LM7A891.jpg",
+      "local": "/img/_preview/lynk03_27/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

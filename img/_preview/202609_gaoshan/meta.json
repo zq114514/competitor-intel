@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "sid": "7076",
+  "cid": "gaoshan",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "高山8智慧版",
+    "高山9智慧版",
+    "四驱高山7 SUV版",
+    "四驱高山7",
+    "四驱高山8",
+    "四驱高山9",
+    "高山福祉版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M01/0E/18/autohomecar__ChtpWGrZtX-AZLGiADOzQrVWuEU256.jpg",
+      "local": "/img/_preview/202609_gaoshan/00.webp",
+      "bg": 0.993,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M03/11/E9/autohomecar__ChxpV2rZtXuAIFxUADl6HLoavos744.jpg",
+      "local": "/img/_preview/202609_gaoshan/01.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M0A/11/E9/autohomecar__ChxpV2rZtXuACkAVACzloEqNMeo309.jpg",
+      "local": "/img/_preview/202609_gaoshan/02.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M02/0F/54/autohomecar__Chto52rZtXyAFNZzADEV21_ioJo394.jpg",
+      "local": "/img/_preview/202609_gaoshan/03.webp",
+      "bg": 0.832,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M08/0E/18/autohomecar__ChtpWGrZtXuAdqp9ADId3LElZ3M360.jpg",
+      "local": "/img/_preview/202609_gaoshan/04.webp",
+      "bg": 0.975,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M02/0E/B0/autohomecar__ChxpVWrZtXuAaUAkADAEDuwcwuo326.jpg",
+      "local": "/img/_preview/202609_gaoshan/05.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M09/0F/31/autohomecar__ChxpVmrZtXuAHvzaACxDOFM1_nw728.jpg",
+      "local": "/img/_preview/202609_gaoshan/06.webp",
+      "bg": 0.868,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M0A/0E/18/autohomecar__ChtpWGrZtX2AdSJ_ADRhOj2gCLc137.jpg",
+      "local": "/img/_preview/202609_gaoshan/07.webp",
+      "bg": 0.486,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M05/11/E9/autohomecar__ChxpV2rZtX2AXp3gAFL-lBS1_54715.jpg",
+      "local": "/img/_preview/202609_gaoshan/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M00/11/E9/autohomecar__ChxpV2rZtXyAbbCpAFaKwLBCA7s627.jpg",
+      "local": "/img/_preview/202609_gaoshan/09.webp",
+      "bg": 0.032,
+      "hint": "非白底"
+    }
+  ]
+}

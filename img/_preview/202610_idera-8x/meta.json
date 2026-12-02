@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "sid": "8688",
+  "cid": "idera-8x",
+  "album": "Ultra 长续航版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "Pro",
+    "Max",
+    "Max 长续航版",
+    "Ultra 长续航版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0A/ED/50/autohomecar__ChxpWGrWHLCAUxfQACfFU9fkQPM018.jpg",
+      "local": "/img/_preview/202610_idera-8x/00.webp",
+      "bg": 0.375,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/E9/80/autohomecar__ChtpWGrWHLKAHPq5ACnFsq535cE369.jpg",
+      "local": "/img/_preview/202610_idera-8x/01.webp",
+      "bg": 0.421,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M03/ED/58/autohomecar__ChxpWGrWHLaAf4VVACpglMB0FSE506.jpg",
+      "local": "/img/_preview/202610_idera-8x/02.webp",
+      "bg": 0.446,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0A/ED/58/autohomecar__ChxpWGrWHLOATJusACv4NRluemM321.jpg",
+      "local": "/img/_preview/202610_idera-8x/03.webp",
+      "bg": 0.393,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0A/ED/4A/autohomecar__ChxpV2rWHLCAbfKNAC528HZZZRQ501.jpg",
+      "local": "/img/_preview/202610_idera-8x/04.webp",
+      "bg": 0.346,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/E9/78/autohomecar__ChtpWGrWHK-ABDWeAChMk2yD7uA776.jpg",
+      "local": "/img/_preview/202610_idera-8x/05.webp",
+      "bg": 0.439,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/B3/FB/autohomecar__ChxpV2rO-u-AGXWEADuM7XvrUHA223.jpg",
+      "local": "/img/_preview/202610_idera-8x/06.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M01/B4/02/autohomecar__ChxpWGrO-u6AXUtaACJfnxJM1_Y636.jpg",
+      "local": "/img/_preview/202610_idera-8x/07.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/B0/30/autohomecar__ChtpWGrO-u6AdKfKACRigl0-UrY067.jpg",
+      "local": "/img/_preview/202610_idera-8x/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M07/B0/30/autohomecar__ChtpWGrO-u6AMaKqAD6Mq5Jfzqs550.jpg",
+      "local": "/img/_preview/202610_idera-8x/09.webp",
+      "bg": 0.011,
+      "hint": "非白底"
+    }
+  ]
+}

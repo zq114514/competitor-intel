@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "sid": "8609",
+  "cid": "epm8ty",
+  "album": "左前45°（外观首张+款型首张）",
+  "local": true,
+  "mode": "pose",
+  "hasMore": false,
+  "albums": [
+    "增程 300Pro 乾崑版",
+    "增程 300Max 乾崑版",
+    "纯电 600Pro 乾崑版",
+    "纯电 600Max 乾崑版",
+    "600Pro 天元激光版",
+    "600Max 天元激光版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/A7/59/autohomecar__ChxpVWrpQFCAVMEvABSU4kM_Cek730.jpg",
+      "local": "/img/_preview/posetest_epm8ty/00.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/8F/82/autohomecar__ChxpWGprHjSAPi32ACtcfHrnpUo236.jpg",
+      "local": "/img/_preview/posetest_epm8ty/01.webp",
+      "bg": 0.011,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/3D/19/autohomecar__ChxpWGoyKjuAGTElACxnLCXrYHQ184.jpg",
+      "local": "/img/_preview/posetest_epm8ty/02.webp",
+      "bg": 0.661,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M02/6B/08/autohomecar__ChxpVmpm1aWAAvhOADMlV3HWh10373.jpg",
+      "local": "/img/_preview/posetest_epm8ty/03.webp",
+      "bg": 0.246,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M08/A5/4A/autohomecar__ChxpVWptV6qAVko4ACyMlz-dfyE353.jpg",
+      "local": "/img/_preview/posetest_epm8ty/04.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0A/AD/4E/autohomecar__ChtpWGr-AWSAYXIpAF49YybAlB8764.jpg",
+      "local": "/img/_preview/posetest_epm8ty/05.webp",
+      "bg": 0.25,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M07/E9/A5/autohomecar__ChxpVWrsv8aAXL4ZAC-fzu1g44Y348.jpg",
+      "local": "/img/_preview/posetest_epm8ty/06.webp",
+      "bg": 0.264,
+      "hint": "非白底"
+    }
+  ]
+}

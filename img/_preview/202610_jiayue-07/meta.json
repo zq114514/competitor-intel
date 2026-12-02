@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "sid": "8599",
+  "cid": "jiayue-07",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "220激光雷达版",
+    "320激光雷达版",
+    "320激光雷达智尊版",
+    "Concept"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/0C/94/autohomecar__ChxpWGp5PH6AalJMACA7cejcx74463.jpg",
+      "local": "/img/_preview/202610_jiayue-07/00.webp",
+      "bg": 0.75,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0A/09/93/autohomecar__ChtpWGp5PH6AeuwmABsjA_kWvH0801.jpg",
+      "local": "/img/_preview/202610_jiayue-07/01.webp",
+      "bg": 0.829,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/09/93/autohomecar__ChtpWGp5PH6AF_eeAB9_7B1VCA0327.jpg",
+      "local": "/img/_preview/202610_jiayue-07/02.webp",
+      "bg": 0.771,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M09/0C/8A/autohomecar__ChxpV2p5PH6AY1XwAB69jL7G8eI604.jpg",
+      "local": "/img/_preview/202610_jiayue-07/03.webp",
+      "bg": 0.764,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/0C/94/autohomecar__ChxpWGp5PH-Ad2_RAB_2Uozf--8643.jpg",
+      "local": "/img/_preview/202610_jiayue-07/04.webp",
+      "bg": 0.775,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/09/93/autohomecar__ChtpWGp5PH6AHNCgABqmvBrf43o716.jpg",
+      "local": "/img/_preview/202610_jiayue-07/05.webp",
+      "bg": 0.921,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/0C/94/autohomecar__ChxpWGp5PH6AETX9AB_R4MPcw_c187.jpg",
+      "local": "/img/_preview/202610_jiayue-07/06.webp",
+      "bg": 0.75,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M09/0C/8A/autohomecar__ChxpV2p5PH6AbmwUAB5VSJ5KQYA237.jpg",
+      "local": "/img/_preview/202610_jiayue-07/07.webp",
+      "bg": 0.754,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M02/08/0D/autohomecar__ChxpWGp4nVuATQBeADEac8Pw0kA206.jpg",
+      "local": "/img/_preview/202610_jiayue-07/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/08/04/autohomecar__ChxpV2p4nVuAdHCuACP8IPO8Q04649.jpg",
+      "local": "/img/_preview/202610_jiayue-07/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

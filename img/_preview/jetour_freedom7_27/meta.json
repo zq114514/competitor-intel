@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "sid": "7828",
+  "cid": "jetour_freedom7_27",
+  "album": "自由者7 PLUS 2.0TD XWD穿越",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "自由者7 1.5TD舒享",
+    "自由者7 1.5TD舒享+",
+    "试装车",
+    "骏马版 1.5TD DCT 探索",
+    "骏马版 1.5TD DCT 发现",
+    "自由者7 PLUS 2.0TD XWD穿越",
+    "自由者7 PLUS 2.0TD XWD征服",
+    "1.5TD DCT 探索",
+    "1.5TD DCT 发现",
+    "1.5TD DCT 探索+",
+    "1.5TD DCT 发现+",
+    "2.0TD 穿越",
+    "2.0TD XWD穿越",
+    "2.0TD XWD征服"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/0D/DE/autohomecar__Chto52pF9jCAcFb4ACU5nvfzORI725.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/00.webp",
+      "bg": 0.518,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/0D/E0/autohomecar__ChxpWGpF9jCAUiMJACCOCm93PnA612.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/01.webp",
+      "bg": 0.586,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M08/0D/C9/autohomecar__ChxpVmpF9jCARmNGACVd-6Ms1Zo504.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/02.webp",
+      "bg": 0.486,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0A/0D/C9/autohomecar__ChxpVmpF9jGAGF6dACRzfHNofwo222.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/03.webp",
+      "bg": 0.346,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/0D/C9/autohomecar__ChxpVmpF9jGAG3MVACVWa__d4Vk376.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/04.webp",
+      "bg": 0.525,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/0D/C9/autohomecar__ChxpVWpF9jKAL9E_ACHcGx2xRMs347.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/05.webp",
+      "bg": 0.468,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/0D/C9/autohomecar__ChxpVmpF9jCAeUSQACXcS75hKxU773.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/06.webp",
+      "bg": 0.414,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/0D/C9/autohomecar__ChxpVWpF9jGAIWr3ACQ6iBJWcVI207.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/07.webp",
+      "bg": 0.036,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/2F/79/autohomecar__ChxpWGoZNMOAaantACFXfecmmkQ330.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/08.webp",
+      "bg": 0.196,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/2D/21/autohomecar__ChtpWGoZNNeAYx2yACKFNZ7O-co291.jpg",
+      "local": "/img/_preview/jetour_freedom7_27/09.webp",
+      "bg": 0.096,
+      "hint": "非白底"
+    }
+  ]
+}

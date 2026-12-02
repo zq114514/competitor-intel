@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "sid": "5569",
+  "cid": "ec6-aura",
+  "album": "冠军纪念版 100kWh",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "100kWh",
+    "灵韵特别版 100kWh",
+    "自然奇境版 100kWh",
+    "冠军纪念版 100kWh"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/CC/D8/autohomecar__ChxpWGo_1I6AKeeVABZL2VpwLFo161.jpg",
+      "local": "/img/_preview/202609_ec6-aura/00.webp",
+      "bg": 0.211,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M00/CC/D0/autohomecar__ChxpV2o_1JCAUcF1ABMng7rEfvc461.jpg",
+      "local": "/img/_preview/202609_ec6-aura/01.webp",
+      "bg": 0.093,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/CC/D0/autohomecar__ChxpV2o_1JGAM9dwABOGFgBoKjI511.jpg",
+      "local": "/img/_preview/202609_ec6-aura/02.webp",
+      "bg": 0.214,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/CC/D0/autohomecar__ChxpV2o_1I-AAcy6ABU3b03i53w813.jpg",
+      "local": "/img/_preview/202609_ec6-aura/03.webp",
+      "bg": 0.175,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M04/CC/D8/autohomecar__ChxpWGo_1JCAfrAQABTbqEYvWO4558.jpg",
+      "local": "/img/_preview/202609_ec6-aura/04.webp",
+      "bg": 0.118,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/CA/54/autohomecar__ChtpWGo_1I6AL-0LABHa5NvzsgA598.jpg",
+      "local": "/img/_preview/202609_ec6-aura/05.webp",
+      "bg": 0.193,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M05/CC/D8/autohomecar__ChxpWGo_1JCAZMamABMFzNLZ6Nc845.jpg",
+      "local": "/img/_preview/202609_ec6-aura/06.webp",
+      "bg": 0.229,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/CC/D8/autohomecar__ChxpWGo_1I6AR5FmABCs-jnRYl8664.jpg",
+      "local": "/img/_preview/202609_ec6-aura/07.webp",
+      "bg": 0.382,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/3D/62/autohomecar__ChxpVmoyE62APyVUAEaNuePDe5c143.jpg",
+      "local": "/img/_preview/202609_ec6-aura/08.webp",
+      "bg": 0.168,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M01/3B/D8/autohomecar__ChxpWGoyE6iAaNumAFB-Q87p-Nc019.jpg",
+      "local": "/img/_preview/202609_ec6-aura/09.webp",
+      "bg": 0.004,
+      "hint": "非白底"
+    }
+  ]
+}

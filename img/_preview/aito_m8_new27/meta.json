@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "sid": "8003",
+  "cid": "aito_m8_new27",
+  "album": "增程 四驱Max+ 5座",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "增程 四驱Max+  6座",
+    "增程 四驱Ultra 6座",
+    "增程 四驱Max+ 5座",
+    "增程 四驱Ultra 5座",
+    "纯电 后驱Max+ 6座",
+    "纯电 后驱Ultra 6座",
+    "纯电 四驱Ultra 6座",
+    "纯电 四驱Ultra 5座"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/A1/6C/autohomecar__ChxpVWroktGAC5kxADx-D4jGpP4951.jpg",
+      "local": "/img/_preview/aito_m8_new27/00.webp",
+      "bg": 0.293,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M02/A1/EE/autohomecar__ChxpVmroktSAW0I5ADzbRNnyhMg821.jpg",
+      "local": "/img/_preview/aito_m8_new27/01.webp",
+      "bg": 0.364,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/A1/EE/autohomecar__ChxpVmrokuGAJhLHADvPYQiT_rc256.jpg",
+      "local": "/img/_preview/aito_m8_new27/02.webp",
+      "bg": 0.332,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/A1/6C/autohomecar__ChxpVWroktaAEWCLAEBkp73whZo637.jpg",
+      "local": "/img/_preview/aito_m8_new27/03.webp",
+      "bg": 0.246,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/9C/72/autohomecar__ChtpWGrokwSAFobpAD24P2XJEq4560.jpg",
+      "local": "/img/_preview/aito_m8_new27/04.webp",
+      "bg": 0.354,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/A1/EE/autohomecar__ChxpVmroktGAKGiQADoq4cpgktA166.jpg",
+      "local": "/img/_preview/aito_m8_new27/05.webp",
+      "bg": 0.368,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/A2/16/autohomecar__Chto52roktSALG8MAD-WfmvRsnk688.jpg",
+      "local": "/img/_preview/aito_m8_new27/06.webp",
+      "bg": 0.361,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M05/A1/EE/autohomecar__ChxpVmrokteAEgj5AD7prSFTCpU595.jpg",
+      "local": "/img/_preview/aito_m8_new27/07.webp",
+      "bg": 0.346,
+      "hint": "非白底"
+    }
+  ]
+}

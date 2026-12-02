@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "sid": "8769",
+  "cid": "baic-xingtan5x",
+  "album": "插电混动 285km 四驱 乾崑智驾版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "插电混动 310km 两驱 乾崑智驾版",
+    "插电混动 285km 四驱 乾崑智驾版",
+    "纯电 625km 乾崑智驾版",
+    "纯电 625km 乾崑智驾舒享版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M02/F6/32/autohomecar__ChtpWGrXJEeAdsrmADmZSOlWJrs071.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/00.webp",
+      "bg": 0.389,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M08/F6/32/autohomecar__ChtpWGrXJEeAWQxTADXFiDdQoGM410.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/01.webp",
+      "bg": 0.389,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/F6/32/autohomecar__ChtpWGrXJEeAGX5XADlzWnGVE3U521.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/02.webp",
+      "bg": 0.393,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/FA/09/autohomecar__ChxpWGrXJEeAa_CfADQZPMzmULc144.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/03.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/FA/09/autohomecar__ChxpWGrXJEeADnJpADpxS1ZA2xA698.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/04.webp",
+      "bg": 0.421,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M07/FA/03/autohomecar__ChxpV2rXJEeAFf4pADKdTOJ-fn8310.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/05.webp",
+      "bg": 0.064,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/FA/03/autohomecar__ChxpV2rXJEeAcZ6WADmJpjwlSMk167.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/06.webp",
+      "bg": 0.486,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/FA/03/autohomecar__ChxpV2rXJEeAUF0ZADUu7qgCO7s434.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/07.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M09/9B/5B/autohomecar__ChxpVWrMY4GAJiA2ACctJ2Oydyo890.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/08.webp",
+      "bg": 0.05,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M06/9B/5B/autohomecar__ChxpVmrMY4GAXUH1ACkitoFL6JA133.jpg",
+      "local": "/img/_preview/202610_baic-xingtan5x/09.webp",
+      "bg": 0.004,
+      "hint": "非白底"
+    }
+  ]
+}

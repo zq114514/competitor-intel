@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "sid": "8596",
+  "cid": "fangchengs",
+  "album": "GT 850KM云辇A后驱版",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "730KM云辇C后驱版",
+    "900KM云辇A后驱版",
+    "900KM云辇M后驱版",
+    "750KM云辇A四驱版",
+    "750KM云辇M四驱版",
+    "GT 850KM云辇A后驱版",
+    "GT 850KM云辇M后驱版",
+    "GT 730KM云辇M四驱版",
+    "SL"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/AE/98/autohomecar__Chto52r9_uyAc6OJADVBZqEEHbk972.jpg",
+      "local": "/img/_preview/202609_fangchengs/00.webp",
+      "bg": 0.118,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/B1/5B/autohomecar__ChxpWGr9_uWAV6d9AC4-tj9k4hM247.jpg",
+      "local": "/img/_preview/202609_fangchengs/01.webp",
+      "bg": 0.157,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M02/B1/5B/autohomecar__ChxpWGr9_uWAIjBMAC8dWwzoz1s505.jpg",
+      "local": "/img/_preview/202609_fangchengs/02.webp",
+      "bg": 0.014,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/AE/98/autohomecar__Chto52r9_uyAf_oSADYariNJqak334.jpg",
+      "local": "/img/_preview/202609_fangchengs/03.webp",
+      "bg": 0.089,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/AD/E5/autohomecar__ChxpVWr9_uyAIMfsADJ6oucWRGM394.jpg",
+      "local": "/img/_preview/202609_fangchengs/04.webp",
+      "bg": 0.079,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0B/AD/E5/autohomecar__ChxpVWr9_ueAHIzXAC4hpAARRd4025.jpg",
+      "local": "/img/_preview/202609_fangchengs/05.webp",
+      "bg": 0.014,
+      "hint": "非白底"
+    }
+  ]
+}

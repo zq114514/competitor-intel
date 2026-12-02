@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "sid": "7072",
+  "cid": "tiggo9_falcon700",
+  "album": "2.0T 自动两驱臻享版",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "2.0T 双离合两驱豪享版",
+    "2.0T 双离合两驱奢享版",
+    "2.0T 自动两驱臻享版",
+    "2.0T 自动四驱猎鹰500版",
+    "改款 2.0T 自动两驱臻享版",
+    "2.0T 双离合两驱舒享版",
+    "2.0T 双离合两驱豪享版",
+    "2.0T 自动两驱耀享版",
+    "2.0T 自动四驱臻享版",
+    "9X 2.0T 自动两驱豪华型",
+    "9X 2.0T 自动两驱尊贵型",
+    "9X 2.0T 自动两驱领航型"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/D6/2B/autohomecar__ChxpV2oQE_6AEGhIACyBRQm0e90297.jpg",
+      "local": "/img/_preview/tiggo9_falcon700/00.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0B/DA/B8/autohomecar__ChxpVmoQE_2AcZBpAC1oCc9ZhNQ336.jpg",
+      "local": "/img/_preview/tiggo9_falcon700/01.webp",
+      "bg": 0.143,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M02/D6/33/autohomecar__ChxpWGoQE_yALpowACvpPqy0sI0950.jpg",
+      "local": "/img/_preview/tiggo9_falcon700/02.webp",
+      "bg": 0.218,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0A/D6/2B/autohomecar__ChxpV2oQE_yACAuSAC7TT5HQACA937.jpg",
+      "local": "/img/_preview/tiggo9_falcon700/03.webp",
+      "bg": 0.196,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0B/D6/2B/autohomecar__ChxpV2oQE_2ADrQqACn_00oZRHc361.jpg",
+      "local": "/img/_preview/tiggo9_falcon700/04.webp",
+      "bg": 0.132,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/DA/CC/autohomecar__Chto52oQE_2ACijWACjBwOvAobM544.jpg",
+      "local": "/img/_preview/tiggo9_falcon700/05.webp",
+      "bg": 0.118,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/D3/DA/autohomecar__ChtpWGoQE_2AGi1lACrHj-HWpiU168.jpg",
+      "local": "/img/_preview/tiggo9_falcon700/06.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/D6/2B/autohomecar__ChxpV2oQE_2AfH6VACvyNo4meFo581.jpg",
+      "local": "/img/_preview/tiggo9_falcon700/07.webp",
+      "bg": 0.25,
+      "hint": "非白底"
+    }
+  ]
+}

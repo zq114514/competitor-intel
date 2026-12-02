@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "sid": "8839",
+  "cid": "traveler7_huawei",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "两驱Max",
+    "两驱Max+",
+    "华为乾崑智驾版 四驱Ultra"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/A8/C1/autohomecar__ChxpV2qXxAuAXQMCACPk1uU17rs744.jpg",
+      "local": "/img/_preview/traveler7_huawei/00.webp",
+      "bg": 0.739,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/A8/C1/autohomecar__ChxpV2qXxAyAD2x4AB_qpQioIkE648.jpg",
+      "local": "/img/_preview/traveler7_huawei/01.webp",
+      "bg": 0.754,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/A8/CC/autohomecar__ChxpWGqXxAuAdHc6ACP80J2zyC8934.jpg",
+      "local": "/img/_preview/traveler7_huawei/02.webp",
+      "bg": 0.746,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/AC/FB/autohomecar__Chto52qXxAuASQDAACGsFOz4iMA177.jpg",
+      "local": "/img/_preview/traveler7_huawei/03.webp",
+      "bg": 0.761,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/A8/CC/autohomecar__ChxpWGqXxAuAMsYAACQOynzfUjY547.jpg",
+      "local": "/img/_preview/traveler7_huawei/04.webp",
+      "bg": 0.693,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/A8/CC/autohomecar__ChxpWGqXxAuAbDOyACBJZwoWWss317.jpg",
+      "local": "/img/_preview/traveler7_huawei/05.webp",
+      "bg": 0.757,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/A5/A2/autohomecar__ChtpWGqXxAyAEHclACQxGO6iOPc271.jpg",
+      "local": "/img/_preview/traveler7_huawei/06.webp",
+      "bg": 0.707,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M05/A8/C1/autohomecar__ChxpV2qXxAyAGHvIACCHG55o3J0783.jpg",
+      "local": "/img/_preview/traveler7_huawei/07.webp",
+      "bg": 0.846,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M00/B5/5E/autohomecar__ChxpV2qHtPOAW66TAD-L44tmgyI015.jpg",
+      "local": "/img/_preview/traveler7_huawei/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/B5/68/autohomecar__ChxpWGqHtPOAe7OSAEMCuSYXswI473.jpg",
+      "local": "/img/_preview/traveler7_huawei/09.webp",
+      "bg": 0.061,
+      "hint": "非白底"
+    }
+  ]
+}

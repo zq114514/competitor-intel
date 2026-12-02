@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "sid": "7650",
+  "cid": "galaxy-e5",
+  "album": "530 全球经典版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "530 全球经典版",
+    "550 智充探索版",
+    "550 智充激光版",
+    "635 智充探索+版",
+    "635 智充激光版",
+    "530km 启航版",
+    "530km 探索版",
+    "610km 远航版",
+    "610km 探索+版",
+    "610km 星舰版",
+    "530km 公务版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/FD/47/autohomecar__Chto52rXmHKAVoBHADySqUTRetA479.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/00.webp",
+      "bg": 0.243,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/00/C5/autohomecar__ChxpV2rXmHeAT-g5AEvXg3SAeTk245.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/01.webp",
+      "bg": 0.186,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/FD/25/autohomecar__ChxpVmrXmHOAMaiBADfXOiTh3Xo313.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/02.webp",
+      "bg": 0.193,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/FC/A4/autohomecar__ChxpVWrXmHSAYPl7ADeTlbeuPIo891.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/03.webp",
+      "bg": 0.246,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/FD/25/autohomecar__ChxpVmrXmHaAJfh7AERRHf67X74742.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/04.webp",
+      "bg": 0.243,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/FD/25/autohomecar__ChxpVmrXmHiAH26OADwmvqwaHGU499.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/05.webp",
+      "bg": 0.229,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/FC/A4/autohomecar__ChxpVWrXmHKAUf2bAEcfOc2VrUo039.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/06.webp",
+      "bg": 0.232,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/FD/47/autohomecar__Chto52rXmHOAYuIaAD0PkenktuM271.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/07.webp",
+      "bg": 0.236,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M09/E3/E9/autohomecar__ChxpV2rVXP2Adlo4AD4sd6GZ_oQ700.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M05/E0/88/autohomecar__Chto52rVXPuARQcVAD2bE4TDKas943.jpg",
+      "local": "/img/_preview/202609_galaxy-e5/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

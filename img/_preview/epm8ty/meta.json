@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "sid": "8609",
+  "cid": "epm8ty",
+  "album": "增程 300Max 乾崑版",
+  "local": true,
+  "v": 2,
+  "hasMore": true,
+  "albums": [
+    "增程 300Pro 乾崑版",
+    "增程 300Max 乾崑版",
+    "纯电 600Pro 乾崑版",
+    "纯电 600Max 乾崑版",
+    "600Pro 天元激光版",
+    "600Max 天元激光版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/3D/19/autohomecar__ChxpWGoyKjuAGTElACxnLCXrYHQ184.jpg",
+      "local": "/img/_preview/epm8ty/00.webp",
+      "bg": 0.661,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M07/3D/11/autohomecar__ChxpV2oyKjyAXDn_ACjlHStiELE729.jpg",
+      "local": "/img/_preview/epm8ty/01.webp",
+      "bg": 0.704,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M02/3E/A8/autohomecar__ChxpVmoyKjuAaH7IACtiXxYMnOk282.jpg",
+      "local": "/img/_preview/epm8ty/02.webp",
+      "bg": 0.864,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/3D/11/autohomecar__ChxpV2oyKjuAM23qACpXn5WgYSM420.jpg",
+      "local": "/img/_preview/epm8ty/03.webp",
+      "bg": 0.761,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M09/3A/95/autohomecar__ChtpWGoyKjuAcMBsACuGfddO9-A169.jpg",
+      "local": "/img/_preview/epm8ty/04.webp",
+      "bg": 0.668,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/3D/11/autohomecar__ChxpV2oyKjuAEnccACa1wPqNNYU777.jpg",
+      "local": "/img/_preview/epm8ty/05.webp",
+      "bg": 0.925,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M02/3D/19/autohomecar__ChxpWGoyKjyAECJQACtWmh51vfA437.jpg",
+      "local": "/img/_preview/epm8ty/06.webp",
+      "bg": 0.871,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/3D/19/autohomecar__ChxpWGoyKjyAYe_wACqj87ORwLM931.jpg",
+      "local": "/img/_preview/epm8ty/07.webp",
+      "bg": 0.832,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/DA/D2/autohomecar__Chto52oQFPaAP79CAGGYTw1V69E724.jpg",
+      "local": "/img/_preview/epm8ty/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/DA/BE/autohomecar__ChxpVmoQFPaABiuTAGKeNfUBYUo496.jpg",
+      "local": "/img/_preview/epm8ty/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{ "type": "select", "name": "所属维度", "multiple": false,
+  "options": [
+    { "name": "SE2-人机友好性" },
+    { "name": "SE2-NVH舒适性" },
+    { "name": "SE3-纵向动力性" },
+    { "name": "SE4-碰撞保护" },
+    { "name": "SE4-监控预防" },
+    { "name": "SE5-能耗与续航" },
+    { "name": "SE5-充放电" },
+    { "name": "SE6-智能驾驶" },
+    { "name": "SE6-人机交互" },
+    { "name": "SE7-抗腐蚀老化" },
+    { "name": "SE7-挥发和排放" }
+  ]
+}

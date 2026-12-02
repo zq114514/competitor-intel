@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "sid": "6817",
+  "cid": "s07-ai",
+  "album": "600 智臻AI激光版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "600 智行AI激光版",
+    "600 智臻AI激光版",
+    "725 智行AI激光版",
+    "725 智臻AI激光版",
+    "230Max+ 华为乾崑激光版",
+    "230Ultra 华为乾崑激光版",
+    "300Ultra 华为乾崑激光版",
+    "630Ultra 华为乾崑激光版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M00/9B/5F/autohomecar__ChxpVWrMZHyAVItAADTWq6InbNM907.jpg",
+      "local": "/img/_preview/202609_s07-ai/00.webp",
+      "bg": 0.132,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0B/9B/60/autohomecar__ChxpVmrMZHyAPROkADK6hNTF6Jw586.jpg",
+      "local": "/img/_preview/202609_s07-ai/01.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M04/9D/E8/autohomecar__ChxpV2rMZHyAGcPhADV7vAnU2uE072.jpg",
+      "local": "/img/_preview/202609_s07-ai/02.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/9D/E8/autohomecar__ChxpV2rMZHyAemCUADPPTif4HLo248.jpg",
+      "local": "/img/_preview/202609_s07-ai/03.webp",
+      "bg": 0.214,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/9B/5F/autohomecar__ChxpVWrMZHyAL0w4ADO7pjiizDg085.jpg",
+      "local": "/img/_preview/202609_s07-ai/04.webp",
+      "bg": 0.1,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/9B/60/autohomecar__ChxpVmrMZHyAcsKYADC_N2YVOGY692.jpg",
+      "local": "/img/_preview/202609_s07-ai/05.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/9B/81/autohomecar__Chto52rMZHyAKqflADMDcEz8UvA142.jpg",
+      "local": "/img/_preview/202609_s07-ai/06.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M05/9B/81/autohomecar__Chto52rMZHyAWZ08ADRpaxgDWNU060.jpg",
+      "local": "/img/_preview/202609_s07-ai/07.webp",
+      "bg": 0.143,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0A/99/72/autohomecar__ChxpWGqxFO-AeYGiADgUr6DYry8727.jpg",
+      "local": "/img/_preview/202609_s07-ai/08.webp",
+      "bg": 0.107,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/96/33/autohomecar__ChtpWGqxFO-ALWmPADWCoeAZUGw050.jpg",
+      "local": "/img/_preview/202609_s07-ai/09.webp",
+      "bg": 0.132,
+      "hint": "非白底"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "sid": "5810",
+  "cid": "tank300hk",
+  "album": "2.4T 柴油版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "2.0T 汽油挑战者",
+    "2.0T 汽油征服者",
+    "2.4T 柴油版",
+    "2.0T 汽油挑战者",
+    "2.0T 汽油征服者",
+    "2.4T 柴油版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g31/M04/29/DE/autohomecar__ChxoHWe9z66ADZg9ABwLINx7fEE867.jpg",
+      "local": "/img/_preview/202609_tank300hk/00.webp",
+      "bg": 0.6,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g31/M0A/29/A6/autohomecar__ChxoHme9z7CAJ290ABkwv1q-Xds723.jpg",
+      "local": "/img/_preview/202609_tank300hk/01.webp",
+      "bg": 0.604,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g31/M08/29/A6/autohomecar__ChxoHme9z6-AHsqaABs7LLYAq94700.jpg",
+      "local": "/img/_preview/202609_tank300hk/02.webp",
+      "bg": 0.6,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g31/M0A/29/DE/autohomecar__ChxoHWe9z6-AEqVAABthSwAI1iE579.jpg",
+      "local": "/img/_preview/202609_tank300hk/03.webp",
+      "bg": 0.611,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g31/M04/29/CB/autohomecar__ChtlyGe9z6-AO-PtAByG-j1aDL8245.jpg",
+      "local": "/img/_preview/202609_tank300hk/04.webp",
+      "bg": 0.596,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g31/M08/29/CB/autohomecar__ChtlyGe9z66ALHxfABjuxK2RIXo865.jpg",
+      "local": "/img/_preview/202609_tank300hk/05.webp",
+      "bg": 0.593,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g31/M09/29/DE/autohomecar__ChxoHWe9z66AcdusABwiZwJD6xo449.jpg",
+      "local": "/img/_preview/202609_tank300hk/06.webp",
+      "bg": 0.607,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g31/M04/29/A6/autohomecar__ChxoHme9z66AKKlaABsTg9jiANA254.jpg",
+      "local": "/img/_preview/202609_tank300hk/07.webp",
+      "bg": 0.618,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g30/M05/F2/A3/autohomecar__ChxknGg38neAHChIACVAhVz730o546.jpg",
+      "local": "/img/_preview/202609_tank300hk/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g27/M04/0B/5B/autohomecar__CjIFVWg38nCAGlsvACXLYoz6zCs949.jpg",
+      "local": "/img/_preview/202609_tank300hk/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

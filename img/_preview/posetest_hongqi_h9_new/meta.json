@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "sid": "7175",
+  "cid": "hongqi_h9_new",
+  "album": "左前45°（外观首张+款型首张）",
+  "local": true,
+  "mode": "pose",
+  "hasMore": false,
+  "albums": [
+    "尊贵Ultra",
+    "旗舰Ultra",
+    "四驱旗舰Ultimate",
+    "试装车"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/13/83/autohomecar__ChxpV2qiY4SAaFjHABlCseRt2rA095.jpg",
+      "local": "/img/_preview/posetest_hongqi_h9_new/00.webp",
+      "bg": 0.732,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/6C/64/autohomecar__ChxpVmrjMaWAPkd-AHeBKjAyYa0205.jpg",
+      "local": "/img/_preview/posetest_hongqi_h9_new/01.webp",
+      "bg": 0.096,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/8E/A8/autohomecar__ChxpVWrLOGaARGo-ACk4oKl320Q247.jpg",
+      "local": "/img/_preview/posetest_hongqi_h9_new/02.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/13/94/autohomecar__ChxpWGqiY_eANPQGABYoT1sqZBA530.jpg",
+      "local": "/img/_preview/posetest_hongqi_h9_new/03.webp",
+      "bg": 0.846,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g31/M02/3F/62/autohomecar__ChtlyGYp-xqAJA6-ADPSi4c-Lg8835.jpg",
+      "local": "/img/_preview/posetest_hongqi_h9_new/04.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

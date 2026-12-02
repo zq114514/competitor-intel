@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "sid": "6979",
+  "cid": "weylanshan2",
+  "album": "巅峰版 五座",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "巅峰版 五座",
+    "登峰版 六座",
+    "巅峰版 六座"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M09/38/BE/autohomecar__ChxpVWr1RP-AazwhADW1dcnrwe4532.jpg",
+      "local": "/img/_preview/weylanshan2/00.webp",
+      "bg": 0.064,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M00/39/6E/autohomecar__Chto52r1RP-ARX9SADVBFalfpo8738.jpg",
+      "local": "/img/_preview/weylanshan2/01.webp",
+      "bg": 0.018,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/39/3F/autohomecar__ChxpVmr1RP-AWi2MADvvM1LnGLA497.jpg",
+      "local": "/img/_preview/weylanshan2/02.webp",
+      "bg": 0.096,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M05/39/6E/autohomecar__Chto52r1RQGAOSp4ADbYgvxKWXI390.jpg",
+      "local": "/img/_preview/weylanshan2/03.webp",
+      "bg": 0.079,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/39/3F/autohomecar__ChxpVmr1RP-AHvAeADVLv_5FEO8645.jpg",
+      "local": "/img/_preview/weylanshan2/04.webp",
+      "bg": 0.068,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/38/BE/autohomecar__ChxpVWr1RP-APgA9ADTHw00bb6g477.jpg",
+      "local": "/img/_preview/weylanshan2/05.webp",
+      "bg": 0.014,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/38/BE/autohomecar__ChxpVWr1RP-AAciwADYKZslXSm0983.jpg",
+      "local": "/img/_preview/weylanshan2/06.webp",
+      "bg": 0.079,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/39/6E/autohomecar__Chto52r1RP6AAKgdADtpn8mMcgg578.jpg",
+      "local": "/img/_preview/weylanshan2/07.webp",
+      "bg": 0.104,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/31/91/autohomecar__ChxpVmr0TX6AZiwSAGru-oOYM_I454.jpg",
+      "local": "/img/_preview/weylanshan2/08.webp",
+      "bg": 0.007,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0A/31/BE/autohomecar__Chto52r0TXWAOXLwAHiemekhH6w047.jpg",
+      "local": "/img/_preview/weylanshan2/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

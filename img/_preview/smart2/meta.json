@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "sid": "7450",
+  "cid": "smart2",
+  "album": "Premium 豪华版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "Premium 豪华版",
+    "Concept"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/4B/61/autohomecar__ChxpVmrgN0iAOcg8ACwQq1joKKU330.jpg",
+      "local": "/img/_preview/smart2/00.webp",
+      "bg": 0.039,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/4B/61/autohomecar__ChxpVmrgN0qACea8AB0HNR3ML_4807.jpg",
+      "local": "/img/_preview/smart2/01.webp",
+      "bg": 0.05,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/4A/E0/autohomecar__ChxpVWrgN0mAZJYiABk8Uoy615A955.jpg",
+      "local": "/img/_preview/smart2/02.webp",
+      "bg": 0.025,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/4C/F2/autohomecar__ChxpV2rgXCiAJy7yABq0NQa2U1M814.jpg",
+      "local": "/img/_preview/smart2/03.webp",
+      "bg": 0.014,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M03/4C/F2/autohomecar__ChxpV2rgXCiAflDrAB5USltUvvo840.jpg",
+      "local": "/img/_preview/smart2/04.webp",
+      "bg": 0.05,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/4B/61/autohomecar__ChxpVmrgN0qAURZMABlwHZ5Q3Pg586.jpg",
+      "local": "/img/_preview/smart2/05.webp",
+      "bg": 0.046,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/4B/88/autohomecar__Chto52rgN1GAHkUJABjMTQe4pf8943.jpg",
+      "local": "/img/_preview/smart2/06.webp",
+      "bg": 0.018,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/4C/F2/autohomecar__ChxpV2rgXCiAXLhTABpxUU_QWmA649.jpg",
+      "local": "/img/_preview/smart2/07.webp",
+      "bg": 0.025,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/05/DD/autohomecar__ChtpWGq9CXCANhidAEfHWAivp5Y749.jpg",
+      "local": "/img/_preview/smart2/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M03/05/DD/autohomecar__ChtpWGq9CXGAOhwRAEntCXgfuAo286.jpg",
+      "local": "/img/_preview/smart2/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

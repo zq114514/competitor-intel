@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "sid": "8735",
+  "cid": "xj-v8",
+  "album": "增程 Ultra+ 四驱 75.4kWh",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "增程 Max 后驱 56kWh",
+    "增程 Max+ 四驱 56kWh",
+    "增程 Ultra+ 四驱 56kWh",
+    "增程 Ultra+ 四驱 75.4kWh",
+    "纯电 Max 后驱 120kWh",
+    "纯电 Ultra+ 四驱 120kWh"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0B/DF/6B/autohomecar__ChxpV2rUkCeAC_oiAF6x9crG0xc494.jpg",
+      "local": "/img/_preview/202609_xj-v8/00.webp",
+      "bg": 0.282,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0A/DF/6B/autohomecar__ChxpV2rUkCiAPWfSAF7D523emUA017.jpg",
+      "local": "/img/_preview/202609_xj-v8/01.webp",
+      "bg": 0.064,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/DB/98/autohomecar__ChtpWGrUkCeAIEhMAF6x_nM6yJQ765.jpg",
+      "local": "/img/_preview/202609_xj-v8/02.webp",
+      "bg": 0.279,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/DF/71/autohomecar__ChxpWGrUkCaAHDYGAGkhpsTQW8U250.jpg",
+      "local": "/img/_preview/202609_xj-v8/03.webp",
+      "bg": 0.204,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/DB/98/autohomecar__ChtpWGrUkCmAZzKBAGS-GBnwo8o221.jpg",
+      "local": "/img/_preview/202609_xj-v8/04.webp",
+      "bg": 0.364,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/DB/98/autohomecar__ChtpWGrUkCiAVsIBAGNGKbnzVuM338.jpg",
+      "local": "/img/_preview/202609_xj-v8/05.webp",
+      "bg": 0.382,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/DF/6B/autohomecar__ChxpV2rUkCaAJDW3AGAhRHut94o188.jpg",
+      "local": "/img/_preview/202609_xj-v8/06.webp",
+      "bg": 0.293,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M02/DF/71/autohomecar__ChxpWGrUkCWATWWFAGK87_kY6Ow346.jpg",
+      "local": "/img/_preview/202609_xj-v8/07.webp",
+      "bg": 0.286,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M02/C6/34/autohomecar__ChtpWGrRozyAVuvcAHFE5sM7XwY585.jpg",
+      "local": "/img/_preview/202609_xj-v8/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/CA/04/autohomecar__ChxpWGrRozuAbUkIAGiwltEy_ok747.jpg",
+      "local": "/img/_preview/202609_xj-v8/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

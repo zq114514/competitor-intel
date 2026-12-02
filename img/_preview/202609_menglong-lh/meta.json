@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "sid": "8545",
+  "cid": "menglong-lh",
+  "album": "Hi4 140 Pro",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "Hi4 140 Pro",
+    "Hi4 195 Max",
+    "Hi4 195 Max 领航版",
+    "Hi4 255 Ultra 领航版",
+    "Hi4 192 Max 七座版",
+    "Hi4 192 Max 七座领航版",
+    "Hi4 252 Ultra 七座领航版",
+    "Hi4 255 Ultra",
+    "Hi4 255 力魂版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/1B/86/autohomecar__ChxpVmpHX5uAXE37ABYh3k60zR8918.jpg",
+      "local": "/img/_preview/202609_menglong-lh/00.webp",
+      "bg": 0.225,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/1B/9C/autohomecar__Chto52pHX5uABmC7ABrhDvR_Kz0917.jpg",
+      "local": "/img/_preview/202609_menglong-lh/01.webp",
+      "bg": 0.218,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/1B/86/autohomecar__ChxpVmpHX5yAZL8gABZjV-m9kh0549.jpg",
+      "local": "/img/_preview/202609_menglong-lh/02.webp",
+      "bg": 0.196,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/1B/85/autohomecar__ChxpVWpHX5yAPD72AB7eAG_--DU816.jpg",
+      "local": "/img/_preview/202609_menglong-lh/03.webp",
+      "bg": 0.279,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/1B/85/autohomecar__ChxpVWpHX5yAYwlGADxKPZnB-IY026.jpg",
+      "local": "/img/_preview/202609_menglong-lh/04.webp",
+      "bg": 0.311,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M08/1B/9C/autohomecar__Chto52pHX5yAKzDYADtgGI22284701.jpg",
+      "local": "/img/_preview/202609_menglong-lh/05.webp",
+      "bg": 0.236,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M02/1B/85/autohomecar__ChxpVWpHX5yADA3nADYEdwJDaFs879.jpg",
+      "local": "/img/_preview/202609_menglong-lh/06.webp",
+      "bg": 0.136,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/1B/9C/autohomecar__Chto52pHX5uAdhCuAB4CkUY_ZhE244.jpg",
+      "local": "/img/_preview/202609_menglong-lh/07.webp",
+      "bg": 0.279,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/99/64/autohomecar__ChxpVmojE6WAR-HeACBD7pOtjEQ544.jpg",
+      "local": "/img/_preview/202609_menglong-lh/08.webp",
+      "bg": 0.243,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/99/78/autohomecar__Chto52ojE6WAWxvuABwPXlIk95M195.jpg",
+      "local": "/img/_preview/202609_menglong-lh/09.webp",
+      "bg": 0.293,
+      "hint": "非白底"
+    }
+  ]
+}

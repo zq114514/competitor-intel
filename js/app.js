@@ -388,6 +388,7 @@ const compDate = c => c.launchDate || (c.specs && c.specs['上市时间']) || '�
 
 // SPEC_GROUPS 统一取值：虚拟键取顶层字段；旧键名做别名兼容；未公布返回 ''（渲染层显示 —）
 const SPEC_ALIAS = { '快充时间': ['充电时间 h', 'fastCharge'] };
+window.SPEC_ALIAS = SPEC_ALIAS;
 function specVal(c, key) {
   if (key === '__price__')  return c.price || (c.specs && c.specs['售价 万'] ? c.specs['售价 万'] + ' 万' : '') || '';
   if (key === '__date__')   return c.launchDate || (c.specs && c.specs['上市时间']) || '';
@@ -459,7 +460,7 @@ function cleanPrice(p) {
 // ---------- 路由 ----------
 function navigate() {
   const hash = (location.hash || '#/overview').replace('#/', '');
-  state.route = ['overview', 'cars', 'tech', 'compare'].includes(hash) ? hash : 'overview';
+  state.route = ['overview', 'cars', 'tech', 'radar', 'props', 'voice', 'compare'].includes(hash) ? hash : 'overview';
   document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.route === state.route));
   render();
   window.scrollTo(0, 0);
@@ -478,6 +479,9 @@ function render() {
   if (state.route === 'overview') renderOverview();
   else if (state.route === 'cars') renderCars();
   else if (state.route === 'tech') renderTech();
+  else if (state.route === 'radar') renderRadarTool();
+  else if (state.route === 'props') { if (window.renderProps) window.renderProps(); else $app.innerHTML = '<div class="cmp-loading">配置基准模块加载中…</div>'; }
+  else if (state.route === 'voice') { if (window.renderVoice) window.renderVoice(); else $app.innerHTML = '<div class="cmp-loading">市场反馈模块加载中…</div>'; }
   else renderCompare();
   bindCommon();
   // 总览列表初始状态：新竞品默认前8、技术动态默认前6；用户展开过则记住
@@ -601,7 +605,18 @@ function renderOverview() {
   startCarousel(featured.length);
 }
 
-// ========== ② 新车型页 ==========
+// ========== ② 性能定位雷达图（独立板块） ==========
+function renderRadarTool(){
+  $app.innerHTML = `
+    <h1 class="page-title">性能定位雷达图 <span class="page-sub-inline">多车型 · 多维度 · 可编辑 · 可导出 PNG/JPG</span></h1>
+    <p class="page-sub">支持评分模式（0–10 分 / 展示区间 6–10）与标尺模式（全图统一基准）；每套雷达图独立保存，切换/新建互不干扰</p>
+    <div class="radar-tool-wrap">
+      <iframe id="radarToolFrame" class="radar-tool-frame" src="tools/radar.html" scrolling="yes" allow="clipboard-read; clipboard-write"></iframe>
+    </div>
+  `;
+}
+
+// ========== ③ 新车型页 ==========
 // 从 seg 字段推断车型大类（汽车之家风格：轿车/SUV/MPV/微面/皮卡）
 function segType(seg) {
   if (!seg) return '轿车';
@@ -652,7 +667,7 @@ function renderCars() {
     : [];
 
   $app.innerHTML = `
-    <h1 class="page-title">本月新车型</h1>
+    <h1 class="page-title">本月新车型<a href="admin-imgs.html" target="_blank" rel="noopener" title="打开车辆图片管理（内部工具）" style="margin-left:12px;font-size:12px;font-weight:500;color:#9fc3ff;border:1px solid #2a3550;background:#141b2e;border-radius:999px;padding:3px 10px;text-decoration:none;vertical-align:middle">图片管理 ↗</a></h1>
     <p class="page-sub">${REPORT_MONTH}上市/预售新车 · 点击卡片查看完整配置与卖点 · 价格/参数以来源口径标注</p>
     ${window.AIAnalysis ? AIAnalysis.AIAsk.html('cars') : ''}
     <div class="filters">

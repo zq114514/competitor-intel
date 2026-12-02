@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "sid": "7812",
+  "cid": "lynk20",
+  "album": "545 长续航Pro",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "545 长续航Pro",
+    "545 长续航Max",
+    "630 超长续航Max",
+    "630 超长续航Ultra",
+    "飞驰版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/17/9F/autohomecar__Chto52ratDiAY25AAEPAC_-2lZM385.jpg",
+      "local": "/img/_preview/202609_lynk20/00.webp",
+      "bg": 0.329,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M02/19/29/autohomecar__ChxpV2ratDmAVv2cACvJlvQj9w0445.jpg",
+      "local": "/img/_preview/202609_lynk20/01.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M08/17/9F/autohomecar__Chto52ratDiAPbJBACsW7aSeZBY408.jpg",
+      "local": "/img/_preview/202609_lynk20/02.webp",
+      "bg": 0.325,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/16/FA/autohomecar__ChxpVWratDmAILqMADxMRPs3pWU177.jpg",
+      "local": "/img/_preview/202609_lynk20/03.webp",
+      "bg": 0.382,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/17/7C/autohomecar__ChxpVmratDqAVOEmADvBoCIVsxk280.jpg",
+      "local": "/img/_preview/202609_lynk20/04.webp",
+      "bg": 0.243,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M02/16/FA/autohomecar__ChxpVWratDmAdCOXADj6M5VFeEg405.jpg",
+      "local": "/img/_preview/202609_lynk20/05.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/15/59/autohomecar__ChtpWGratDiAM_F5AD8h-QIewnU279.jpg",
+      "local": "/img/_preview/202609_lynk20/06.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/17/9F/autohomecar__Chto52ratDqAWH8xADpeT9FxT6g865.jpg",
+      "local": "/img/_preview/202609_lynk20/07.webp",
+      "bg": 0.404,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M08/2D/86/autohomecar__ChxpWGrcwhuAF-bCAEOcnL8SZsc346.jpg",
+      "local": "/img/_preview/202609_lynk20/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/2D/81/autohomecar__ChxpV2rcwhqAU_b9ADqNwt1z2eg596.jpg",
+      "local": "/img/_preview/202609_lynk20/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

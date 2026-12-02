@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "sid": "8702",
+  "cid": "at7",
+  "album": "纯电 715 MAX乾崑版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "增程 1315 MAX",
+    "增程 1315 MAX乾崑版",
+    "增程 1315 ULTRA乾崑版",
+    "纯电 650 PLUS",
+    "纯电 715 MAX",
+    "纯电 715 MAX乾崑版",
+    "纯电 715 ULTRA",
+    "纯电 715 ULTRA乾崑版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0A/CD/AE/autohomecar__Chto52rSyvmANPSDACnoOdxY5To867.jpg",
+      "local": "/img/_preview/202609_at7/00.webp",
+      "bg": 0.289,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/CD/8B/autohomecar__ChxpVWrSyvmAJcLGACe8vcoHMsM289.jpg",
+      "local": "/img/_preview/202609_at7/01.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M02/CD/AE/autohomecar__Chto52rSyvmAJMWgACkGHcTPDG0269.jpg",
+      "local": "/img/_preview/202609_at7/02.webp",
+      "bg": 0.232,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/CD/8B/autohomecar__ChxpVWrSyvmAGhQlACStCwlwiQM883.jpg",
+      "local": "/img/_preview/202609_at7/03.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/CD/AE/autohomecar__Chto52rSyvmAQOUlACVOGzjFr1g367.jpg",
+      "local": "/img/_preview/202609_at7/04.webp",
+      "bg": 0.404,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/CD/8C/autohomecar__ChxpVmrSyvmAK1yPACceZaGgfOM577.jpg",
+      "local": "/img/_preview/202609_at7/05.webp",
+      "bg": 0.357,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/CD/8B/autohomecar__ChxpVWrSyvmAAZT4ACZz80tYlUE981.jpg",
+      "local": "/img/_preview/202609_at7/06.webp",
+      "bg": 0.382,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/CD/8C/autohomecar__ChxpVmrSyvmAMwrfACcjPzEy-G8183.jpg",
+      "local": "/img/_preview/202609_at7/07.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/C4/B8/autohomecar__ChtpWGrRf5iAUXzgADZPsLBoiqg808.jpg",
+      "local": "/img/_preview/202609_at7/08.webp",
+      "bg": 0.236,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/C8/81/autohomecar__ChxpV2rRf5iARqBpADVDSIWWrQY187.jpg",
+      "local": "/img/_preview/202609_at7/09.webp",
+      "bg": 0.118,
+      "hint": "非白底"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "sid": "7696",
+  "cid": "bj40-hy",
+  "album": "长续航 201 Max+",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "长续航 201 Max",
+    "长续航 201 Max+",
+    "长续航 252 Ultra",
+    "赤兔标准版",
+    "恒通版",
+    "珠峰山境版",
+    "悦野飞行版",
+    "黑武士版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/C8/AF/autohomecar__ChxpWGoOth6AStOJABvi066iw9k767.jpg",
+      "local": "/img/_preview/202609_bj40-hy/00.webp",
+      "bg": 0.207,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M09/C6/56/autohomecar__ChtpWGoOth2AE5kdABulvJVOLbg020.jpg",
+      "local": "/img/_preview/202609_bj40-hy/01.webp",
+      "bg": 0.293,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/C8/A7/autohomecar__ChxpV2oOth6AfKiSAB3h7uA1-kc571.jpg",
+      "local": "/img/_preview/202609_bj40-hy/02.webp",
+      "bg": 0.114,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/C8/AF/autohomecar__ChxpWGoOth2AFxv_AB2WQeN8Cig715.jpg",
+      "local": "/img/_preview/202609_bj40-hy/03.webp",
+      "bg": 0.307,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/C6/56/autohomecar__ChtpWGoOth2ACG4vABxCVflFy98854.jpg",
+      "local": "/img/_preview/202609_bj40-hy/04.webp",
+      "bg": 0.321,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/C8/A7/autohomecar__ChxpV2oOth6AIOkOABu_i4Nzs5g873.jpg",
+      "local": "/img/_preview/202609_bj40-hy/05.webp",
+      "bg": 0.35,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0A/C6/56/autohomecar__ChtpWGoOth2AF--vABnhWudYk7M462.jpg",
+      "local": "/img/_preview/202609_bj40-hy/06.webp",
+      "bg": 0.396,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/C8/A7/autohomecar__ChxpV2oOth6AbRtGAB0wOr0-WIg611.jpg",
+      "local": "/img/_preview/202609_bj40-hy/07.webp",
+      "bg": 0.193,
+      "hint": "非白底"
+    }
+  ]
+}

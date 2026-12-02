@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "sid": "8757",
+  "cid": "aion_ray7",
+  "album": "702 后驱激光宁德版",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "702 后驱驾趣宁德版",
+    "702 后驱激光宁德版",
+    "702 后驱EMB激光宁德版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M08/A0/0E/autohomecar__Chto52roRrmARxaWABWW86Pyn14686.jpg",
+      "local": "/img/_preview/aion_ray7/00.webp",
+      "bg": 0.396,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/9E/42/autohomecar__ChxpWGroRrmAeSFpABKRzqmG9MQ983.jpg",
+      "local": "/img/_preview/aion_ray7/01.webp",
+      "bg": 0.404,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/9A/3D/autohomecar__ChtpWGroRriAFJIOABWqZmcZuS8390.jpg",
+      "local": "/img/_preview/aion_ray7/02.webp",
+      "bg": 0.396,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M07/9E/41/autohomecar__ChxpV2roRrqAd2nSABSRtV_7bSU876.jpg",
+      "local": "/img/_preview/aion_ray7/03.webp",
+      "bg": 0.389,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M02/9F/E4/autohomecar__ChxpVmroRrmAY7G-ABUQWXcPPdQ868.jpg",
+      "local": "/img/_preview/aion_ray7/04.webp",
+      "bg": 0.396,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/9E/42/autohomecar__ChxpWGroRrqANJW_ABIld1Zjbwk256.jpg",
+      "local": "/img/_preview/aion_ray7/05.webp",
+      "bg": 0.404,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/9E/41/autohomecar__ChxpV2roRrmAE0pjABTp-FBVVKY419.jpg",
+      "local": "/img/_preview/aion_ray7/06.webp",
+      "bg": 0.396,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0A/A0/0E/autohomecar__Chto52roRrqANn2WABTEBlrnX7k473.jpg",
+      "local": "/img/_preview/aion_ray7/07.webp",
+      "bg": 0.386,
+      "hint": "非白底"
+    }
+  ]
+}

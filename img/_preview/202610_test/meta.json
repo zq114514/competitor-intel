@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "sid": "7175",
+  "cid": "testkey",
+  "album": "外观",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "尊贵Ultra",
+    "旗舰Ultra",
+    "四驱旗舰Ultimate",
+    "试装车"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/13/83/autohomecar__ChxpV2qiY4SAaFjHABlCseRt2rA095.jpg",
+      "local": "/img/_preview/202610_test/00.webp",
+      "bg": 0.732,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M06/13/83/autohomecar__ChxpV2qiY4OAaprgABa01hdmc7Y424.jpg",
+      "local": "/img/_preview/202610_test/01.webp",
+      "bg": 0.75,
+      "hint": "白底"
+    }
+  ]
+}

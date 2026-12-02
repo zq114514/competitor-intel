@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "sid": "8731",
+  "cid": "n70",
+  "album": "左前45°（外观首张+款型首张）",
+  "local": true,
+  "mode": "pose",
+  "hasMore": false,
+  "albums": [
+    "Pro版",
+    "Max版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M05/F3/55/autohomecar__ChxpVmqeylWAeYBcADKd8uqauqc723.jpg",
+      "local": "/img/_preview/posetest_n70/00.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/9F/5A/autohomecar__ChtpWGqyLFOAfuECACyC1mbfydE329.jpg",
+      "local": "/img/_preview/posetest_n70/01.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/5E/04/autohomecar__Chto52qqYlGAfqxOACLmd_BlAuk693.jpg",
+      "local": "/img/_preview/posetest_n70/02.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

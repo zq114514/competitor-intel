@@ -1,0 +1,6 @@
+{"fp": "f6c328e48472", "dim": "interaction", "pol": "neg", "sev": "S2"}
+{"fp": "0daaa0ddbb69", "dim": "interaction", "pol": "drop", "sev": ""}
+{"fp": "005f9f46f3d1", "dim": "handling", "pol": "neg", "sev": "S3"}
+{"fp": "a19f51a5e781", "dim": "handling", "pol": "drop", "sev": ""}
+{"fp": "fca74e5faae7", "dim": "nvh", "pol": "pos", "sev": ""}
+{"fp": "b0b7e5d516d1", "dim": "seat", "pol": "pos", "sev": ""}

@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "sid": "8684",
+  "cid": "zj-rx",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "Max",
+    "Ultra 长续航版",
+    "Ultra 四驱版",
+    "Ultra+"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M06/98/FA/autohomecar__Chto52qxGWCAQ20tADQwzoVHltg971.jpg",
+      "local": "/img/_preview/202609_zj-rx/00.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M05/98/DE/autohomecar__ChxpVmqxGWGATMvaADN3r1e7oUw169.jpg",
+      "local": "/img/_preview/202609_zj-rx/01.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M07/98/FA/autohomecar__Chto52qxGWGAMg5qADRbOMqqX9c999.jpg",
+      "local": "/img/_preview/202609_zj-rx/02.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M03/98/FB/autohomecar__Chto52qxGWaAbRc6AEd98nQxGgg099.jpg",
+      "local": "/img/_preview/202609_zj-rx/03.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M01/98/FB/autohomecar__Chto52qxGWeAJG7-AEVv9bO2TvA774.jpg",
+      "local": "/img/_preview/202609_zj-rx/04.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M01/98/DE/autohomecar__ChxpVmqxGWCAOnrqADLmrEgeR-k919.jpg",
+      "local": "/img/_preview/202609_zj-rx/05.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M09/98/DE/autohomecar__ChxpVWqxGWaAa6d3AEbHqhBO5-M311.jpg",
+      "local": "/img/_preview/202609_zj-rx/06.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M0A/98/DF/autohomecar__ChxpVmqxGWaAAx9QAEXYvb0i79w558.jpg",
+      "local": "/img/_preview/202609_zj-rx/07.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M08/99/9A/autohomecar__ChxpWGqxGXaANyRxAGAdHpaq8LE105.jpg",
+      "local": "/img/_preview/202609_zj-rx/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M0A/98/DE/autohomecar__ChxpVWqxGWGASZmZAD2o2Fke4gQ695.jpg",
+      "local": "/img/_preview/202609_zj-rx/09.webp",
+      "bg": 0.346,
+      "hint": "非白底"
+    }
+  ]
+}

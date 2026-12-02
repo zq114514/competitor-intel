@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "sid": "8086",
+  "cid": "arcfox_t1_swap",
+  "album": "450 MAX",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "450 PRO",
+    "450 MAX",
+    "550 PRO",
+    "550 MAX",
+    "425 畅行",
+    "试装车"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M05/E0/AC/autohomecar__ChxpV2pZoh-AaRzFACUkkA5pUu0419.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/00.webp",
+      "bg": 0.864,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/E3/06/autohomecar__ChxpVWpZoh-ANFwOACBdGJUbeaA994.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/01.webp",
+      "bg": 0.975,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/E0/AC/autohomecar__ChxpV2pZoh-AO6a6ACQLPEuJ_J4654.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/02.webp",
+      "bg": 0.918,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M04/E0/AC/autohomecar__ChxpV2pZoh6ASwSvACOwgUGh8wg350.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/03.webp",
+      "bg": 0.832,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M03/DD/F5/autohomecar__ChtpWGpZoh6AC1esACTnN7Wvhv0478.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/04.webp",
+      "bg": 0.896,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M03/E3/1F/autohomecar__Chto52pZoh-Af6JiACC-5XMcKhg841.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/05.webp",
+      "bg": 0.904,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/E0/B6/autohomecar__ChxpWGpZoh-APkuQACTUj5zl-1w399.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/06.webp",
+      "bg": 0.782,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M08/E0/AC/autohomecar__ChxpV2pZoh6AGHsAACM6Xxw6vVo133.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/07.webp",
+      "bg": 0.871,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M09/3C/8C/autohomecar__ChxpVmpLUa6AVw1RACqCns6LLUc273.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0B/3C/8C/autohomecar__ChxpVWpLUauAZpcfACm2yz9CmCs188.jpg",
+      "local": "/img/_preview/arcfox_t1_swap/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

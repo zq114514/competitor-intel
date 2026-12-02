@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "sid": "8618",
+  "cid": "jetta-m6",
+  "album": "465 Pro",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "465 Pro",
+    "555 Max",
+    "555 Ultra",
+    "试装车"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M07/83/54/autohomecar__ChxpWGr768KAVaimAD61hlZsW0w247.jpg",
+      "local": "/img/_preview/202609_jetta-m6/00.webp",
+      "bg": 0.057,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M05/7F/0D/autohomecar__ChtpWGr768KAJeMBADsjhcIQ_rY744.jpg",
+      "local": "/img/_preview/202609_jetta-m6/01.webp",
+      "bg": 0.018,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/82/8A/autohomecar__ChxpVmr768OAfzjmAD4R-mPVk-E135.jpg",
+      "local": "/img/_preview/202609_jetta-m6/02.webp",
+      "bg": 0.161,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M06/82/B8/autohomecar__Chto52r768GANzYLAEBO5owwKao310.jpg",
+      "local": "/img/_preview/202609_jetta-m6/03.webp",
+      "bg": 0.225,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0A/82/09/autohomecar__ChxpVWr768GAH3E4AEWjygeWf2A593.jpg",
+      "local": "/img/_preview/202609_jetta-m6/04.webp",
+      "bg": 0.021,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/82/09/autohomecar__ChxpVWr768KAcs-AAD7yRLmqFXg567.jpg",
+      "local": "/img/_preview/202609_jetta-m6/05.webp",
+      "bg": 0.136,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/82/09/autohomecar__ChxpVWr768GAN55cAD-eQrlIIpU578.jpg",
+      "local": "/img/_preview/202609_jetta-m6/06.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/82/09/autohomecar__ChxpVWr768GARNynADw0oggVwBY031.jpg",
+      "local": "/img/_preview/202609_jetta-m6/07.webp",
+      "bg": 0.111,
+      "hint": "非白底"
+    }
+  ]
+}

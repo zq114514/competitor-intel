@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "sid": "8730",
+  "cid": "ms-x700",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "插混 285KM 四驱Max",
+    "插混 285KM 四驱Max+",
+    "插混 360KM 四驱Ultra"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/E1/DC/autohomecar__ChxpV2rsLzCAQiVEACQaNtu4h4M952.jpg",
+      "local": "/img/_preview/202609_ms-x700/00.webp",
+      "bg": 0.729,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/DD/D8/autohomecar__ChtpWGrsLzGADpU0ACF3erOm-Oo131.jpg",
+      "local": "/img/_preview/202609_ms-x700/01.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0A/E1/DA/autohomecar__ChxpWGrsLzCALBm9ACSF6T-JqRs212.jpg",
+      "local": "/img/_preview/202609_ms-x700/02.webp",
+      "bg": 0.682,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/E1/DC/autohomecar__ChxpV2rsLzCAb6fpACP6Qr7ozc0760.jpg",
+      "local": "/img/_preview/202609_ms-x700/03.webp",
+      "bg": 0.514,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/DD/D7/autohomecar__ChtpWGrsLzCAF0awACSYR5iv3G4013.jpg",
+      "local": "/img/_preview/202609_ms-x700/04.webp",
+      "bg": 0.964,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/DD/D7/autohomecar__ChtpWGrsLzCAGDjkACCX86ufJpY187.jpg",
+      "local": "/img/_preview/202609_ms-x700/05.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/E1/DC/autohomecar__ChxpV2rsLzCAV4hdACSJA6SWudo077.jpg",
+      "local": "/img/_preview/202609_ms-x700/06.webp",
+      "bg": 0.836,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M04/E1/DA/autohomecar__ChxpWGrsLzCAIkbuACNkenXkUj4148.jpg",
+      "local": "/img/_preview/202609_ms-x700/07.webp",
+      "bg": 0.632,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M00/BB/44/autohomecar__ChxpVWq03HmAd2gwACj7OK-BH34106.jpg",
+      "local": "/img/_preview/202609_ms-x700/08.webp",
+      "bg": 0.082,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/BB/F6/autohomecar__ChxpV2q03HmAfyN_ACdR7cLDmQw764.jpg",
+      "local": "/img/_preview/202609_ms-x700/09.webp",
+      "bg": 0.036,
+      "hint": "非白底"
+    }
+  ]
+}

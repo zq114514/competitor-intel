@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "sid": "8517",
+  "cid": "dahan",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "纯电 1008KM 后驱激光雷达尊享型",
+    "纯电 1008KM 后驱激光雷达旗舰型",
+    "纯电 880KM 四驱激光雷达旗舰型"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M07/A8/AC/autohomecar__ChtpWGrN8buAaYX_ADvIehKRBbA036.jpg",
+      "local": "/img/_preview/202610_dahan/00.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M06/A9/25/autohomecar__ChxpVWrN8bqABzmIAD9WYqN-nxs859.jpg",
+      "local": "/img/_preview/202610_dahan/01.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M07/A9/68/autohomecar__ChtpWGrOBKWAL_BJADabYOPX_8Q098.jpg",
+      "local": "/img/_preview/202610_dahan/02.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M0B/A9/47/autohomecar__Chto52rN8bqANOg5ADwJRb8SJ9s646.jpg",
+      "local": "/img/_preview/202610_dahan/03.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M0B/A9/27/autohomecar__ChxpVmrN8bqAK_cIADSM99a80BE934.jpg",
+      "local": "/img/_preview/202610_dahan/04.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M02/A9/47/autohomecar__Chto52rN8bqAB9IHADJLz8iVaQc049.jpg",
+      "local": "/img/_preview/202610_dahan/05.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M05/A9/25/autohomecar__ChxpVWrN8byAGvQgADyImwya4O4901.jpg",
+      "local": "/img/_preview/202610_dahan/06.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M03/A9/27/autohomecar__ChxpVmrN8buANIalAD1-5yzW3gg184.jpg",
+      "local": "/img/_preview/202610_dahan/07.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M0B/A9/25/autohomecar__ChxpVWrN8byAE_WvAFwaFakN5Rg507.jpg",
+      "local": "/img/_preview/202610_dahan/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M0A/A9/25/autohomecar__ChxpVWrN8byAGDdcAFfRQej8cAQ068.jpg",
+      "local": "/img/_preview/202610_dahan/09.webp",
+      "bg": 0.004,
+      "hint": "非白底"
+    }
+  ]
+}

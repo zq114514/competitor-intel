@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "sid": "7243",
+  "cid": "lynk08_27",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "230超长续航Max",
+    "230超长续航Ultra",
+    "210四驱性能Ultra",
+    "160长续航Max",
+    "230超长续航Max",
+    "160长续航Ultra",
+    "230超长续航Ultra",
+    "210四驱性能Ultra H7"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M02/85/46/autohomecar__ChtpWGr8EKCALax0ACZUkJ3Ig-c471.jpg",
+      "local": "/img/_preview/lynk08_27/00.webp",
+      "bg": 0.693,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M05/89/8D/autohomecar__ChxpWGr8EKaAdNBeACpTfwaMhBA605.jpg",
+      "local": "/img/_preview/lynk08_27/01.webp",
+      "bg": 0.711,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M01/89/8D/autohomecar__ChxpV2r8EJ-AXe56ACVs420m3Vo571.jpg",
+      "local": "/img/_preview/lynk08_27/02.webp",
+      "bg": 0.704,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/85/46/autohomecar__ChtpWGr8EJ-AaVJzACS5TtdzZfk319.jpg",
+      "local": "/img/_preview/lynk08_27/03.webp",
+      "bg": 0.718,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0B/89/8C/autohomecar__ChxpWGr8EKOAL-ohACXpYZQFDUw307.jpg",
+      "local": "/img/_preview/lynk08_27/04.webp",
+      "bg": 0.646,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M08/89/8D/autohomecar__ChxpV2r8EKCAB-ckACighrjGOi4725.jpg",
+      "local": "/img/_preview/lynk08_27/05.webp",
+      "bg": 0.739,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/89/8B/autohomecar__ChxpV2r8EJ6AVaH6ACUl24nLOhA589.jpg",
+      "local": "/img/_preview/lynk08_27/06.webp",
+      "bg": 0.686,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M08/89/85/autohomecar__ChxpV2r8EJyAGG8SACSFZ5KEsHU716.jpg",
+      "local": "/img/_preview/lynk08_27/07.webp",
+      "bg": 0.725,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/11/38/autohomecar__ChxpWGrwpIyAPrg7ACFrLxy6huM560.jpg",
+      "local": "/img/_preview/lynk08_27/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/10/EE/autohomecar__ChxpVWrwpIyAaURuACB-T9hfVPg108.jpg",
+      "local": "/img/_preview/lynk08_27/09.webp",
+      "bg": 0.007,
+      "hint": "非白底"
+    }
+  ]
+}

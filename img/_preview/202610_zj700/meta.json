@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "sid": "8131",
+  "cid": "zj700",
+  "album": "280km 1.5T 三电机四驱驭峰版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "305km 1.5T 两驱探索+版",
+    "280km 1.5T 三电机四驱驭峰版",
+    "280km 1.5T 三电机四驱驭峰+版",
+    "270km 2.0T 三电机四驱顶峰版",
+    "概念版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/20/B4/autohomecar__ChxpVmrbfnOAa1NSAFuYKvIfTvY355.jpg",
+      "local": "/img/_preview/202610_zj700/00.webp",
+      "bg": 0.221,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M08/20/B4/autohomecar__ChxpVmrbfnOAefEhAGGBdN7e8_8687.jpg",
+      "local": "/img/_preview/202610_zj700/01.webp",
+      "bg": 0.25,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/20/B4/autohomecar__ChxpVmrbfnSAMKnqAGCXQT25S98063.jpg",
+      "local": "/img/_preview/202610_zj700/02.webp",
+      "bg": 0.214,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M05/20/33/autohomecar__ChxpVWrbfnSAJPhFAGAwxHM_mII760.jpg",
+      "local": "/img/_preview/202610_zj700/03.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M05/20/D8/autohomecar__Chto52rbfnKAapRkAFZ5U1tfvmc788.jpg",
+      "local": "/img/_preview/202610_zj700/04.webp",
+      "bg": 0.264,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/20/33/autohomecar__ChxpVWrbfnOAYZoPAFvMUlpVqx0173.jpg",
+      "local": "/img/_preview/202610_zj700/05.webp",
+      "bg": 0.232,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/20/33/autohomecar__ChxpVWrbfnOAJ_JkAE7xRNTwZD0202.jpg",
+      "local": "/img/_preview/202610_zj700/06.webp",
+      "bg": 0.236,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/20/B4/autohomecar__ChxpVmrbfnSAMyAJAGDdDHPEzno153.jpg",
+      "local": "/img/_preview/202610_zj700/07.webp",
+      "bg": 0.029,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M07/1D/C2/autohomecar__ChxpWGrbG3WAFnKiACigQq3SNck305.jpg",
+      "local": "/img/_preview/202610_zj700/08.webp",
+      "bg": 0.029,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/1D/C0/autohomecar__ChxpWGrbG3SACaZDACfU-3nx45w167.jpg",
+      "local": "/img/_preview/202610_zj700/09.webp",
+      "bg": 0.007,
+      "hint": "非白底"
+    }
+  ]
+}

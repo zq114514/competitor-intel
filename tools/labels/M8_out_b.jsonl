@@ -1,0 +1,13 @@
+{"fp": "e2e51087daa7", "dim": "adas", "pol": "neg", "sev": "S3"}
+{"fp": "252bdaa585e2", "dim": "adas", "pol": "neg", "sev": "S1"}
+{"fp": "73052584a03d", "dim": "adas", "pol": "pos", "sev": ""}
+{"fp": "38b624a62411", "dim": "adas", "pol": "pos", "sev": ""}
+{"fp": "cb7f35c3308c", "dim": "adas", "pol": "drop", "sev": ""}
+{"fp": "08383db1afaf", "dim": "seat", "pol": "drop", "sev": ""}
+{"fp": "8beaeead25ed", "dim": "safeprevent", "pol": "drop", "sev": ""}
+{"fp": "c62a5be55945", "dim": "adas", "pol": "neg", "sev": "S3"}
+{"fp": "83a75990fa1f", "dim": "adas", "pol": "neg", "sev": "S3"}
+{"fp": "c3fbef2dfc74", "dim": "adas", "pol": "drop", "sev": ""}
+{"fp": "e1dd0e78d6e0", "dim": "interaction", "pol": "drop", "sev": ""}
+{"fp": "bfffda77beb0", "dim": "adas", "pol": "drop", "sev": ""}
+{"fp": "3fe6ac5e70ce", "dim": "seat", "pol": "drop", "sev": ""}

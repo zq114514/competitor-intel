@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "sid": "8677",
+  "cid": "qj-gx7",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "Ultra",
+    "Ultra 双电机 四驱",
+    "Ultra 三电机 四驱"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/76/CA/autohomecar__ChxpVWqCjjGABVE-ADEgFSoLvn4020.jpg",
+      "local": "/img/_preview/qj-gx7/00.webp",
+      "bg": 0.557,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/76/CC/autohomecar__ChxpVmqCjjKAJj4aAFIWpzHy1uA885.jpg",
+      "local": "/img/_preview/qj-gx7/01.webp",
+      "bg": 0.507,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/76/CC/autohomecar__ChxpVmqCjjGAKjXQAC6CGl-C5UA511.jpg",
+      "local": "/img/_preview/qj-gx7/02.webp",
+      "bg": 0.575,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M07/76/E7/autohomecar__Chto52qCjjOAMA7ZAFNbI0yi6z0079.jpg",
+      "local": "/img/_preview/qj-gx7/03.webp",
+      "bg": 0.043,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M01/76/CC/autohomecar__ChxpVmqCjjKAEQBEAFS9ZQtjXdE603.jpg",
+      "local": "/img/_preview/qj-gx7/04.webp",
+      "bg": 0.382,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M00/76/E7/autohomecar__Chto52qCjjOAdfoPAFTlcM6trDc335.jpg",
+      "local": "/img/_preview/qj-gx7/05.webp",
+      "bg": 0.411,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/76/CC/autohomecar__ChxpVmqCjjGAGnV8AFJd74dD3aY570.jpg",
+      "local": "/img/_preview/qj-gx7/06.webp",
+      "bg": 0.264,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/76/CC/autohomecar__ChxpVmqCjjGAVUWfACrL9oBjCSY069.jpg",
+      "local": "/img/_preview/qj-gx7/07.webp",
+      "bg": 0.289,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/7B/C1/autohomecar__Chto52rkUqCADdgZAD1TEv7qbi4914.jpg",
+      "local": "/img/_preview/qj-gx7/08.webp",
+      "bg": 0.071,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M07/7B/99/autohomecar__ChxpVmrkUp2Af6I7AD4ausBLUDI350.jpg",
+      "local": "/img/_preview/qj-gx7/09.webp",
+      "bg": 0.025,
+      "hint": "非白底"
+    }
+  ]
+}

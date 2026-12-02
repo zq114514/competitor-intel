@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "sid": "6762",
+  "cid": "seagull-gen2",
+  "album": "420KM 智趣版",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "320KM 活力版",
+    "320KM 自由版",
+    "420KM 自在版",
+    "420KM 飞翔版",
+    "420KM 智趣版",
+    "305km 活力版",
+    "305km 自由版",
+    "405km 自在版",
+    "405km 飞翔版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M09/9A/7D/autohomecar__Chto52qxTxSAFtqYADNwl6k5o8c092.jpg",
+      "local": "/img/_preview/seagull-gen2/00.webp",
+      "bg": 0.268,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/9A/61/autohomecar__ChxpVmqxTxSAaIyMACHkJwhfzZw772.jpg",
+      "local": "/img/_preview/seagull-gen2/01.webp",
+      "bg": 0.071,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0B/9A/60/autohomecar__ChxpVWqxTxSAOL_iADHvPDheR-c139.jpg",
+      "local": "/img/_preview/seagull-gen2/02.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M00/9B/10/autohomecar__ChxpWGqxTxSAGDHiACFTl3ieQ-w285.jpg",
+      "local": "/img/_preview/seagull-gen2/03.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M05/9B/06/autohomecar__ChxpV2qxTxSADu2VADEvKWhe0ds012.jpg",
+      "local": "/img/_preview/seagull-gen2/04.webp",
+      "bg": 0.018,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M06/97/D1/autohomecar__ChtpWGqxTxSAJLdXADJ6Cr2prmQ735.jpg",
+      "local": "/img/_preview/seagull-gen2/05.webp",
+      "bg": 0.329,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M01/9B/10/autohomecar__ChxpWGqxTxSAPByvADQUsPMFaio007.jpg",
+      "local": "/img/_preview/seagull-gen2/06.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

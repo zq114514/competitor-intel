@@ -102,7 +102,32 @@
     if (!a.length) return null;
     return dir < 0 ? Math.min.apply(null, a) : Math.max.apply(null, a);
   }
-  function spec(c, key) { return c.specs ? c.specs[key] : null; }
+  // 全局spec()取参：先直取c.specs[key]，取不到则按SPEC_ALIAS全局别名表做双向回退
+  // ——任何板块（LACU雷达/操稳四因子/参数表/对比表）取参都走这里，一处改全板块联动
+  // SPEC_ALIAS 来源：app.js L390（全局const，正向：标准键→别名数组）；此处加反向回退（别名→标准键）
+  function spec(c, key) {
+    if (!c.specs) return null;
+    let v = c.specs[key];
+    if (v !== undefined && v !== null && v !== '' && v !== '—') return v;
+    // 反向回退：key 是某标准键的别名 → 用该标准键去 c.specs 取
+    const SA = window.SPEC_ALIAS;
+    if (SA) {
+      for (const [std, aliases] of Object.entries(SA)) {
+        if (aliases.includes(key)) {
+          const sv = c.specs[std];
+          if (sv !== undefined && sv !== null && sv !== '' && sv !== '—') return sv;
+        }
+      }
+    }
+    // 正向回退（兼容老车）：key 本身是标准键，查它的别名数组逐个试
+    if (SA && SA[key]) {
+      for (const a of SA[key]) {
+        const av = c.specs[a];
+        if (av !== undefined && av !== null && av !== '' && av !== '—') return av;
+      }
+    }
+    return null;
+  }
 
   // 快充分钟数解析（v8.9.5）：
   //  支持 "12分钟"/"8分25秒"/"8分半"/"45秒"/"11.6min"；区间或列举共用单位（"16.5-19分钟""24/22分钟"）逐值展开取最快。
@@ -213,6 +238,17 @@
     put('wheelbase', bestNum(spec(c, '轴距 mm'), 2000, 4200, 1), spec(c, '轴距 mm'));
     put('length', bestNum(spec(c, '长 mm'), 3000, 6200, 1), spec(c, '长 mm'));
     put('width', bestNum(spec(c, '宽 mm'), 1500, 2300, 1), spec(c, '宽 mm'));
+    // v8.9.12 从 specsChassis 拉操稳五因子（手动录入车走此路径；影子库 decorateBase 已有）
+    // ——LACU雷达操稳复合轴（handlingFactors）依赖 M.turn/suspF/suspR/suspAdj/drive
+    const ch = c.specsChassis || {};
+    const putCh = (k, num) => { const v = ch[k]; put(k, (v != null && v !== '') ? (num ? +v : v) : null, v != null ? String(v) : null); };
+    putCh('turn', true);
+    putCh('suspF', false);
+    putCh('suspR', false);
+    putCh('suspAdj', false);
+    putCh('drive', false);
+    put('offroad', null, null);
+    put('chips', null, null);
     return M;
   }
 
@@ -359,6 +395,7 @@
     chargeKw:  { name: '峰值充电功率', unit: 'kW', dir: 1, evOnly: true },
     chargeEqMin: { name: '等效20-80%快充时间', unit: 'min', dir: -1, evOnly: true },
     clearance: { name: '最小离地间隙', unit: 'mm', dir: 1 },
+    fuelConsump: { name: 'WLTC综合油耗', unit: 'L/100km', dir: -1 },
     tops:      { name: '智驾算力', unit: 'TOPS', dir: 1 },
     lidar:     { name: '激光雷达', unit: '颗', dir: 1 },
     airbag:    { name: '安全气囊', unit: '个', dir: 1 },
@@ -445,13 +482,62 @@
   function decorateBase(b) {
     const M = {};
     const ALL = ['price', 'priceHi', 'accel', 'powerKw', 'rangeKm', 'totalRangeKm', 'kwh100', 'battery', 'chargeMin',
-      'chargeKw', 'chargeEqMin', 'clearance', 'tops', 'lidar', 'airbag', 'wheelbase', 'length', 'width',
+      'chargeKw', 'chargeEqMin', 'clearance', 'fuelConsump', 'tops', 'lidar', 'airbag', 'wheelbase', 'length', 'width',
       'turn', 'suspF', 'suspR', 'suspAdj', 'drive', 'offroad', 'chips'];
     ALL.forEach(k => { M[k] = { v: null, raw: null }; });
+    // 懂车帝解析字段（优先）
     Object.keys(b.m || {}).forEach(k => {
       const v = b.m[k];
       M[k] = { v: v == null ? null : v, raw: (v == null || Array.isArray(v)) ? null : String(v) + ((METRIC_META[k] && METRIC_META[k].unit) || '') };
     });
+    // v8.9.12 启发式fallback：纯手动录入车（无b.m）从USP/desc里扒底盘参数
+    // 优先级：懂车帝解析(b.m) > 手动补录(b.specsChassis) > 启发式正则(b.usp/desc)
+    const ch = b.specsChassis || {};
+    Object.keys(ch).forEach(k => {
+      const v = ch[k];
+      if (v != null && M[k] && M[k].v == null) M[k] = { v: v === true ? '标配' : v, raw: String(v) };
+    });
+    (() => {
+      if (M.turn.v != null && M.suspF.v != null && M.suspAdj.v != null) return; // 懂车帝+手动补录都有就不猜
+      const srcs = [b.usp || [], b.desc || '', b.range || '', b.chassisDesc || ''].flat().map(x => String(x)).join('|');
+      const putIfNull = (key, v) => { if (v != null && M[key].v == null) M[key] = { v, raw: v }; };
+      // 转弯半径
+      const turnHit = srcs.match(/最小转弯半径[^\d]*(\d+\.?\d*)|转弯半径[^\d]*(\d+\.?\d*)m/i);
+      putIfNull('turn', turnHit ? +(turnHit[1] || turnHit[2]) : null);
+      // 前/后悬架结构
+      const suspMap = { '双叉臂': '双叉臂式独立悬架', '双横臂': '双横臂式独立悬架', '多连杆': '多连杆式独立悬架',
+                        '麦弗逊': '麦弗逊式独立悬架', '连杆支柱': '连杆支柱式独立悬架',
+                        '拖臂': '拖臂式独立悬架', '纵臂扭转梁': '纵臂扭转梁式半独立悬架', '扭力梁': '扭力梁式非独立悬架',
+                        '五连杆': '五连杆式独立悬架', '双球节': '双球节弹簧减振支柱' };
+      const pickSusp = pos => {
+        const re = pos === 'front'
+          ? /前悬(?:架类型)?[：: ]*([^\s|后悬|后悬架|悬架系统|结构参数][\u4e00-\u9fa5A-Za-z0-9·\-+]{2,25})/i
+          : /后悬(?:架类型)?[：: ]*([^\s|前悬|前悬架|悬架系统|结构参数][\u4e00-\u9fa5A-Za-z0-9·\-+]{2,25})/i;
+        const m = srcs.match(re);
+        if (m && m[1] && m[1] !== '—' && m[1] !== '无数据') return m[1].trim();
+        // 再试通用结构词
+        const generic = srcs.match(pos === 'front'
+          ? /前[双叉横多][\u4e00-\u9fa5]{0,8}(独立|独立悬架)/i
+          : /后[双叉横多连][\u4e00-\u9fa5]{0,8}(独立|独立悬架|扭力梁)/i);
+        return generic ? generic[0].trim() : null;
+      };
+      putIfNull('suspF', pickSusp('front'));
+      putIfNull('suspR', pickSusp('rear'));
+      // 可调悬架（软硬/高低/空气悬/CDC/电磁）
+      const adjRaw = srcs.match(/可调(?:悬架|悬挂)[：: ]*([^|;\n]{2,30})|空气悬架|双腔(?:式)?空气弹|CDC|电磁减振/);
+      let adjVal = null;
+      if (/双腔|CDC|路面预瞄/i.test(srcs) && (/软硬/i.test(srcs) && /高低/i.test(srcs))) adjVal = '软硬+高低（双腔/CDC）';
+      else if (/软硬/i.test(srcs) && /高低/i.test(srcs)) adjVal = '软硬+高低';
+      else if (/软硬/i.test(srcs)) adjVal = '软硬';
+      else if (/高低/i.test(srcs) || /空气悬/i.test(srcs) || /CDC/i.test(srcs)) adjVal = '软硬'; // 只有CDC/空悬默认软硬
+      putIfNull('suspAdj', adjVal);
+      // 驱动方式
+      const driveHit = srcs.match(/(双电机四驱|单电机后驱|前置四驱|前置前驱|后置后驱|全时四驱|适时四驱)/);
+      putIfNull('drive', driveHit ? driveHit[1] : null);
+      // WLTC综合油耗（燃油经济性轴，dir=-1越小越优）
+      const fuelHit = srcs.match(/WLTC综合油耗[^\d]*(\d+\.?\d*)|综合油耗[^\d]*(\d+\.?\d*)L/);
+      putIfNull('fuelConsump', fuelHit ? +(fuelHit[1] || fuelHit[2]) : null);
+    })();
     return {
       id: b.id, name: b.name, brand: '', seg: b.level + (BODY_NAME[b.body] || ''),
       img: null,
@@ -479,6 +565,14 @@
     return d;
   }
 
+  // LACU竞品圈：v8.9.12 不依赖level/body——直接能源+价格带，unrated车也能出LACU
+  function pickLacuPeers(target, pool) {
+    // 先按能源粗筛（同能源或同大类：ev/ice/phev/reev）
+    const en = target.energy;
+    const sameEn = pool.filter(d => d.energy === en);
+    const peers = sameEn.length >= 3 ? sameEn : pool.slice(); // 样本不足则回退全池
+    return { peers, scopeLabel: `${ENERGY_NAME[en] || en}动力圈`, unrated: false };
+  }
   // 同级基准组：严格 = 尺寸级别 × 车身形式（能源不拆组，动力/空间/智能/补能可跨能源比；
   // 续航/电耗由指标 evOnly 自动只在纯电子集排名）。绝不跨级凑数——同级样本少就如实标注。
   function pickPeers(target, pool) {
@@ -835,7 +929,7 @@
      雷达轴集（v8.9.9起）：动力/纯电续航/综合续航/补能/空间/成本六轴＋"操稳稳定"复合轴；纯电6轴（综合续航留缺口、操稳参评），增程插混7轴，燃油3轴（动力/空间/成本，操稳暂不参评）。
      L/A/C/U按经验分位划档（v8.8）：L=P≥90（前10%）、A=P≥70（前30%）、C=P30–70（平均水平）、
      U=P<30（后30%）；小样本护栏：n=4-6仅评L/C/U（落入A段就低记C，n=4时P90不可达不产生L），n<4不出档。
-     v8.9.9（20261015z，用户裁定）：操稳稳定=最小转弯半径50%（组内百分位，越小越优）+前悬结构档20%+后悬结构档20%+可调悬架折分10%，
+     v8.9.9（20261015z，用户裁定）：操稳稳定复合轴（v8.9.13口径：最小转弯半径30%（组内百分位，越小越优）+前悬结构档25%+后悬结构档25%+可调悬架折分20%），
      缺项按有值项权重重归一；结构档不含调校水平（图面/表注均标注）；空悬/魔毯/电磁/后轮转向等配置平铺不计分；制动不做。 */
   // part: 'all'=全能源混排；'eg'=按本车能源同组（ev↔ev / x↔x）；'x'=仅增程插混组
   const LACU_AXES = [
@@ -851,18 +945,23 @@
       fmt: v => Math.round(v) + 'mm', tip: '主指标：轴距（车长/车宽见完整参数表）' },
     { key: 'handling',   name: '操稳稳定', metric: null, dir: 1, part: 'all', composite: 'handling',
       fmt: v => Math.round(v * 100) + '分',
-      tip: 'v8.9.9复合轴（四因子综合位置分）：最小转弯半径50%（越小越优）＋前悬结构档20%＋后悬结构档20%＋可调悬架折分10%（无/软硬/软硬+高低=0/1/2）；缺项按有值项重归一，组内排名映射L/A/C/U。结构档仅代表悬挂形式（双叉臂/多连杆=3、麦弗逊/连杆支柱=2、扭力梁=1，整体桥按硬派越野用途条件判定），不含调校水平；制动不参评' },
+      tip: 'v8.9.13复合轴（四因子综合位置分）：最小转弯半径30%（越小越优）＋前悬结构档25%＋后悬结构档25%＋可调悬架折分20%（无/软硬/软硬+高低=0/1/2）；缺项按有值项重归一（v8.9.13起：有效因子<2强制C档不打U），组内排名映射L/A/C/U。结构档仅代表悬挂形式（双叉臂/多连杆/五连杆/四连杆=3、麦弗逊/连杆支柱=2、扭力梁=1，整体桥按硬派越野用途条件判定），不含调校水平；制动不参评' },
+    // v8.9.12 燃油经济性（仅燃油车，替代续航+补能两轴）
+    { key: 'fuel',        name: '燃油经济性', metric: 'fuelConsump', dir: -1, part: 'ice',
+      fmt: v => (Math.round(v * 100) / 100) + 'L', tip: '仅燃油车参评（替代纯电续航+补能效率两轴），主指标：WLTC综合油耗（L/100km，越小越优）；汽车之家/懂车帝参数页"WLTC综合油耗"行' },
     { key: 'cost',       name: '购置成本', metric: 'price',       dir: -1, part: 'all',
       fmt: v => (Math.round(v * 100) / 100) + '万', tip: '主指标：官方入门指导价（价低者优，全系最低价口径）；试点组（中大型SUV）基准车已补官方价，其余组别无价车不参评' },
   ];
   const BAND_NAME_LACU = { L: '大幅领先', A: '领先', C: '平均水平', U: '落后平均' };
-  const AX_SHORT_LACU = { power: '动力', energy: '纯电续航', totalRange: '综合续航', charge: '补能', space: '空间', handling: '操稳', cost: '成本' };
+  const AX_SHORT_LACU = { power: '动力', energy: '纯电续航', totalRange: '综合续航', charge: '补能', space: '空间', handling: '操稳', fuel: '油耗', cost: '成本' };
 
   // v8.9.9 操稳四因子（用户2026-10-15裁定）：
   // 结构分级只代表悬挂形式、不含调校；整体桥用途条件规则——硬派越野（官方列低速四驱）记3档，城市车记1档。
   const SUSP_TIER_RULES = {
-    front: [[/双叉臂|双横臂|多连杆/, 3], [/麦弗逊|连杆支柱/, 2]],
-    rear:  [[/多连杆|双叉臂/, 3], [/双横臂|连杆支柱|拖臂/, 2], [/纵臂扭转梁|扭力梁|扭转梁|拖曳臂/, 1]],
+    // tier=3：高性能结构；tier=2：常规独立悬架；tier=1：非独立/扭力梁
+    // 注：整车厂同结构有不同命名（麦弗逊=支柱式=连杆支柱；多连杆=五连杆=四连杆；双叉臂=双横臂=A臂）
+    front: [[/双叉臂|双横臂|A臂|多连杆|五连杆|四连杆/, 3], [/麦弗逊|连杆支柱|支柱式/, 2]],
+    rear:  [[/多连杆|双叉臂|双横臂|A臂|五连杆|四连杆/, 3], [/连杆支柱|拖臂/, 2], [/纵臂扭转梁|扭力梁|扭转梁|拖曳臂|整体桥/, 1]],
   };
   function suspTier(pos, raw, offroad) {
     if (raw == null || raw === '') return null;
@@ -872,11 +971,13 @@
     return null;
   }
   function suspAdjScore(raw) {
-    if (raw == null || raw === '') return 0; // 该数据源仅装备可调悬架时才列行，缺失=无=0
-    const s = String(raw);
+    // v8.9.13：区分"无可调悬架（确定=0分）"vs"数据源缺失（未知=null不参与归一化）"
+    if (raw == null) return null;              // specsChassis未写/undefined → 未知，不参与fac
+    const s = String(raw).trim();
+    if (s === '' || /^无$|^—$|^否$|^不支持$/.test(s)) return 0; // 明确写无 → 确定0分
     if (/软硬.*高低|高低.*软硬/.test(s)) return 2;
-    if (/软硬|高低/.test(s)) return 1;
-    return 0;
+    if (/软硬|高低|悬架调节/.test(s)) return 1;
+    return null; // 其他未识别写法 → 未知，不参与
   }
   function mval(d, k) { const m = d.M[k]; return (m && m.v != null) ? m.v : null; }
   function handlingFactors(d) {
@@ -917,8 +1018,8 @@
     ? LACU_AXES
     : en === 'ev'
       ? LACU_AXES.filter(a => a.key !== 'totalRange')
-      : LACU_AXES.filter(a => a.part === 'all' && a.key !== 'handling');
-  const LACU_ENERGY_LABEL = { ev: '纯电车·6维（无综合续航轴，含操稳）', x: '增程/插混·7维（纯电续航+综合续航+操稳）', ice: '燃油车·3维（无操稳数据源）' };
+      : LACU_AXES.filter(a => a.part === 'all'); // v8.9.12：燃油经济性轴暂缓（29款纯油车样本fuelConsump全null），ice暂挂4轴（动力/空间/操稳/成本）；等ETL补采WLTC油耗后启用part='ice'轴
+  const LACU_ENERGY_LABEL = { ev: '纯电车·6维（无综合续航轴，含操稳）', x: '增程/插混·7维（纯电续航+综合续航+操稳）', ice: '燃油车·4维（动力+空间+操稳+成本，油耗暂缓）' };
 
   // v8.9.5 版型口径：data.js 车型记录可带 trims[]（入门版在前）；LACU默认按入门版同口径取本车值，
   // 可切具体版型或"全系最优"（旧聚合口径）。竞品圈暂为全系聚合，表头显式标注，二期影子库款型化。
@@ -963,9 +1064,715 @@
   }
   function peerLabel(d) { return d.srcKind === 'base' ? '行业基准车' : d.name; }
 
-  function lacuEval(target, pool) {
-    const picked = pickPeers(target, pool);
-    if (picked.unrated) return null;
+  // ==== v8.9.15 LACU 用户自选竞品集（准则 §1.9.5 P1，用户 2026-10-28 裁定）====
+  // 存储键：lacuSet::月::车型id，值为竞品 id 数组；为空＝回到系统价格带口径。
+  // 口径纪律：竞品集只改「分母（跟谁比）」，不改「分数怎么算」，避免同一指标两套算法。
+  const LACU_SET_NS = 'lacuSet::';
+  const lacuSetKey = id => LACU_SET_NS + lacuMonthKey() + '::' + id;
+  function lacuSetGet(id) {
+    try {
+      const s = localStorage.getItem(lacuSetKey(id));
+      if (!s) return [];
+      const a = JSON.parse(s);
+      return Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
+    } catch (e) { return []; }
+  }
+  function lacuSetSave(id, ids) {
+    try {
+      if (ids && ids.length) localStorage.setItem(lacuSetKey(id), JSON.stringify(ids));
+      else localStorage.removeItem(lacuSetKey(id));
+    } catch (e) {}
+  }
+  // 卖点维度集合（pool 对象本身不带 dims，需回取原始车对象）
+  const lacuDimsOf = d => Array.isArray(d.dims) ? d.dims : (d.raw && Array.isArray(d.raw.dims) ? d.raw.dims : []);
+  // 相似度推荐（准则 §1.9.5：推荐只做起手建议，不强制；硬门槛＝同能源 + 同车身）
+  function lacuSimilarity(t, d) {
+    const gv = k => (d.M[k] && d.M[k].v != null && !Array.isArray(d.M[k].v)) ? d.M[k].v : null;
+    const tvv = k => (t.M[k] && t.M[k].v != null && !Array.isArray(t.M[k].v)) ? t.M[k].v : null;
+    let sc = 0;
+    // 价格区间重叠度 30
+    const tLo = tvv('price'), tHi = tvv('priceHi') != null && tvv('priceHi') >= tLo ? tvv('priceHi') : tLo;
+    const dLo = gv('price'), dHi = gv('priceHi') != null && gv('priceHi') >= dLo ? gv('priceHi') : dLo;
+    if (tLo != null && dLo != null) {
+      const ov = Math.max(0, Math.min(tHi, dHi) - Math.max(tLo, dLo));
+      const base = Math.min(tHi - tLo, dHi - dLo) || Math.max(tHi - tLo, dHi - dLo) || 1;
+      sc += 30 * Math.min(1, ov / base);
+    }
+    // 尺寸接近度 20（轴距差 300mm 归零）
+    const tw = tvv('wheelbase'), dw = gv('wheelbase');
+    if (tw != null && dw != null) sc += 20 * Math.max(0, 1 - Math.abs(tw - dw) / 300);
+    // 卖点维度重合 40（Jaccard，用户裁定主要依据卖点而非功率）
+    const td = lacuDimsOf(t), dd = lacuDimsOf(d);
+    if (td.length && dd.length) {
+      const inter = td.filter(k => dd.indexOf(k) >= 0).length;
+      sc += 40 * (inter / new Set(td.concat(dd)).size);
+    }
+    // 新鲜度 10（同月满分，同年减半，更早归零）
+    const ldate = x => String(x.launchDate || (x.raw && x.raw.launchDate) || (x.raw && x.raw.specs && x.raw.specs['上市时间']) || '');
+    const tm = ldate(t), dm = ldate(d);
+    if (tm && dm) sc += (tm.slice(0, 7) === dm.slice(0, 7)) ? 10 : (tm.slice(0, 4) === dm.slice(0, 4) ? 5 : 0);
+    return Math.round(sc);
+  }
+  // ===== 配置基准：竞品圈定义（v8.9.16 / 2026-11-06） =====
+  // 口径：版型级价格命中（车系任一版型价格落入区间即入圈）；
+  //       仅统计 cfgOk=true 的车系（配置区完整），配置缺失的新车整体排除；
+  //       命中不足 4 款时三级放宽：严格区间 → 外扩 ±2 万 → 取价格最近 6 款。
+  //       每次放宽均返回 note 供界面显式标注，不静默扩圈。
+  const AH_BODY_LABEL = { sedan: '轿车', suv: 'SUV', mpv: 'MPV', other: '其他' };
+  const AH_ENERGY_LABEL = { ev: '纯电', x: '插混/增程', hev: '油电混动(HEV)', other: '其他' };
+  const AH_LEVEL_LABEL = { small: '紧凑型及以下', mid: '中型', large: '中大型及以上', other: '其他' };
+  const AH_MIN_N = 4;
+
+  function ahBodyG(b) {
+    if (b === 'suv' || b === 'mpv' || b === 'sedan') return b;
+    if (b === 'hatch' || b === 'wagon') return 'sedan';
+    return 'other';
+  }
+  function ahLevelG(l) {
+    if (!l) return 'other';
+    if (l.indexOf('大型') >= 0) return 'large';
+    if (l === '中型') return 'mid';
+    if (l === '紧凑型' || l === '小型' || l === '微型') return 'small';
+    return 'other';
+  }
+
+  function ahNearestPrice(x, mid) {
+    const ps = (x.trims || []).map(t => t.price).filter(v => v != null);
+    if (!ps.length) return null;
+    return ps.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
+  }
+
+  function ahInRange(x, lo, hi) {
+    return (x.trims || []).some(t => t.price != null && t.price >= lo && t.price <= hi);
+  }
+
+  function ahCircle(opt) {
+    const o = opt || {};
+    const D = window.AH_DATA || {};
+    const lo = +o.pmin, hi = +o.pmax;
+    if (!isFinite(lo) || !isFinite(hi) || hi < lo) return { list: [], mode: 'invalid', lo, hi, raw: 0, note: '价格区间无效' };
+    const base = [];
+    Object.keys(D).forEach(name => {
+      const x = D[name];
+      if (!x || !x.cfgOk) return;
+      const nm = x.norm || {};
+      if (o.body && ahBodyG(nm.body) !== o.body) return;
+      if (o.energy && nm.energy !== o.energy) return;
+      if (o.level && ahLevelG(nm.level) !== o.level) return;
+      base.push({ name, x });
+    });
+    const strict = base.filter(d => ahInRange(d.x, lo, hi));
+    if (strict.length >= AH_MIN_N) return { list: strict, mode: 'strict', lo, hi, raw: strict.length, note: '' };
+    const lo2 = +(lo - 2).toFixed(2), hi2 = +(hi + 2).toFixed(2);
+    const exp = base.filter(d => ahInRange(d.x, lo2, hi2));
+    if (exp.length >= AH_MIN_N) {
+      return { list: exp, mode: 'expand', lo: lo2, hi: hi2, raw: strict.length,
+               note: '原区间命中 ' + strict.length + ' 款不足 ' + AH_MIN_N + ' 款，已外扩 ±2 万' };
+    }
+    const mid = (lo + hi) / 2;
+    const sorted = base.filter(d => ahNearestPrice(d.x, mid) != null)
+      .sort((a, b) => Math.abs(ahNearestPrice(a.x, mid) - mid) - Math.abs(ahNearestPrice(b.x, mid) - mid));
+    const near = sorted.slice(0, 6);
+    return { list: near, mode: 'nearest', lo, hi, raw: strict.length,
+             note: '区间与外扩均不足 ' + AH_MIN_N + ' 款，改为取价格最接近的 ' + near.length + ' 款（非严格区间）' };
+  }
+
+  // ===== 配置基准：命题库（v8.9.16，自动覆盖数据中全部配置字段） =====
+  // 口径：①字段不存在 = 无此配置（配置表不列无配置行），计入分母；
+  //       ②适用车身不符的车系整台排除出该命题分母；
+  //       ③装配率 = 标配数 / 适用车数，选装单列不合并；
+  //       ④定位锚点：档位型按「最高档可达率」分位（前10%领先/前30%较优/其余主流或普遍）；有无型按普及率（≥80%准入、50-80%主流、20-50%差异化、<20%市场空白）；
+  //       ⑤n<4 不出分级；⑥数量型另按累计占比判级。
+  const AH_FIELDS = window.AH_FIELDS || [];
+  const AH_DICT = window.AH_DICT || {};
+
+  const AH_DIM_NAME = {
+    0: '其他配置', 1: '动力性能', 2: '续航补能', 3: '空间尺寸',
+    4: '空气质量', 6: '热学性能', 7: '座椅舒适', 10: '动态操稳',
+    12: '监控和预防', 13: '碰撞安全', 18: '人机交互', 19: '娱乐互联', 20: '智能驾驶',
+  };
+  const DIM_ORDER = [1, 2, 3, 10, 13, 12, 20, 18, 19, 7, 6, 4, 0];
+
+  // 维度归类：按关键词顺序匹配，先命中先归属
+  const AH_DIM_RULE = [
+    [19, /扬声器|音响|杜比|后排液晶|冰箱|香氛|KTV|氛围灯/],
+    [13, /气囊|安全带|ISOFIX|儿童座椅|胎压|防抱死|制动力分配|刹车辅助|牵引力|车身稳定|防侧翻|防盗/],
+    [7, /座椅|杯架|中央扶手/],
+    [6, /空调|出风口|热泵|温度分区/],
+    [4, /净化|PM2\.5|负离子|空气质量/],
+    [10, /悬架/],
+    [20, /辅助驾驶|巡航|激光雷达|毫米波|超声波|摄像头|算力|导航|地图|V2X|UWB|影像|信号灯|交通标识|变道|匝道|泊车|车道/],
+    [12, /预警|主动刹车|并线|疲劳|离手|透明底盘|驾驶模式|能量回收|自动驻车|上坡|陡坡|低速行车|起步提醒|哨兵|记录仪|驻车雷达/],
+    [18, /屏|仪表|HUD|方向盘|语音|手势|面部|多指|车机|车联网|OTA|网络|Wi-Fi|手机|蓝牙|应用商店|远程|接口|充电|ETC|钥匙|门|后备厢|行李架|雨刷|车窗|后视镜|化妆镜|天窗|灯|轮圈|中控锁|遮阳帘|阅读/],
+  ];
+  function ahDimOf(f) {
+    for (let i = 0; i < AH_DIM_RULE.length; i++) if (AH_DIM_RULE[i][1].test(f)) return AH_DIM_RULE[i][0];
+    return 0;
+  }
+
+  // 数值型配置（按规格分档 + 累计占比判级），其余一律按取值分布
+  const AH_NUM = {
+    '摄像头数量': { name: '摄像头', bins: [4, 8, 12], unit: '个' },
+    '车内摄像头数量': { name: '车内摄像头', bins: [0, 1, 2], unit: '个' },
+    '毫米波雷达数量': { name: '毫米波雷达', bins: [1, 3, 5], unit: '个' },
+    '超声波雷达数量': { name: '超声波雷达', bins: [8, 12, 16], unit: '个' },
+    '激光雷达数量': { name: '激光雷达', bins: [0, 1, 2], unit: '颗' },
+    '芯片总算力': { name: '智驾算力', bins: [100, 300, 600], unit: 'TOPS' },
+    '中控屏幕尺寸': { name: '中控屏尺寸', bins: [12, 14, 15, 16], unit: '英寸' },
+    '扬声器数量': { name: '扬声器', bins: [6, 12, 20], unit: '个' },
+    'USB/Type-C最大充电功率': { name: 'USB/Type-C快充功率', bins: [18, 30, 60], unit: 'W' },
+    '手机无线充电功率': { name: '手机无线充电功率', bins: [15, 30, 50], unit: 'W' },
+  };
+  const AH_RENAME = {
+    '制动力分配(EBD/CBC等)': '制动力分配', '刹车辅助(EBA/BAS/BA等)': '刹车辅助',
+    '牵引力控制(ASR/TCS/TRC等)': '牵引力控制', '车身稳定控制(ESC/ESP/DSC等)': '车身稳定控制',
+    '主/副驾驶座安全气囊': '主/副驾气囊', '前/后排侧气囊': '侧气囊', '前/后排头部气囊(气帘)': '头部气帘',
+    '杜比全景声(Dolby Atmos)': '杜比全景声', '辅助匝道自动驶出(入)': '匝道自动驶出/入',
+    '透明底盘/540度影像': '透明底盘', '手机互联/映射': '手机互联', '多媒体/充电接口': '充电接口',
+    '主动刹车/主动安全系统': '主动刹车', '哨兵模式/千里眼': '哨兵模式', '手机APP远程功能': 'APP远程',
+  };
+  const AH_BODY = {
+    '车载冰箱': ['suv', 'mpv'], '后排液晶屏幕': ['suv', 'mpv', 'sedan'],
+    '后排液晶屏幕尺寸': ['suv', 'mpv', 'sedan'], '第二排座椅功能': ['suv', 'mpv', 'sedan'],
+    '第二排独立座椅': ['suv', 'mpv'], '第二排座椅电动调节': ['suv', 'mpv'],
+    '座椅布局': ['suv', 'mpv'], '零重力座椅': ['suv', 'mpv'], '后排座椅放倒形式': ['suv', 'mpv', 'sedan'],
+  };
+
+  // 性能型命题（取自汽车之家基本参数区）：rev=true 表示数值越小越好（加速时间/能耗/转弯半径）
+  const AH_PERF = [
+    { pf: 'motorKw', dim: 1, name: '电机总功率', kind: 'num', bins: [100, 130, 160, 200, 250, 300], unit: 'kW' },
+    { pf: 'motorNm', dim: 1, name: '电机总扭矩', kind: 'num', bins: [200, 260, 320, 400, 500, 600], unit: 'N·m' },
+    { pf: 'engKw', dim: 1, name: '发动机最大功率', kind: 'num', bins: [90, 110, 130, 150, 180], unit: 'kW', energy: ['x'] },
+    { pf: 'engNm', dim: 1, name: '发动机最大扭矩', kind: 'num', bins: [150, 200, 250, 300, 400], unit: 'N·m', energy: ['x'] },
+    { pf: 'accel', dim: 1, name: '零百加速', kind: 'num', rev: true, bins: [-8, -7, -6, -5, -4], unit: 's',
+      labels: ['≥8s', '7–8s', '6–7s', '5–6s', '4–5s', '<4s'] },
+    { pf: 'vmax', dim: 1, name: '最高车速', kind: 'num', bins: [150, 170, 185, 200, 220], unit: 'km/h' },
+    { pf: 'cltc', dim: 2, name: 'CLTC纯电续航', kind: 'num', bins: [100, 200, 300, 400, 500, 600], unit: 'km' },
+    { pf: 'battery', dim: 2, name: '电池能量', kind: 'num', bins: [20, 40, 60, 80, 100, 120], unit: 'kWh' },
+    { pf: 'chargeH', dim: 2, name: '快充时间(30-80%)', kind: 'num', rev: true, bins: [-1, -0.75, -0.5, -0.33], unit: 'h',
+      labels: ['≥1h', '45–60min', '30–45min', '20–30min', '<20min'] },
+    { pf: 'consume', dim: 2, name: '百公里耗电量', kind: 'num', rev: true, bins: [-18, -15, -13, -11], unit: 'kWh',
+      labels: ['>18kWh', '15–18kWh', '13–15kWh', '11–13kWh', '<11kWh'] },
+    { pf: 'len', dim: 3, name: '车长', kind: 'num', bins: [4400, 4650, 4850, 5050, 5250], unit: 'mm' },
+    { pf: 'wheelbase', dim: 3, name: '轴距', kind: 'num', bins: [2600, 2750, 2900, 3050, 3200], unit: 'mm' },
+    { pf: 'trunk', dim: 3, name: '后备厢容积', kind: 'num', bins: [350, 450, 550, 650], unit: 'L' },
+    { pf: 'weight', dim: 3, name: '整备质量', kind: 'num', rev: true, bins: [-2500, -2200, -1900, -1600], unit: 'kg',
+      labels: ['>2500kg', '2200–2500kg', '1900–2200kg', '1600–1900kg', '≤1600kg'] },
+    { pf: 'radius', dim: 10, name: '最小转弯半径', kind: 'num', rev: true, bins: [-6.5, -6, -5.5, -5], unit: 'm',
+      labels: ['>6.5m', '6–6.5m', '5.5–6m', '5–5.5m', '≤5m'] },
+    { pf: 'cd', dim: 10, name: '风阻系数', kind: 'num', rev: true, bins: [-0.31, -0.28, -0.25, -0.22], unit: 'Cd',
+      labels: ['>0.31', '0.28–0.31', '0.25–0.28', '0.22–0.25', '≤0.22'] },
+    { pt: 'suspF', dim: 10, name: '前悬架类型', kind: 'enum' },
+    { pt: 'suspR', dim: 10, name: '后悬架类型', kind: 'enum' },
+    { pt: 'drive', dim: 10, name: '驱动方式', kind: 'enum' },
+  ];
+
+  const AH_PROPS = (function () {
+    const out = [], seen = {};
+    const push = o => { if (!seen[o.name]) { seen[o.name] = 1; out.push(o); } };
+    push({ k: null, q: 'airbag', dim: 13, name: '气囊总数', kind: 'num', bins: [4, 6, 8], unit: '个' });
+    AH_FIELDS.forEach(f => {
+      const n = AH_NUM[f];
+      if (n) { push({ k: f, dim: ahDimOf(f), name: n.name, kind: 'num', bins: n.bins, unit: n.unit }); return; }
+      push({ k: f, dim: ahDimOf(f), name: AH_RENAME[f] || f, kind: 'enum', body: AH_BODY[f] || null });
+    });
+    AH_PERF.forEach(o => push(o));
+    return out;
+  })();
+
+  function ahBinLabels(cuts, unit) {
+    const L = [];
+    if (cuts.length && cuts[0] < 0) {
+      // 逆向指标（越小越好）分箱取负，展示时还原为真实值区间，避免出现「-7–-6s」这类不可读标签
+      const a = cuts.map(c => Math.abs(c));
+      L.push('≥' + a[0] + unit);
+      for (let i = 0; i < a.length - 1; i++) L.push(a[i + 1] + '–' + a[i] + unit);
+      L.push('<' + a[a.length - 1] + unit);
+      return L;
+    }
+    L.push('≤' + cuts[0] + unit);
+    for (let i = 0; i < cuts.length - 1; i++) L.push(cuts[i] + '–' + cuts[i + 1] + unit);
+    L.push('>' + cuts[cuts.length - 1] + unit);
+    return L;
+  }
+  function ahBinIdx(v, cuts) {
+    for (let i = 0; i < cuts.length; i++) if (v <= cuts[i]) return i;
+    return cuts.length;
+  }
+
+  function ahPickOne(v) {
+    if (Array.isArray(v)) return v.length ? v[0] : null;
+    return v == null ? null : v;
+  }
+
+  function ahPct(arr, p) {
+    if (!arr.length) return null;
+    const s = arr.slice().sort((a, b) => a - b);
+    const i = Math.min(s.length - 1, Math.max(0, Math.round((s.length - 1) * p)));
+    return s[i];
+  }
+
+  // 配置值解码：c 为按 AH_FIELDS 顺序排列的字典索引（0=该车未列此行）
+  function ahCarC(x) {
+    if (!x) return {};
+    if (x._dc) return x._dc;
+    const o = {}, codes = x.c || [];
+    for (let i = 0; i < AH_FIELDS.length; i++) {
+      let code = codes[i];
+      if (code && typeof code === 'object') code = code.length ? code[0] : 0;
+      if (!code) continue;
+      const d = AH_DICT[AH_FIELDS[i]];
+      if (d && d[code - 1] != null) o[AH_FIELDS[i]] = d[code - 1];
+    }
+    x._dc = o;
+    return o;
+  }
+
+  function ahValNum(s) {
+    if (!s) return null;
+    const ns = String(s).replace(/^(std|opt):/, '').match(/\d+(?:\.\d+)?/g);
+    return ns && ns.length ? Math.max.apply(null, ns.map(Number)) : null;
+  }
+
+  // 定位判级锚点（v8.9.17）：一律锚定「分位」，人工分箱只影响展示、不影响结论
+  // 档位型：cum = 达到该规格及以上的占比，越小越领先
+  function ahTierOfCum(cum) {
+    if (cum == null) return '样本不足';
+    if (cum < 0.10) return '领先';
+    if (cum < 0.30) return '较优';
+    if (cum < 0.60) return '主流';
+    return '普遍';
+  }
+  // 有无型：rate = 标配+选装占比，反映普及度
+  function ahTierOfRate(rate) {
+    if (rate == null) return '样本不足';
+    if (rate >= 0.80) return '准入门槛';
+    if (rate >= 0.50) return '主流标配';
+    if (rate >= 0.20) return '差异化';
+    return '市场空白';
+  }
+
+  function ahBench(list, props) {
+    const P = props || AH_PROPS;
+    return P.map(p => {
+      let have = 0, opt = 0, none = 0, n = 0;
+      const vals = [];
+      const cars = [];
+      const raws = [];
+      list.forEach(d => {
+        const nm = (d.x && d.x.norm) ? d.x.norm : {};
+        if (p.body && p.body.indexOf(nm.body) < 0) return;
+        if (p.energy && p.energy.indexOf(nm.energy) < 0) return;
+        n++;
+        if (p.pf) {
+          const pv = (d.x.perf || {})[p.pf];
+          const ok = typeof pv === 'number' && isFinite(pv);
+          if (ok) { have++; vals.push(pv); } else none++;
+          cars.push({ name: d.name, v: ok ? pv : null, st: ok ? '有' : '无', t: ok ? (pv + (p.unit || '')) : '未披露' });
+          return;
+        }
+        if (p.pt) {
+          const tv = (d.x.perfT || {})[p.pt];
+          if (tv) { have++; raws.push('std:' + tv); cars.push({ name: d.name, v: null, st: '有', t: tv }); }
+          else { none++; raws.push('none'); cars.push({ name: d.name, v: null, st: '无', t: '未披露' }); }
+          return;
+        }
+        let st = '无';
+        let rs = '';
+        if (p.k) {
+          rs = ahCarC(d.x)[p.k] || '';
+          if (rs.indexOf('std') === 0) { have++; st = '有'; }
+          else if (rs.indexOf('opt') === 0) { opt++; st = '选'; }
+          else none++;
+        } else {
+          const qv = ahPickOne((d.x.q || {})[p.q]);
+          if (typeof qv === 'number' && qv > 0) { have++; st = '有'; } else none++;
+        }
+        raws.push(rs);
+        let v = null;
+        if (p.kind === 'num') {
+          if (p.q) {
+            const qv = ahPickOne((d.x.q || {})[p.q]);
+            if (typeof qv === 'number' && isFinite(qv)) { v = qv; vals.push(qv); }
+          } else {
+            v = ahValNum(rs);
+            if (v != null) vals.push(v);
+          }
+        }
+        cars.push({ name: d.name, v: v, st: st, t: p.kind === 'num' ? null : (rs ? rs.replace(/^(std|opt):/, '').trim() : '') });
+      });
+      let rate = n ? have / n : null;
+      const rateOpt = n ? (have + opt) / n : null;
+      let band = n === 0 ? '不适用' : '样本不足';
+      if (n >= AH_MIN_N && rateOpt != null) band = ahTierOfRate(rateOpt);
+      const qn = vals.length >= AH_MIN_N;
+      let dist = null;
+      let isOrd = false;
+      let adapt = false;
+      let topLabel = '', topCum = null;
+      if (p.kind === 'num') {
+        const sign = p.rev ? -1 : 1;   // 越小越好的指标先取负，统一成「越大越好」再分档
+        let cuts = p.bins;
+        let labels = p.labels || ahBinLabels(cuts, p.unit || '');
+        // 圈内退化检测：最高档装下了≥90%的有值样本（阈值低于圈内全部样本）→ 该分档在圈内无区分度，
+        // 改用圈内 P20/P40/P60/P80 重新分档，标签显示实际值区间，保证每档都有实质内容
+        const sv = vals.map(v => v * sign).sort((a, b) => a - b);
+        if (sv.length >= AH_MIN_N + 1) {
+          const topN = sv.filter(v => ahBinIdx(v, cuts) === cuts.length).length;
+          if (topN / sv.length >= 0.9) {
+            const qs = [0.2, 0.4, 0.6, 0.8].map(x => ahPct(sv, x))
+              .map(v => Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
+            const uq = [];
+            qs.forEach(v => { if (!uq.length || v > uq[uq.length - 1]) uq.push(v); });
+            if (uq.length >= 2) { cuts = uq; labels = ahBinLabels(cuts, p.unit || ''); adapt = true; }
+          }
+        }
+        const cnt = new Array(labels.length).fill(0);
+        vals.forEach(v => cnt[ahBinIdx(v * sign, cuts)]++);
+        // 配置项：字段缺失=无，计入分母最低档；性能项：只看官方披露了该参数的样本，不把未披露当最低性能
+        const dbase = p.pf ? vals.length : n;
+        if (!p.pf && n > vals.length) cnt[0] += (n - vals.length);
+        let run = 0;
+        dist = labels.map((l, i) => ({ label: l, n: cnt[i], mode: 'cum' }));
+        for (let i = dist.length - 1; i >= 0; i--) {
+          run += dist[i].n;
+          dist[i].cum = dbase ? run / dbase : null;
+          dist[i].band = dbase >= AH_MIN_N ? ahTierOfCum(dist[i].cum) : '样本不足';
+        }
+      } else {
+        const mp = {}, order = [];
+        raws.forEach(s => {
+          let v = '未配备';
+          if (s && s !== 'none' && (s.indexOf('std') === 0 || s.indexOf('opt') === 0)) {
+            v = s.replace(/^std:/, '').replace(/^opt:/, '').trim();
+            if (!v || v === '-' || v === '—') v = '未配备';
+          }
+          if (mp[v] == null) { mp[v] = 0; order.push(v); }
+          mp[v]++;
+        });
+        // 可量化的取值（18W/60W、15英寸等）按规格由低到高排序 + 累计占比，而非按车数占比排序
+        const numOf = {};
+        const vals2 = order.filter(v => v !== '未配备');
+        let okNum = vals2.length >= 2;
+        vals2.forEach(v => {
+          if (!okNum) return;
+          const ns = v.match(/\d+(?:\.\d+)?/g);
+          const rest = v.replace(/\d+(?:\.\d+)?/g, '').replace(/[○●\/\s]/g, '').replace(/(kW|W|英寸|寸|个|颗|TOPS|Hz|V|A)/g, '');
+          if (ns && rest === '') numOf[v] = Math.max.apply(null, ns.map(Number));
+          else okNum = false;
+        });
+        if (okNum && new Set(vals2.map(v => numOf[v])).size >= 2) {
+          const base = mp['未配备'] || 0;   // 无该配置视为最低规格，计入最低档累计
+          dist = vals2.map(v => ({ label: v, n: mp[v], mode: 'cum', band: null }))
+            .sort((a, b) => numOf[a.label] - numOf[b.label]);
+          let run = base;
+          for (let i = dist.length - 1; i >= 0; i--) {
+            run += dist[i].n;
+            dist[i].cum = n ? run / n : null;
+            dist[i].band = n >= AH_MIN_N ? ahTierOfCum(dist[i].cum) : '样本不足';
+          }
+          isOrd = true;
+        } else {
+          dist = order.map(v => ({ label: v, n: mp[v], cum: n ? mp[v] / n : null, mode: 'share', band: null }))
+            .sort((a, b) => b.n - a.n).slice(0, 8);
+        }
+      }
+      cars.sort((a, b) => (b.v == null ? -1 : b.v) - (a.v == null ? -1 : a.v));
+      // 档位型：定位锚定「最高档的可达占比」（越小越领先），与分箱数量无关
+      if ((p.kind === 'num' || isOrd) && dist && dist.length) {
+        const last = dist[dist.length - 1];
+        topLabel = last.label;
+        topCum = last.cum;
+        rate = topCum;
+        if (n >= AH_MIN_N && topCum != null) band = ahTierOfCum(topCum);
+      }
+      if (p.pt) { rate = null; band = '—'; }   // 结构项（悬架/驱动）不做分级
+      return {
+        name: p.name, dim: p.dim, kind: p.kind, ord: isOrd, pf: p.pf || null, n, have, opt, none, rate, rateOpt, band,
+        topLabel, topCum, adapt,
+        p50: qn ? ahPct(vals, 0.5) : null,
+        p75: qn ? ahPct(vals, 0.75) : null,
+        p90: qn ? ahPct(vals, 0.9) : null,
+        vmax: vals.length ? Math.max.apply(null, vals) : null, vn: vals.length,
+        dist: dist, cars: cars, unit: p.unit || '',
+      };
+    });
+  }
+
+  // ===== 配置基准：界面（v8.9.17 / 2026-11-06） =====
+  // 双维定位：档位型 = 领先/较优/主流/普遍；有无型 = 市场空白/差异化/主流标配/准入门槛
+  const TIER_IDX = {
+    '领先': 'lead', '市场空白': 'lead',
+    '较优': 'upper', '差异化': 'upper',
+    '主流': 'mid', '主流标配': 'mid',
+    '普遍': 'base', '准入门槛': 'base',
+    '样本不足': 'na', '不适用': 'na', '—': 'na',
+  };
+  const TIER_TXT = { lead: '领先档', upper: '较优档', mid: '主流档', base: '普遍档', na: '样本不足' };
+  const BAND_CLS = TIER_IDX;
+  const PD_KEY = 'ahProps::v1';
+  const PD_DEF = { pmin: 23.98, pmax: 26.98, body: '', energy: '', level: '', dim: '' };
+
+  function pdState() {
+    try { return Object.assign({}, PD_DEF, JSON.parse(localStorage.getItem(PD_KEY) || '{}')); }
+    catch (e) { return Object.assign({}, PD_DEF); }
+  }
+  function pdSave(s) { try { localStorage.setItem(PD_KEY, JSON.stringify(s)); } catch (e) {} }
+  window.pdRun = function (k, v) { const s = pdState(); s[k] = v; pdSave(s); renderProps(); };
+
+  function pdOpts(map, cur, cnt) {
+    return Object.keys(map).filter(k => !cnt || cnt[k] > 0).map(k => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' +
+      map[k] + (cnt && cnt[k] != null ? '（' + cnt[k] + '）' : '') + '</option>').join('');
+  }
+
+  // 各筛选维度的可选样本量：统一按「当前价格区间 + 其余筛选条件」统计，
+  // 保证「全部（N）」与各选项括号里的数字同一口径，不会出现 全部50 / 轿车175 的矛盾
+  function ahFacet(o, lo, hi) {
+    const D = window.AH_DATA || {};
+    const out = { body: {}, energy: {}, level: {} };
+    if (!isFinite(lo) || !isFinite(hi) || hi < lo) return out;
+    Object.keys(D).forEach(name => {
+      const x = D[name];
+      if (!x || !x.cfgOk) return;
+      const nm = x.norm || {};
+      if (!ahInRange(x, lo, hi)) return;
+      const b = ahBodyG(nm.body), l = ahLevelG(nm.level), e = nm.energy;
+      if ((!o.energy || o.energy === e) && (!o.level || o.level === l)) out.body[b] = (out.body[b] || 0) + 1;
+      if ((!o.body || o.body === b) && (!o.level || o.level === l)) out.energy[e] = (out.energy[e] || 0) + 1;
+      if ((!o.body || o.body === b) && (!o.energy || o.energy === e)) out.level[l] = (out.level[l] || 0) + 1;
+    });
+    return out;
+  }
+  function pdModeText(c) {
+    if (c.mode === 'strict') return '严格区间';
+    if (c.mode === 'expand') return '已外扩 ±2 万';
+    if (c.mode === 'nearest') return '价格最近款';
+    return c.mode || '—';
+  }
+
+  let pdOpen = '';
+  let pdBandSel = {};
+  window.pdBand = function (dim, v) {
+    pdBandSel[dim] = (pdBandSel[dim] === v || !v) ? '' : v;
+    renderProps();
+  };
+  window.pdToggle = function (name) {
+    const y = window.scrollY;
+    pdOpen = (pdOpen === name ? '' : name);
+    renderProps();
+    window.scrollTo(0, y);
+  };
+
+  function pbDetailRow(r) {
+    const isNum = r.kind === 'num';
+    let h = '<tr class="pb-det"><td colspan="5">';
+    if (r.dist && r.dist.length && r.n) {
+      const mx = Math.max.apply(null, r.dist.map(x => x.n)) || 1;
+      const title = isNum
+        ? '规格分布（' + r.vn + ' 款有值 · P50 ' + (r.p50 == null ? '—' : r.p50 + r.unit) + ' · P90 ' + (r.p90 == null ? '—' : r.p90 + r.unit) + '）'
+        : r.ord
+          ? '规格分布（' + r.n + ' 款 · 由低到高 · 无该配置 ' + r.none + ' 款计入最低档）'
+          : '取值分布（' + r.n + ' 款 · 标配 ' + r.have + ' · 选装 ' + r.opt + ' · 无 ' + r.none + '）';
+      h += '<div class="pb-dt-h">' + title + '</div><div class="pb-dist">';
+      r.dist.forEach(x => {
+        const pct = x.cum == null ? '—' : Math.round(x.cum * 100) + '%';
+        h += '<div class="pb-dr">' +
+          '<span class="pb-dl">' + x.label + '</span>' +
+          '<i class="pb-db" style="width:' + Math.round(x.n / mx * 100) + '%"></i>' +
+          '<b class="pb-dc">' + x.n + ' 款</b>' +
+          '<span class="pb-dcum">' + (x.mode === 'cum' ? '达此规格及以上 ' : '占比 ') + pct + '</span>' +
+          (x.band ? '<span class="pb-bd pb-bd-' + (BAND_CLS[x.band] || 'na') + '">' + x.band + '</span>' : '') +
+          '</div>';
+      });
+      h += '</div>';
+    }
+    h += '<details class="pb-fold"><summary>圈内明细（' + r.cars.length + ' 款 · 绿=标配 黄=选装 灰=无）</summary><div class="pb-cars">';
+    r.cars.forEach(c => {
+      h += '<span class="pb-c pb-c-' + (c.st === '有' ? 'y' : c.st === '选' ? 'o' : 'n') + '">' +
+        c.name + (c.t ? ' <b>' + c.t + '</b>' : '') + (c.v != null ? ' <b>' + c.v + r.unit + '</b>' : '') + '</span>';
+    });
+    h += '</div></details></td></tr>';
+    return h;
+  }
+
+  function renderProps() {
+    const app = document.getElementById('app');
+    if (!app) return;
+    const s = pdState();
+    const c = ahCircle({ pmin: +s.pmin, pmax: +s.pmax, body: s.body || null, energy: s.energy || null, level: s.level || null });
+    const all = ahBench(c.list).filter(r => !s.dim || String(r.dim) === String(s.dim));
+    // 全员标配的「有无型」命题无展示价值（如 ABS、电动车窗、安全带未系），默认隐藏；
+    // 仅当取值为纯有无标记（标配/支持/●）时才隐藏，带等级差异的（座椅材质、光源类型）仍保留。
+    const isPresence = lbl => /^[前后排主副\s\/●○]+$/.test(lbl || '');
+    const isTrivial = r => r.kind !== 'num' && r.rate != null && r.rate >= 0.95 &&
+      (r.opt / (r.n || 1)) < 0.05 && r.dist && r.dist.length && r.dist[0].cum >= 0.95 &&
+      (r.dist[0].label === '标配' || r.dist[0].label === '支持' || isPresence(r.dist[0].label));
+    const hidden = all.filter(isTrivial);
+    const rows = all.filter(r => !isTrivial(r));
+    rows.sort((a, b) => {
+      const ra = a.rate == null ? -1 : a.rate;
+      const rb = b.rate == null ? -1 : b.rate;
+      return rb - ra;
+    });
+
+    // 总览：各领域 × 定位档 的档位计数矩阵（热力强度随数量加深），点击跳转对应分区
+    let ovHtml = '';
+    if (rows.length) {
+      const bandsAll = ['base', 'mid', 'upper', 'lead'];
+      // 每项命题只在它自身的定位档计 1 次（旧口径按分档格重复计数，会与配置项数对不上）
+      const tot = { lead: 0, upper: 0, mid: 0, base: 0, judged: 0 };
+      rows.forEach(r => {
+        const t = TIER_IDX[r.band];
+        if (t && tot[t] != null) { tot[t]++; tot.judged++; }
+      });
+      const grp = [];
+      DIM_ORDER.forEach(d => {
+        const g = rows.filter(r => r.dim === d);
+        if (!g.length) return;
+        const bc = { lead: 0, upper: 0, mid: 0, base: 0 };
+        let judged = 0;
+        const tags = [];
+        g.forEach(r => {
+          const t = TIER_IDX[r.band];
+          if (t && bc[t] != null) { bc[t]++; judged++; }
+          if (t === 'lead') {
+            tags.push(r.name + (r.topLabel ? ' ' + r.topLabel + ' 前' + Math.round((r.topCum || 0) * 100) + '%' : ''));
+          }
+        });
+        grp.push({ d: d, bc: bc, tags: tags, total: g.length, judged: judged });
+      });
+      const mx = Math.max.apply(null, grp.map(g => Math.max(g.bc.lead, g.bc.upper, g.bc.mid, g.bc.base))) || 1;
+      ovHtml = '<div class="pov-card"><div class="pov-h">各领域配置定位分布' +
+        '<i>共 ' + rows.length + ' 项命题' + (tot.judged < rows.length ? '（' + tot.judged + ' 项可判）' : '') +
+        '：领先 ' + tot.lead + ' · 较优 ' + tot.upper + ' · 主流 ' + tot.mid + ' · 普遍 ' + tot.base + '</i></div>' +
+        '<table class="pov-tb"><thead><tr><th>配置领域</th>' +
+        bandsAll.map(b => '<th class="pov-th-' + b + '">' + TIER_TXT[b] + '</th>').join('') +
+        '<th class="pov-th-tags">领先档代表项</th></tr></thead><tbody>';
+      grp.forEach(g => {
+        const rowTot = g.judged || 1;
+        ovHtml += '<tr onclick="document.getElementById(\'pb-sec-' + g.d + '\').scrollIntoView({block:\'start\'})">' +
+          '<td class="pov-td-nm">' + (AH_DIM_NAME[g.d] || '其他配置') + '<span class="pov-td-cur">' +
+          (g.judged >= g.total ? g.total + ' 项' : g.judged + '/' + g.total + ' 项可判') + '</span></td>' +
+          bandsAll.map(b => {
+            const v = g.bc[b];
+            const op = v ? Math.min(0.12 + v / mx * 0.55, 0.67) : 0;
+            return '<td class="pov-td-c' + (v ? '' : ' z') + '"><i class="pov-heat pov-s-' + b + '" style="opacity:' + op.toFixed(2) + '"></i>' +
+              (v ? '<b>' + Math.round(v / rowTot * 100) + '%</b><em>' + v + ' 项</em>' : '<b>—</b>') + '</td>';
+          }).join('') +
+          '<td class="pov-td-tags">' + (g.tags.length ? g.tags.slice(0, 2).join(' · ') : '<em>无领先档</em>') + '</td></tr>';
+      });
+      ovHtml += '</tbody></table><div class="pov-lg">' +
+        '<span class="pov-tip">每项配置按自身定位只计入一档；格内大数字＝该领域内处于该档的配置项占比，小字为项数</span></div></div>';
+    }
+
+    let bodyHtml = '';
+    if (rows.length) {
+      const rowHtml = r => {
+        const pct = r.rate == null ? '—' : Math.round(r.rate * 100) + '%';
+        const bar = r.rate == null ? 0 : Math.round(r.rate * 100);
+        let spec = '—';
+        if (r.dist && r.dist.length) {
+          if (r.kind === 'num' || r.ord) {
+            // 由低到高横向铺开，直接给各档占比，0% 置灰，稀缺档一眼可见
+            const bs = r.pf ? (r.vn || 1) : (r.n || 1);
+            spec = r.dist.map(x => '<span class="pb-sp' + (x.n ? ' pb-spc-' + (BAND_CLS[x.band] || 'na') : ' pb-sp0') + '">' +
+              x.label + ' <b>' + Math.round(x.n / bs * 100) + '%</b></span>').join('');
+            if (r.adapt) spec = '<i class="pb-adapt" title="固定分档阈值低于圈内全部样本、无区分度，已按圈内 P20/P40/P60/P80 重新分档">圈内分档</i>' + spec;
+          } else {
+            const top = r.dist.filter(x => x.n && x.label !== '未配备').slice(0, 2);
+            spec = top.length ? top.map(x => x.label + ' ' + Math.round(x.n / (r.n || 1) * 100) + '%').join(' · ')
+              : '未配备 100%';
+          }
+        }
+        const open = pdOpen === r.name;
+        return '<tr class="pb-row' + (open ? ' on' : '') + '" onclick="pdToggle(\'' + r.name + '\')">' +
+          '<td class="pb-nm">' + r.name +
+            (r.topLabel && r.topCum != null && r.topCum < 0.30 ? '<i class="pb-top">' + r.topLabel + ' 前' + Math.round(r.topCum * 100) + '%</i>' : '') +
+            '<i class="pb-caret">' + (open ? '▾' : '▸') + '</i></td>' +
+          '<td class="pb-rate"><i class="pb-bar" style="width:' + bar + '%"></i><b>' + pct + '</b></td>' +
+          '<td><span class="pb-bd pb-bd-' + (BAND_CLS[r.band] || 'na') + '">' + r.band + '</span></td>' +
+          '<td class="pb-spec">' + spec + '</td>' +
+          '<td class="pb-n">' + (r.pf ? r.vn : (r.n || 0)) + '</td>' +
+          '</tr>' + (open ? pbDetailRow(r) : '');
+      };
+      DIM_ORDER.forEach(d => {
+        const alls = rows.filter(r => r.dim === d);
+        if (!alls.length) return;
+        const sel = pdBandSel[d] || '';
+        const tierOf = v => TIER_IDX[v] || '';
+        const hasBand = (r, b) => (r.dist && r.dist.length) ? r.dist.some(x => tierOf(x.band) === b) : tierOf(r.band) === b;
+        const g = sel ? alls.filter(r => hasBand(r, sel)) : alls;
+        const bands = ['lead', 'upper', 'mid', 'base'];
+        const chip = (v, t) => '<span class="pb-chip' + (sel === v ? ' on' : '') + '" onclick="pdBand(' + d + ',\'' + v + '\')">' + t + '</span>';
+        const isPerf = alls.every(r => r.pf);
+        const nLead = alls.filter(r => hasBand(r, 'lead')).length;
+        bodyHtml += '<div class="pb-sec" id="pb-sec-' + d + '"><div class="pb-sec-h">' + (AH_DIM_NAME[d] || '其他配置') +
+          '<i>' + alls.length + ' 项 · 含领先档 ' + nLead + '</i>' +
+          '<span class="pb-chips">' + chip('', '全部 ' + alls.length) +
+            bands.map(v => chip(v, TIER_TXT[v] + ' ' + alls.filter(r => hasBand(r, v)).length)).join('') + '</span></div>' +
+          (g.length
+            ? '<table class="pb-tb"><thead><tr><th>配置项</th>' +
+              '<th title="' + (isPerf
+                ? '圈内达到该参数最高规格档的车型占已披露样本的比例；越低说明顶档越稀缺、越具差异化价值'
+                : '圈内标配+选装的车型占比，反映普及度') + '">' + (isPerf ? '顶档达成率' : '装配率') +
+              '</th><th title="档位型按顶档达成占比分位判级（<10%领先 / <30%较优 / <60%主流 / 其余普遍）；有无型按普及率判级">定位</th><th>规格分布（低→高）</th><th>样本</th></tr></thead><tbody>' +
+              g.map(rowHtml).join('') + '</tbody></table>'
+            : '<div class="pb-empty2">该档位下暂无条目</div>') + '</div>';
+      });
+    } else {
+      bodyHtml = '<div class="pb-empty">当前条件下无可统计车系，请调整价格区间或筛选条件。</div>';
+    }
+    const hiddenHtml = hidden.length
+      ? '<details class="pb-fold"><summary>已隐藏 ' + hidden.length + ' 项全员标配（≥95% 竞品均有，无对标价值）</summary><div class="pb-cars">' +
+        hidden.map(r => '<span class="pb-c pb-c-y">' + r.name + ' ' + Math.round(r.rate * 100) + '%</span>').join('') +
+        '</div></details>'
+      : '';
+
+    const dimSel = '';
+
+    let rlo = c.lo, rhi = c.hi;
+    if (c.mode === 'nearest' && c.list.length) {
+      rlo = Math.min.apply(null, c.list.map(d => d.x.norm.priceMin));
+      rhi = Math.max.apply(null, c.list.map(d => d.x.norm.priceMax));
+    }
+    const facet = ahFacet(s, rlo, rhi);
+    const fsum = g => Object.keys(g).reduce((a, k) => a + g[k], 0);
+    app.innerHTML = '<div class="props-page">' +
+      '<div class="pd-card">' +
+        '<div class="pd-title">竞品圈定义</div>' +
+        '<div class="pd-line">' +
+          '<span class="pd-lb">价格</span>' +
+          '<input class="pd-in" type="number" step="0.01" value="' + s.pmin + '" onchange="pdRun(\'pmin\',this.value)">' +
+          '<span class="pd-tilde">–</span>' +
+          '<input class="pd-in" type="number" step="0.01" value="' + s.pmax + '" onchange="pdRun(\'pmax\',this.value)">' +
+          '<span class="pd-lb">万</span>' +
+          '<span class="pd-lb">车身</span><select class="pd-sel" onchange="pdRun(\'body\',this.value)"><option value="">不限（' + fsum(facet.body) + '）</option>' + pdOpts(AH_BODY_LABEL, s.body, facet.body) + '</select>' +
+          '<span class="pd-lb">能源</span><select class="pd-sel" onchange="pdRun(\'energy\',this.value)"><option value="">不限（' + fsum(facet.energy) + '）</option>' + pdOpts(AH_ENERGY_LABEL, s.energy, facet.energy) + '</select>' +
+          '<span class="pd-lb">级别</span><select class="pd-sel" onchange="pdRun(\'level\',this.value)"><option value="">不限（' + fsum(facet.level) + '）</option>' + pdOpts(AH_LEVEL_LABEL, s.level, facet.level) + '</select>' +
+          dimSel +
+        '</div>' +
+        '<div class="pd-stat">圈内 <b>' + c.list.length + '</b> 款 · ' + pdModeText(c) + ' · 数据基准 2026-10</div>' +
+        (c.note ? '<div class="pd-note">' + c.note + '</div>' : '') +
+        '<div class="pd-names">' + c.list.map(d => d.name).join('、') + '</div>' +
+      '</div>' +
+      ovHtml +
+      bodyHtml +
+      hiddenHtml +
+      '<div class="pb-foot">口径：字段不存在计为「无」并计入分母；适用车身不符的车系不计入该命题分母；全员标配项默认隐藏；性能项样本＝圈内已披露该参数的车型数；<b>顶档达成率＝达到该参数最高规格档的车型占比，越低说明顶档越稀缺；若固定阈值低于圈内全部样本则自动改为圈内分档并标注。</b></div>' +
+      '</div>';
+  }
+
+  try {
+    window.AH_CIRCLE = ahCircle;
+    window.AH_BENCH = ahBench;
+    window.AH_PROPS = AH_PROPS;
+    window.renderProps = renderProps;
+    window.AH_LABELS = { body: AH_BODY_LABEL, energy: AH_ENERGY_LABEL, levels: AH_LEVEL_LABEL };
+  } catch (e) {}
+
+  function lacuEval(target, pool, opts) {
+    const picked = pickLacuPeers(target, pool);
+    // v8.9.12：LACU不再依赖level/body，unrated车也能出对标
     // v8.9.5：本车版型选择器——target 可能是版型口径克隆（同id、M按版型覆盖），
     // 池内同id对象一律替换为该克隆，保证本车取值、价格带、排名全部按所选版型联动。
     const swapSelf = d => d.id === target.id ? target : d;
@@ -986,7 +1793,15 @@
       const pHi = (d.M.priceHi && d.M.priceHi.v != null && d.M.priceHi.v >= pLo) ? d.M.priceHi.v : pLo;
       return pLo <= hi && pHi >= lo;
     };
-    if (tPrice == null) {
+    // v8.9.15：用户自选竞品集优先——集非空即以该集合为分母，不再套价格带硬圈；
+    // opts.noCustom=true 强制走原价格带口径（双口径对照条用）
+    const setIds = (opts && opts.noCustom) ? null : lacuSetGet(target.id);
+    if (setIds && setIds.length) {
+      const inSet = new Set(setIds);
+      rivalPool = peersEff.filter(d => inSet.has(d.id));
+      if (!rivalPool.some(d => d.id === target.id)) rivalPool = rivalPool.concat([target]);
+      priceMode = 'custom';
+    } else if (tPrice == null) {
       rivalPool = peersEff.slice();
       priceMode = 'fallback';
     } else {
@@ -1024,7 +1839,8 @@
         const buildHandling = list => {
           const raw0 = list.map(swapSelf).map(d => {
             const f = handlingFactors(d);
-            if (f.turn == null && f.sf == null && f.sr == null) return null;
+            // v8.9.12：放宽操稳轴入圈条件——turn/sf/sr全null但有drive也进（不进的话整个轴没人）
+            if (f.turn == null && f.sf == null && f.sr == null && f.drive == null) return null;
             return { d, f };
           }).filter(Boolean);
           const tv = raw0.filter(x => x.f.turn != null).map(x => x.f.turn).sort((a, b) => a - b);
@@ -1036,13 +1852,18 @@
               x.tPr = tv.length === 1 ? 0.5 : (worse + 0.5 * equal) / tv.length;
             }
             const fac = [];
-            if (x.tPr != null) fac.push([x.tPr, 0.5]);
-            if (x.f.sf != null) fac.push([x.f.sf / 3, 0.2]);
-            if (x.f.sr != null) fac.push([x.f.sr / 3, 0.2]);
-            fac.push([x.f.adj / 2, 0.1]);
-            const ws = fac.reduce((s, z) => s + z[1], 0);
-            const sc = +(fac.reduce((s, z) => s + z[0] * z[1], 0) / ws).toFixed(4);
-            x.v = sc; x.fav = sc; x.rank = null; x.pr = null;
+            // v8.9.13权重：转弯30% + 前悬25% + 后悬25% + 可调悬架20%（原转弯50%太偏，用户要求下调）
+            if (x.tPr != null) fac.push([x.tPr, 0.3]);
+            if (x.f.sf != null) fac.push([x.f.sf / 3, 0.25]);
+            if (x.f.sr != null) fac.push([x.f.sr / 3, 0.25]);
+            if (x.f.adj != null) fac.push([x.f.adj / 2, 0.2]);
+            // v8.9.13：至少1个有效因子才算数；全null则v=null（不进排名）
+            if (!fac.length) { x.v = null; x.fav = null; }
+            else {
+              const ws = fac.reduce((s, z) => s + z[1], 0);
+              const sc = +(fac.reduce((s, z) => s + z[0] * z[1], 0) / ws).toFixed(4);
+              x.v = sc; x.fav = sc; x.rank = null; x.pr = null;
+            }
           });
           return raw0;
         };
@@ -1087,19 +1908,28 @@
         let band = 'NA';
         if (n >= 4) {
           // v8.8分位档：L=P≥90（前10%）/A=P≥70（前30%）/C=P30-70/U=P<30（后30%）
-          if (se.pr >= 90) band = 'L';
-          else if (n >= 7 && se.pr >= 70) band = 'A';      // 小样本护栏：n=4-6不评A，落入A段就低记C
-          else if (se.pr < 30) band = 'U';
-          else band = 'C';
+          // v8.9.13兜底：操稳轴有效因子数<2（数据源缺配置）时强制C，不能打U
+          if (ax.composite === 'handling' && se.f) {
+            const validFactors = (se.f.turn != null ? 1 : 0) + (se.f.sf != null ? 1 : 0) + (se.f.sr != null ? 1 : 0) + (se.f.adj != null ? 1 : 0);
+            if (validFactors < 2) band = 'C';
+          }
+          if (band === 'NA') {
+            if (se.pr >= 90) band = 'L';
+            else if (n >= 7 && se.pr >= 70) band = 'A';      // 小样本护栏：n=4-6不评A，落入A段就低记C
+            else if (se.pr < 30) band = 'U';
+            else band = 'C';
+          }
         }
         res.self = { v: se.v, rank: se.rank, pr: Math.round(se.pr), band };
-        if (ax.composite === 'handling') res.self.desc = handlingDesc(se.f);
+        if (ax.composite === 'handling') res.self.desc = se.f ? handlingDesc(se.f) : null;
       }
       return res;
     });
     // 竞品圈口径标签
     let rivalLabel;
-    if (priceMode === 'band' || priceMode === 'bandAdj') {
+    if (priceMode === 'custom') {
+      rivalLabel = `竞品集（用户自选）${rivalPool.length} 款 · 不套价格带 · 与同级大池双口径对照见下方`;
+    } else if (priceMode === 'band' || priceMode === 'bandAdj') {
       rivalLabel = `竞品圈 ${rivalPool.length} 款${priceMode === 'bandAdj' ? '（含邻级车型）' : ''} · 指导价 ${lo}–${hi} 万（±${bandW.toFixed(1)}万）`;
     } else if (tPrice == null) {
       rivalLabel = `售价未公布，暂按同级全组 ${picked.peers.length} 款排名，定价后自动切换`;
@@ -1117,7 +1947,7 @@
   }
 
   /* LACU 雷达（v8.9.2六轴：动力/纯电续航/综合续航/补能/空间/成本，能源同组比较；
-     v8.9.9新增"操稳稳定"复合轴（转弯半径50%+前悬20%+后悬20%+可调悬架10%，缺项重归一，结构档不含调校）→纯电6轴/增程7轴/燃油3轴）：
+     v8.9.9新增"操稳稳定"复合轴（转弯半径30%+前悬25%+后悬25%+可调悬架20%，缺项重归一，结构档不含调校）→纯电6轴/增程7轴/燃油3轴）：
      半径=圈内经验位置；四道同心环直接标注L/A/C/U档位边界（0.9/0.7/0.5/0.3），本车红色粗线（无填充）越环即读档；
      v8.9.3：路径首尾强制闭合（修复成本→动力闭合边漏画）、顶点悬停联动右侧表行高亮；
      图上不标参数数值，边界值统一在右侧表中查；悬停顶点看原值/名次/操稳因子明细。 */
@@ -1214,13 +2044,15 @@
       });
       return `<g class="lacu-layer" data-layer="${layerKey}"${lacuHidden[layerKey] ? ' style="display:none"' : ''}>${s}</g>`;
     };
-    // 本车（idx为动态轴序；本车未披露的轴为null→留缺口分段，能源不适用的轴不进入轴集）
+    // v8.9.12：self=null的轴从数组里完全剔除（不是留null），剩余轴按原始idx算angle→几何位置正确、多边形自然闭合
+    // 旧逻辑：留null→drawLine分段画缺口→多边形不闭合
     const carSvg = drawLine(ev.axes.map((ar, i) => {
       const a = ar.ax, s2 = ar.self;
-      const detail = (a.composite === 'handling' && s2.desc) ? '\n' + s2.desc : '';
-      return s2 ? { key: a.key, idx: i, ratio: s2.pr / 100,
-        tip: `本车：${ev.target.name}\n${a.name} ${a.fmt(s2.v)}${detail}\n第${s2.rank}/${ar.n}名${s2.band !== 'NA' ? ' · 判定' + s2.band : ' · n<4不出档'}` } : null;
-    }), SELF_RED, 3, false, 'self', true);
+      if (!s2) return null;
+      const detail = (s2 && a.composite === 'handling' && s2.desc) ? '\n' + s2.desc : '';
+      return { key: a.key, idx: i, ratio: s2.pr / 100,
+        tip: `本车：${ev.target.name}\n${a.name} ${a.fmt(s2.v)}${detail}\n第${s2.rank}/${ar.n}名${s2.band !== 'NA' ? ' · 判定' + s2.band : ' · n<4不出档'}` };
+    }).filter(Boolean), SELF_RED, 3, false, 'self', true);
     return `<svg viewBox="0 0 ${W} ${H}" class="radar-svg">${rings}${spokes}${carSvg}</svg>`;
   }
 
@@ -1280,7 +2112,7 @@
       x.chips.map(c => `<span class="lacu-chip${c.std ? '' : ' opt'}">${esc(c.t)}${c.std ? '' : '<em>（选装）</em>'}</span>`).join('') +
       `</div>`).join('');
     const chipBox = chipRows
-      ? `<details class="lacu-chip-box" open><summary>操稳高阶底盘配置清单（平铺·不计分）</summary>${chipRows}</details>`
+      ? `<details class="lacu-chip-box"><summary>操稳高阶底盘配置清单（平铺·不计分）</summary>${chipRows}</details>`
       : '';
     return `<div class="lacu-rival-wrap">
 <table class="lacu-rival-table lacu-rival-table-h">
@@ -1288,8 +2120,94 @@
 <tbody>${order.map(x => x.html).join('')}</tbody>
 </table>
 ${chipBox}
-<div class="lacu-src-note">金色＝本车，"邻"＝邻级车型，"—"＝未参评或未披露，座次＝名次/样本数，点车名看来源；操稳为四因子综合分（转弯半径50%/前悬20%/后悬20%/可调10%，结构档不含调校）；完整界限见WPS表格。</div>
+<div class="lacu-src-note">金色＝本车，"邻"＝邻级车型，"—"＝未参评或未披露，座次＝名次/样本数，点车名看来源；操稳为四因子综合分（转弯半径30%/前悬25%/后悬25%/可调20%，结构档不含调校）；完整界限见WPS表格。</div>
 </div>`;
+  }
+
+  // v8.9.15 竞品集选择器（准则 §1.9.5 P1）：三入口＝智能推荐 / 四维筛选 / 卖点维度筛选；推荐不强制
+  const lacuSetUI = {};
+  const LSET_EN = [{ k: 'ev', n: '纯电' }, { k: 'x', n: '增程/插混' }, { k: 'ice', n: '燃油' }];
+  const LSET_BODY = [{ k: 'suv', n: 'SUV' }, { k: 'sedan', n: '轿车' }, { k: 'mpv', n: 'MPV' }];
+  function lacuSetUIOf(carId) {
+    return lacuSetUI[carId] || (lacuSetUI[carId] = { open: false, q: '', en: '', body: '', dim: '', pmin: '', pmax: '' });
+  }
+  function lacuSetPanel(carId, ev) {
+    const ui = lacuSetUIOf(carId);
+    const ids = lacuSetGet(carId);
+    const isCustom = ids.length > 0;
+    // v8.9.16：target 直接从 buildPool 取最新 decorate 结果，避免 ev.target（trimEffective 克隆）有异常
+    const pool0 = buildPool();
+    const t = pool0.find(d => d.id === carId) || ev.target;
+    const head = `<div class="lset-head">
+      <div class="lset-title">▎竞品集（只决定「跟谁比」，不改算法）
+        <b class="${isCustom ? 'lset-on' : 'lset-off'}">${isCustom ? '自定义 ' + ids.length + ' 款' : '系统价格带口径'}</b></div>
+      <div class="lset-acts">
+        <button class="lset-btn" data-lset-rec="1" title="按价格重叠30/尺寸25/动力15/卖点20/新鲜度10打分取Top8，仅作起手建议">智能推荐 Top8</button>
+        <button class="lset-btn" data-lset-open="1">${ui.open ? '收起候选' : '手动选择'}</button>
+        ${isCustom ? '<button class="lset-btn lset-danger" data-lset-clear="1">清空·回系统口径</button>' : ''}
+      </div></div>`;
+    if (!ui.open) return `<div class="lset-box">${head}</div>`;
+    const pool = buildPool();
+    const dms = (typeof DOMAINS !== 'undefined' ? DOMAINS : []);
+    const opt = (arr, cur) => `<option value="">全部</option>` + arr.map(x => `<option value="${escAttr(x.k)}"${cur === x.k ? ' selected' : ''}>${esc(x.n)}</option>`).join('');
+    const dimOpts = `<option value="">全部维度</option>` + dms.map(x => `<option value="${escAttr(x.key)}"${ui.dim === x.key ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
+    const cands = pool.filter(d => d.id !== t.id)
+      .filter(d => !ui.en || d.energy === ui.en)
+      .filter(d => !ui.body || d.body === ui.body)
+      .filter(d => !ui.dim || lacuDimsOf(d).indexOf(ui.dim) >= 0)
+      .filter(d => {
+        const p = d.M.price && d.M.price.v != null ? d.M.price.v : null;
+        if (ui.pmin !== '' && (p == null || p < +ui.pmin)) return false;
+        if (ui.pmax !== '' && (p == null || p > +ui.pmax)) return false;
+        return true;
+      })
+      .filter(d => !ui.q || String(d.name).indexOf(ui.q) >= 0)
+      .map(d => ({ d, sc: lacuSimilarity(t, d), xEn: d.energy !== t.energy }))
+      // 用户裁定 2026-10-29：跨能源车型压到底（禁用不可选），同能源按相似度，同分时按价格升序
+      .sort((a, b) => (a.xEn - b.xEn) || (b.sc - a.sc) || ((a.d.M.price && a.d.M.price.v != null ? a.d.M.price.v : 9999) - (b.d.M.price && b.d.M.price.v != null ? b.d.M.price.v : 9999)))
+      .slice(0, 60);
+    const rows = cands.map(({ d, sc, xEn }) => {
+      const on = ids.indexOf(d.id) >= 0;
+      const p = d.M.price && d.M.price.v != null ? d.M.price.v : null;
+      const wb = d.M.wheelbase && d.M.wheelbase.v != null ? d.M.wheelbase.v : null;
+      const ac = d.M.accel && d.M.accel.v != null ? d.M.accel.v : null;
+      return `<label class="lset-row${on ? ' on' : ''}${xEn ? ' x' : ''}" title="${xEn ? '跨能源：续航/补能口径不可比（本车=' + ENERGY_NAME[t.energy] + '，候选=' + ENERGY_NAME[d.energy] + '），可勾选但建议同能源' : ''}">
+        <input type="checkbox" data-lset-pick="${escAttr(d.id)}"${on ? ' checked' : ''}>
+        <span class="lset-nm">${esc(d.name)}</span>
+        <span class="lset-meta">${p != null ? p + '万' : '未标价'} · 轴距${wb != null ? wb : '—'} · ${ac != null ? ac + 's' : '—'} · ${ENERGY_NAME[d.energy] || d.energy}<em style="color:#667892">(${d.energy}/${t.energy})</em></span>
+        <span class="lset-sc" title="相似度：价格重叠30＋尺寸20＋卖点重合40＋新鲜度10">${xEn ? '跨能源' : sc}</span></label>`;
+    }).join('') || '<div class="lset-empty">无匹配车型，请放宽筛选条件</div>';
+    return `<div class="lset-box">${head}
+      <div class="lset-filters">
+        <input class="lset-inp" data-lset-filter="q" value="${escAttr(ui.q)}" placeholder="搜车型名">
+        <select class="lset-inp" data-lset-filter="en">${opt(LSET_EN, ui.en)}</select>
+        <select class="lset-inp" data-lset-filter="body">${opt(LSET_BODY, ui.body)}</select>
+        <select class="lset-inp" data-lset-filter="dim">${dimOpts}</select>
+        <input class="lset-inp lset-num" data-lset-filter="pmin" value="${escAttr(ui.pmin)}" placeholder="价≥(万)" inputmode="decimal">
+        <input class="lset-inp lset-num" data-lset-filter="pmax" value="${escAttr(ui.pmax)}" placeholder="价≤(万)" inputmode="decimal">
+      </div>
+      <div class="lset-list">${rows}</div>
+      <div class="lset-note">勾选即生效（按月·按车型本地保存）；n&lt;4不出档，n=4–6仅L/C/U。</div>
+    </div>`;
+  }
+  // 双口径对照：竞品集内 vs 同级大池（价格带）
+  function lacuDualStrip(ev) {
+    const base = ev.baseEval;
+    if (!base) return '';
+    const bm = {}; base.axes.forEach(ar => { bm[ar.ax.key] = ar; });
+    const cell = s => !s ? '<span class="lacu-sub">未披露/不参评</span>'
+      : `<b class="lacu-band lc${s.band || 'NA'}">${s.band || '—'}</b> <span class="lacu-sub">${s.rank}/${s.n || ''}</span>`;
+    const rows = ev.axes.map(ar => {
+      const s1 = ar.self, ar2 = bm[ar.ax.key], s2 = ar2 ? ar2.self : null;
+      if (!s1 && !s2) return '';
+      return `<div class="lacu-dual-row"><span class="lacu-dual-ax">${AX_SHORT_LACU[ar.ax.key] || ar.ax.name}</span>
+        <span class="lacu-dual-cell">集内 ${cell(s1 ? { band: s1.band, rank: s1.rank, n: ar.n } : null)}</span>
+        <span class="lacu-dual-cell">大池 ${cell(s2 ? { band: s2.band, rank: s2.rank, n: ar2.n } : null)}</span></div>`;
+    }).filter(Boolean).join('');
+    if (!rows) return '';
+    return `<details class="lacu-dual"><summary>双口径对照：竞品集内 vs 同级大池（价格带）▸</summary>
+      <div class="lacu-dual-grid">${rows}</div>
+      <div class="lacu-src-note">"集内"＝你在竞品集里排第几；"大池"＝系统价格带圈内排第几。两者差异本身是情报：集内强、大池一般说明该车只在细分人群里占优。</div></details>`;
   }
 
   function lacuHTML(carId, ev) {
@@ -1346,6 +2264,7 @@ ${chipBox}
     return `
     <div class="lacu-box">
       <div class="aip-sub" style="margin-top:14px">▎LACU 竞品对标（本车口径：<b style="color:#e8b95c">${esc(curTrimName)}</b>）</div>
+      ${lacuSetPanel(carId, ev)}
       <div class="lacu-layout">
         <div class="lacu-radar-col">
           <div class="radar-wrap">${lacuRadar(ev)}<div class="radar-legend">${lacuLegendHTML(ev)}</div>
@@ -1360,7 +2279,8 @@ ${chipBox}
           </table>
         </div>
       </div>
-      <details class="lacu-src" open>
+      ${lacuDualStrip(ev)}
+      <details class="lacu-src">
         <summary>LACU竞品数据库 · 竞品圈 ${ev.rivals.length} 款（含逐车对比，可导出WPS）▸</summary>
         <a class="lacu-shadow-link" href="javascript:void(0)" data-lacu-shadow="${escAttr(carId)}" title="生成xlsx，WPS/Excel直接打开">导出 ${esc(ev.target.name)} 的LACU竞品数据库（WPS表格，含L/A/C/U界限） <span class="lacu-shadow-arrow">↗</span></a>
         <div class="lacu-src-note">每版型一页：L/A/C/U界限表＋竞品圈明细，本车金色行，点来源可回溯。重新点击即覆盖。</div>
@@ -1370,7 +2290,7 @@ ${chipBox}
         }).join('　·　')}</div>
         ${lacuRivalTable(ev)}
       </details>
-      <div class="aip-base lacu-base-short">${esc(ev.rivalLabel)}　｜　L/A/C/U＝组内前10%/前30%/中位/后30%，n=4-6仅L/C/U，n&lt;4不出档；续航/补能按同能源组比；操稳＝转弯半径50%+前后悬结构档各20%+可调悬架10%综合分（结构分级不含调校，空悬等配置不计分）。数据${esc((typeof BASE_META !== 'undefined' && BASE_META.month) || '')}基准月。</div>
+      <div class="aip-base lacu-base-short">${esc(ev.rivalLabel)}　｜　L/A/C/U＝组内前10%/前30%/中位/后30%，n=4-6仅L/C/U，n&lt;4不出档；续航/补能按同能源组比；操稳＝转弯半径30%+前后悬结构档各25%+可调悬架20%综合分（结构分级不含调校，空悬等配置不计分）。数据${esc((typeof BASE_META !== 'undefined' && BASE_META.month) || '')}基准月。</div>
       <div class="lacu-tip"></div>
     </div>`;
   }
@@ -1482,15 +2402,20 @@ ${chipBox}
     if (!host) return;
     const pool = buildPool();
     const t = pool.find(d => d.id === carId);
-    if (!t) { host.innerHTML = ''; return; }
+    if (!t) { host.innerHTML = '<div style="color:#ff9a9e;padding:10px">未找到车型 ' + carId + '</div>'; return; }
     const trims = carTrims(t);
     let trimKey = lacuTrimState[carId];
-    if (trimKey == null || (trimKey !== TRIM_BEST && !trims)) trimKey = trims ? '0' : TRIM_BEST; // v8.9.5：有版型数据默认入门版
+    if (trimKey == null || (trimKey !== TRIM_BEST && !trims)) trimKey = trims ? '0' : TRIM_BEST;
     const tEff = trimEffective(t, trims, trimKey);
-    const ev = lacuEval(tEff, pool);
-    if (!ev) { host.innerHTML = ''; return; }
+    let ev;
+    try { ev = lacuEval(tEff, pool); } catch(e2) { host.innerHTML = '<div style="color:#ff9a9e;padding:10px">LACU计算异常: ' + e2.message + '</div>'; return; }
+    if (!ev) { host.innerHTML = '<div style="color:#ffd93d;padding:10px">LACU暂无有效竞品（price=' + (tEff.M.price?.v ?? 'null') + ' energy=' + tEff.energy + ' level=' + (tEff.level ?? 'null') + '）</div>'; return; }
     ev.trims = trims; ev.trimKey = trimKey;
-    host.innerHTML = lacuHTML(carId, ev);
+    // v8.9.15 双口径：竞品集非空时，另算一遍系统价格带口径作对照（只读，不影响当前分母）
+    if (lacuSetGet(carId).length) {
+      try { ev.baseEval = lacuEval(tEff, pool, { noCustom: true }); } catch (e4) { ev.baseEval = null; }
+    }
+    try { host.innerHTML = lacuHTML(carId, ev); } catch(e3) { host.innerHTML = '<div style="color:#ff9a9e;padding:10px">LACU渲染异常: ' + e3.message + '</div>'; return; }
     applyLacuHidden(host);
     if (!host.dataset.lacuBound) {
       host.dataset.lacuBound = '1';
@@ -1508,6 +2433,43 @@ ${chipBox}
         if (!sel) return;
         lacuTrimState[sel.getAttribute('data-car')] = sel.value;
         mountLacu(sel.getAttribute('data-car'));
+      });
+      // v8.9.15 竞品集：展开候选 / 智能推荐 / 清空（只改分母，不改算法）
+      host.addEventListener('click', e => {
+        const open = e.target.closest && e.target.closest('[data-lset-open]');
+        const rec = e.target.closest && e.target.closest('[data-lset-rec]');
+        const clr = e.target.closest && e.target.closest('[data-lset-clear]');
+        if (!open && !rec && !clr) return;
+        if (open) { const ui = lacuSetUIOf(carId); ui.open = !ui.open; mountLacu(carId); return; }
+        if (clr) { lacuSetSave(carId, []); mountLacu(carId); return; }
+        const pool = buildPool();
+        const t0 = pool.find(d => d.id === carId);
+        if (!t0) return;
+        const scored = arr => arr.map(d => ({ id: d.id, sc: lacuSimilarity(t0, d) })).sort((a, b) => b.sc - a.sc);
+        const hard = scored(pool.filter(d => d.id !== carId && d.energy === t0.energy && d.body === t0.body)).slice(0, 8);
+        let list = hard;
+        if (list.length < 4) { // 硬门槛不足时仅放宽车身，仍锁同能源，避免跨能源混算
+          const have = new Set(hard.map(x => x.id));
+          list = hard.concat(scored(pool.filter(d => d.id !== carId && d.energy === t0.energy && !have.has(d.id)))).slice(0, 8);
+        }
+        if (list.length) { lacuSetSave(carId, list.map(x => x.id)); lacuSetUIOf(carId).open = true; }
+        mountLacu(carId);
+      });
+      // v8.9.15 竞品集：勾选入集 / 筛选条件变更
+      host.addEventListener('change', e => {
+        const pick = e.target.closest && e.target.closest('[data-lset-pick]');
+        const flt = e.target.closest && e.target.closest('[data-lset-filter]');
+        if (!pick && !flt) return;
+        if (pick) {
+          const pid = pick.getAttribute('data-lset-pick');
+          const cur = lacuSetGet(carId);
+          const i = cur.indexOf(pid);
+          if (pick.checked) { if (i < 0) cur.push(pid); } else if (i >= 0) cur.splice(i, 1);
+          lacuSetSave(carId, cur);
+        } else {
+          lacuSetUIOf(carId)[flt.getAttribute('data-lset-filter')] = flt.value;
+        }
+        mountLacu(carId);
       });
       // v8.9.6：影子数据库WPS表格（xlsx）即时生成并打开
       host.addEventListener('click', e => {
@@ -1628,15 +2590,19 @@ ${chipBox}
     return `
     <div class="ai-panel" data-car="${esc(carId)}">
       <div class="aip-head">
-        <span class="aip-title">🧠 性能定位</span>
-        <span class="aip-tag">能力分 · 基于已录入参数</span>
+        <span class="aip-title">🎯 LACU 竞品对标</span>
+        <span class="aip-tag">公司标准 · 同价格带+同能源圈内分位</span>
       </div>
-      <div class="aip-miss">「${esc(segName)}」缺少规范级别标注且无车长/轴距参数，无法匹配评分标准卡。补全长宽轴距或规范级别（如"中型SUV"）后自动生成能力画像。</div>
+      <div class="aip-panel-lacu-first" data-lacu></div>
       <div class="aip-actions">
         <button class="aip-btn aip-btn-cmp" data-act="togglecmp" data-id="${esc(carId)}">📊 加入多车对比</button>
         <button class="aip-btn aip-btn-ai" data-act="deep" data-id="${esc(carId)}">🤖 飞书 AI 深度解读</button>
       </div>
       <div class="aip-chat" data-chat></div>
+      <details class="aip-details">
+        <summary>性能定位折叠｜该车型缺少规范级别/尺寸参数，暂无能力分标准卡</summary>
+        <div class="aip-miss">「${esc(segName)}」缺少规范级别标注且无车长/轴距参数，无法匹配评分标准卡。补全长宽轴距或规范级别（如"中型SUV"）后自动生成能力画像。</div>
+      </details>
     </div>`;
   }
   function presetBarHTML(active) {
@@ -1673,44 +2639,51 @@ ${chipBox}
       ? `V2锚点（${ANCHOR_V2.month}基准月，行业样本${ANCHOR_V2.calibratedGroups[gk0]}款）`
       : '试行锚点，分数仅供趋势参考';
     const lowConfTxt = ANCHOR_V2.lowConfNote[gk0] ? `｜<span class="aip-warn">${esc(ANCHOR_V2.lowConfNote[gk0])}</span>` : '';
+    // v8.9.10 折叠摘要（LACU置顶，能力分默认收起）
+    const hlNames = v.highlights.slice(0,2).map(c => c.name).join('、');
+    const wkNames = v.weak.slice(0,1).map(c => c.name).join('');
+    const summary = `性能定位（能力分 · ${STD_VER}）｜综合 ${ov.noOverall?'—':ov.score}/100${ov.rank!=null?` · 同级${ov.tied?'并列':''}第${ov.rank}/${ov.total}`:''}${hlNames?` · <span class="aip-summary-hl">强项：${esc(hlNames)}</span>`:''}${wkNames?` · <span class="aip-summary-wk">短板：${esc(wkNames)}</span>`:''}`;
     return `
     <div class="ai-panel" data-car="${esc(carId)}">
       <div class="aip-head">
-        <span class="aip-title">🧠 性能定位</span>
-        <span class="aip-tag">能力分 ${STD_VER} · 同级严格对比</span>
+        <span class="aip-title">🎯 LACU 竞品对标</span>
+        <span class="aip-tag">公司标准 · 同价格带+同能源圈内分位</span>
       </div>
-      ${presetBarHTML(preset)}
-      <div class="aip-concl ${esc(v.cls)}">${esc(v.line2)}</div>
-      <div class="aip-grid">
-        <div class="aip-radar-col">
-          ${radarSVG(series, { showScore: true })}
-          <div class="aip-score">
-            <div class="aip-score-num ${esc(v.cls)}">${v.noOverall ? '—' : ov.score}<small>/100</small></div>
-            <div class="aip-score-word">${v.noOverall ? '参数覆盖不足，无综合分'
-              : (ov.rank == null ? '暂无同级座次'
-                 : `同级${ov.tied ? '并列第' : '第'}${ov.rank}/${ov.total}` + (ov.avg == null ? '（唯一披露）' : ` · 均值${ov.avg}分`)) + (v.word ? ' · ' + v.word : '')}</div>
+      <div class="aip-panel-lacu-first" data-lacu></div>
+      <div class="aip-actions">
+        <button class="aip-btn aip-btn-cmp" data-act="togglecmp" data-id="${esc(carId)}">📊 加入多车对比</button>
+        <button class="aip-btn aip-btn-ai" data-act="deep" data-id="${esc(carId)}">🤖 飞书 AI 深度解读</button>
+      </div>
+      <div class="aip-chat" data-chat></div>
+      <details class="aip-details">
+        <summary>${summary}</summary>
+        ${presetBarHTML(preset)}
+        <div class="aip-concl ${esc(v.cls)}">${esc(v.line2)}</div>
+        <div class="aip-grid">
+          <div class="aip-radar-col">
+            ${radarSVG(series, { showScore: true })}
+            <div class="aip-score">
+              <div class="aip-score-num ${esc(v.cls)}">${v.noOverall ? '—' : ov.score}<small>/100</small></div>
+              <div class="aip-score-word">${v.noOverall ? '参数覆盖不足，无综合分'
+                : (ov.rank == null ? '暂无同级座次'
+                   : `同级${ov.tied ? '并列第' : '第'}${ov.rank}/${ov.total}` + (ov.avg == null ? '（唯一披露）' : ` · 均值${ov.avg}分`)) + (v.word ? ' · ' + v.word : '')}</div>
+            </div>
+          </div>
+          <div class="aip-txt-col">
+            <p class="aip-line aip-idline">${esc(v.line1)}</p>
+            ${v.highlights.length ? `<div class="aip-sub aip-lead">▎能力强项（≥80分）</div><div class="hl-list">${v.highlights.map(c => cardHTML(c, false)).join('')}</div>` : ''}
+            ${v.weak.length ? `<div class="aip-sub aip-weak">▎能力短板（≤50分）</div><div class="hl-list">${v.weak.map(c => cardHTML(c, true)).join('')}</div>` : ''}
+            ${ch ? `<div class="aip-sub">▎底盘与四驱（标准卡之外·只陈列不打分）<span class="chassis-rate">同级${ch.advN}/${ch.total}款配备高阶可变悬架</span></div>
+              <div class="aip-chassis">
+                <div class="hl-facts">${ch.rows.map(esc).join('；')}</div>
+                ${ch.usp ? `<div class="hl-usp">官方卖点：${esc(ch.usp)}</div>` : ''}
+              </div>` : ''}
+            ${v.missing.length ? `<div class="aip-miss">以下维度参数未披露，不参与评分：${v.missing.map(esc).join('、')}</div>` : ''}
+            ${v.incomparable.length ? `<div class="aip-miss">${v.incomparable.map(esc).join('、')}仅在纯电车型间评分，本车（${esc(ENERGY_NAME[t.energy] || '非纯电')}）该轴不参评。</div>` : ''}
+            <div class="aip-base">同级${esc(t.level)}${esc(BODY_NAME[t.body] || '')}：在库${r.peerInN}款＋行业基准${r.peerBaseN}款${r.peerBaseN > 0 ? '（基准车仅作背景板，不参与安全气囊/智驾座次）' : ''}｜级别来源：${esc(srcTxt)}${v.thin ? '｜<span class="aip-warn">同级不足4款，座次仅供参考</span>' : ''}｜${calTxt}${lowConfTxt}｜性能取全系最优、售价入门价；权重「${esc(PRESETS[preset].name)}」。</div>
           </div>
         </div>
-        <div class="aip-txt-col">
-          <p class="aip-line aip-idline">${esc(v.line1)}</p>
-          ${v.highlights.length ? `<div class="aip-sub aip-lead">▎能力强项（≥80分）</div><div class="hl-list">${v.highlights.map(c => cardHTML(c, false)).join('')}</div>` : ''}
-          ${v.weak.length ? `<div class="aip-sub aip-weak">▎能力短板（≤50分）</div><div class="hl-list">${v.weak.map(c => cardHTML(c, true)).join('')}</div>` : ''}
-          ${ch ? `<div class="aip-sub">▎底盘与四驱（标准卡之外·只陈列不打分）<span class="chassis-rate">同级${ch.advN}/${ch.total}款配备高阶可变悬架</span></div>
-            <div class="aip-chassis">
-              <div class="hl-facts">${ch.rows.map(esc).join('；')}</div>
-              ${ch.usp ? `<div class="hl-usp">官方卖点：${esc(ch.usp)}</div>` : ''}
-            </div>` : ''}
-          ${v.missing.length ? `<div class="aip-miss">以下维度参数未披露，不参与评分：${v.missing.map(esc).join('、')}</div>` : ''}
-          ${v.incomparable.length ? `<div class="aip-miss">${v.incomparable.map(esc).join('、')}仅在纯电车型间评分，本车（${esc(ENERGY_NAME[t.energy] || '非纯电')}）该轴不参评。</div>` : ''}
-          <div class="aip-base">同级${esc(t.level)}${esc(BODY_NAME[t.body] || '')}：在库${r.peerInN}款＋行业基准${r.peerBaseN}款${r.peerBaseN > 0 ? '（基准车仅作背景板，不参与安全气囊/智驾座次）' : ''}｜级别来源：${esc(srcTxt)}${v.thin ? '｜<span class="aip-warn">同级不足4款，座次仅供参考</span>' : ''}｜${calTxt}${lowConfTxt}｜性能取全系最优、售价入门价；权重「${esc(PRESETS[preset].name)}」。</div>
-          <div class="aip-actions">
-            <button class="aip-btn aip-btn-cmp" data-act="togglecmp" data-id="${esc(carId)}">📊 加入多车对比</button>
-            <button class="aip-btn aip-btn-ai" data-act="deep" data-id="${esc(carId)}">🤖 飞书 AI 深度解读</button>
-          </div>
-          <div class="aip-chat" data-chat></div>
-        </div>
-      </div>
-      <div data-lacu></div>
+      </details>
     </div>`;
   }
   function mountPanel(carId) {
@@ -1728,6 +2701,7 @@ ${chipBox}
     const r = evaluate(t, pool);
     if (r.unrated) {
       body.insertAdjacentHTML('afterbegin', unratedHTML(carId, r.target.seg || '该车型'));
+      mountLacu(carId);
     } else {
       body.insertAdjacentHTML('afterbegin', panelHTML(carId, r, panelPreset));
       mountLacu(carId);
@@ -1940,8 +2914,13 @@ ${chipBox}
    *   window.AI_LARK_CONFIG = { agentId: 'agent_xxx', proxyUrl: 'https://your-proxy/aily/chat' };
    * ===================================================================== */
   const LarkAI = {
-    cfg() { return window.AI_LARK_CONFIG || JSON.parse(localStorage.getItem('ai_lark_config') || 'null'); },
-    enabled() { const c = this.cfg(); return !!(c && c.agentId && c.proxyUrl); },
+    // v8.9.11 默认走本地 serve.py /ai 代理（ai_config.json 存 api_key/model，不进前端）
+    // 用户如需改用其他代理，在 console 执行：localStorage.setItem('ai_lark_config', JSON.stringify({proxyUrl:'https://你的代理', agentId:'xxx'}))
+    cfg() {
+      try { const s = JSON.parse(localStorage.getItem('ai_lark_config') || 'null'); if (s && s.proxyUrl) return s; } catch(e) {}
+      return { agentId: 'default', proxyUrl: '/ai' };
+    },
+    enabled() { return true; },
     promptCar(d, r, preset) {
       const lines = [];
       lines.push(`车型：${d.name}（${d.brand}）｜级别：${d.seg}｜能源：${ENERGY_NAME[d.energy]}`);
@@ -2178,6 +3157,10 @@ ${chipBox}
     }
     return { html, mount };
   })();
+
+  // 暴露给舆情研判等外板块复用（只读调用，不改内部状态）
+  window.LarkAI = LarkAI;
+  window.aiLoading = aiLoading;
 
   // 深度解读交互：按钮仅展开输入框，用户发送问题后才调用大模型
   async function startDeep(carId, hostEl) {
@@ -2440,4 +3423,8 @@ ${chipBox}
   if (LarkAI.enabled() && typeof render === 'function') {
     try { render(); } catch (e) { console.error('[AI问答栏重渲染]', e); }
   }
+  // 暴露到window方便console调试/脚本扫描（v8.9.12）
+  window.buildPool = buildPool;
+  window.lacuEval = lacuEval;
+  window.decorateBase = decorateBase;
 })();

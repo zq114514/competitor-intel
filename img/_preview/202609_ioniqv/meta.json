@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "sid": "8588",
+  "cid": "ioniqv",
+  "album": "650 Max+ 长续航高端智驾版",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "540 Max 标准版",
+    "540 Max+ 高端智驾版",
+    "650 Max 长续航标准版",
+    "650 Max+ 长续航高端智驾版",
+    "Concept"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0A/51/82/autohomecar__ChxpV2qo6u-ADQUvACryqbqxfic641.jpg",
+      "local": "/img/_preview/202609_ioniqv/00.webp",
+      "bg": 0.064,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M07/51/8D/autohomecar__ChxpWGqo6vGARoQsACfPz-oJEMs046.jpg",
+      "local": "/img/_preview/202609_ioniqv/01.webp",
+      "bg": 0.039,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M00/51/62/autohomecar__ChxpVWqo6vGANfFgACp2p8eMtBw787.jpg",
+      "local": "/img/_preview/202609_ioniqv/02.webp",
+      "bg": 0.171,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/51/82/autohomecar__ChxpV2qo6u-AXKR3AChLhFZcIHs987.jpg",
+      "local": "/img/_preview/202609_ioniqv/03.webp",
+      "bg": 0.193,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/51/62/autohomecar__ChxpVmqo6u-AM7qaAChZbfiR6RQ900.jpg",
+      "local": "/img/_preview/202609_ioniqv/04.webp",
+      "bg": 0.132,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/51/8D/autohomecar__ChxpWGqo6vCAB8J7ACb-cK7RjpA648.jpg",
+      "local": "/img/_preview/202609_ioniqv/05.webp",
+      "bg": 0.011,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/51/7F/autohomecar__Chto52qo6vKAH954ACpItHqzo8k730.jpg",
+      "local": "/img/_preview/202609_ioniqv/06.webp",
+      "bg": 0.111,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/51/62/autohomecar__ChxpVWqo6vGAUFVaACtNvhGg-rE210.jpg",
+      "local": "/img/_preview/202609_ioniqv/07.webp",
+      "bg": 0.15,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M00/0D/14/autohomecar__ChxpV2p5R_GABd9DAA_lwjiaVX0484.jpg",
+      "local": "/img/_preview/202609_ioniqv/08.webp",
+      "bg": 0.757,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M00/0D/1E/autohomecar__ChxpWGp5R_GADn3OABqBRkiQfx8632.jpg",
+      "local": "/img/_preview/202609_ioniqv/09.webp",
+      "bg": 0.782,
+      "hint": "白底"
+    }
+  ]
+}

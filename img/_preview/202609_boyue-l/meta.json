@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "sid": "6814",
+  "cid": "boyue-l",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "第四代 1.5TD i-HEV 稳行",
+    "第四代 1.5TD i-HEV 致行",
+    "第四代 1.5TD i-HEV 千里远行",
+    "第四代 1.5TD Pro DCT 启程",
+    "第四代 1.5TD Pro DCT 山河",
+    "第四代 1.5TD Pro DCT 千里锦绣",
+    "第四代 2.0TD DCT 热爱"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M00/C1/3A/autohomecar__ChxpV2rQeEyANFwaADOeQGxevD0829.jpg",
+      "local": "/img/_preview/202609_boyue-l/00.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M09/BD/6F/autohomecar__ChtpWGrQeE6ASt__AC9WGo5DJig905.jpg",
+      "local": "/img/_preview/202609_boyue-l/01.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M06/C1/40/autohomecar__ChxpWGrQeE-AOz6vADP2FtejoHk941.jpg",
+      "local": "/img/_preview/202609_boyue-l/02.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M05/C1/40/autohomecar__ChxpWGrQeE6AYv0NADHGIq107vA553.jpg",
+      "local": "/img/_preview/202609_boyue-l/03.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M0B/C1/40/autohomecar__ChxpWGrQeEyAaQn9AC-4aYZvjKc682.jpg",
+      "local": "/img/_preview/202609_boyue-l/04.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M02/C1/3A/autohomecar__ChxpV2rQeE6AFrdlAC15-M0l81I525.jpg",
+      "local": "/img/_preview/202609_boyue-l/05.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M05/BD/6F/autohomecar__ChtpWGrQeEyAN9lbAC-Z6IcAmdQ974.jpg",
+      "local": "/img/_preview/202609_boyue-l/06.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M06/BD/6F/autohomecar__ChtpWGrQeEyAFViLADDipEfSnds883.jpg",
+      "local": "/img/_preview/202609_boyue-l/07.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g34/M09/C3/41/autohomecar__ChxpWGrQpeeATaYWAE7oTOGgIHE736.jpg",
+      "local": "/img/_preview/202609_boyue-l/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g34/M0A/C3/3A/autohomecar__ChxpV2rQpeiAecPtAE2cti5HC8U970.jpg",
+      "local": "/img/_preview/202609_boyue-l/09.webp",
+      "bg": 0.468,
+      "hint": "非白底"
+    }
+  ]
+}

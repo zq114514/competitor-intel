@@ -10,7 +10,8 @@
 // 往期月报池 —— 每个月报一个独立 data 文件，按月追加
 // 切换时动态 fetch 对应文件并替换 CARS/TECHS/TRENDS；竞品库(COMP_CARS/PROJECTS)为跨月共享参考库
 const MONTHLY_POOL = [
-  { month: '2026-10', label: '2026年10月', file: 'js/data-202610.js', isCurrent: true },
+  { month: '2026-11', label: '2026年11月', file: 'js/data-202611.js', isCurrent: true },
+  { month: '2026-10', label: '2026年10月', file: 'js/data-202610.js' },
   { month: '2026-09', label: '2026年9月', file: 'js/data.js' },
   { month: '2026-08', label: '2026年8月', file: 'js/data-202608.js' },
   { month: '2026-07', label: '2026年7月', file: 'js/data-202607.js' },
@@ -25,7 +26,7 @@ const DOMAINS = [
   // SE2 使用舒适（5）
   { key: 'hmi',          name: '人机友好性', group: 'se2' },
   { key: 'airquality',   name: '空气质量',   group: 'se2' },
-  { key: 'thermal',      name: '热学舒适',   group: 'se2' },
+  { key: 'thermal',      name: '热管理',     group: 'se2' },
   { key: 'seat',         name: '座椅舒适性', group: 'se2' },
   { key: 'nvh',          name: 'NVH舒适性',  group: 'se2' },
   // SE3 动态行驶（3）
@@ -33,11 +34,11 @@ const DOMAINS = [
   { key: 'handling',     name: '动态操稳',   group: 'se3' },
   { key: 'offroad',      name: '越野通过性', group: 'se3' },
   // SE4 整车安全（3）
-  { key: 'safeprevent',  name: '监控预防',   group: 'se4' },
-  { key: 'crash',        name: '碰撞保护',   group: 'se4' },
+  { key: 'safeprevent',  name: '监控和预防', group: 'se4' },
+  { key: 'crash',        name: '碰撞安全',   group: 'se4' },
   { key: 'antitheft',    name: '防盗防灾',   group: 'se4' },
   // SE5 节能经济（3）
-  { key: 'energy',       name: '能耗与续航', group: 'se5' },
+  { key: 'energy',       name: '能耗',       group: 'se5' },
   { key: 'charging',     name: '充放电',     group: 'se5' },
   { key: 'cost',         name: '用车成本',   group: 'se5' },
   // SE6 智舱智驾（3）
@@ -46,9 +47,9 @@ const DOMAINS = [
   { key: 'adas',         name: '智能驾驶',   group: 'se6' },
   // SE7 适应环境（7）
   { key: 'durability',   name: '可靠耐久',   group: 'se7' },
-  { key: 'waterproof',   name: '防尘防水',   group: 'se7' },
-  { key: 'weathering',   name: '整车耐候性', group: 'se7' },
-  { key: 'corrosion',    name: '抗腐蚀老化', group: 'se7' },
+  { key: 'waterproof',   name: '防水防尘',   group: 'se7' },
+  { key: 'weathering',   name: '耐候性',     group: 'se7' },
+  { key: 'corrosion',    name: '防腐',       group: 'se7' },
   { key: 'emc',          name: '电磁兼容性', group: 'se7' },
   { key: 'emissions',    name: '挥发和排放', group: 'se7' },
   { key: 'recycle',      name: '回收再循环', group: 'se7' },
@@ -318,7 +319,6 @@ const COMP_CARS = [
   }
 ];
 
-// ---------- 对比表结构（行标签与 Excel Sheet1 一致，分组为UI归档） ----------
 // ---------- 参数表全局唯一定义 SPEC_GROUPS（竞品对比页横向多列 + 车型详情页单列 共用） ----------
 // 行格式 [显示名, 取值键]。取值统一走 specVal(c,key)：
 //   虚拟键 __price__/__date__/__brand__/__seg__/__energy__ → 取车型顶层字段（兼容新车）
@@ -342,6 +342,7 @@ const SPEC_GROUPS = [
     ['后电机扭矩 N·m', '后电机扭矩 Nm'],
     ['发动机',         '发动机'],
     ['变速箱',         '变速箱'],
+    ['驱动形式',       '驱动形式'],
     ['四驱形式',       '四驱形式']
   ]},
   { name: '电池与续航', rows: [
@@ -395,6 +396,8 @@ const SPEC_GROUPS = [
     ['安全认证/车身防护', '安全认证']
   ]}
 ];
+// 全局挂载：IIFE脚本（analysis.js/cmp.js）只能通过 window.xxx 访问共享配置
+window.SPEC_GROUPS = SPEC_GROUPS;
 
 // ---------- 项目-竞品关联 ----------
 // 竞品来源：AI 按规则从官网/垂直媒体搜集梳理 —— 近3-6个月同级（DH7对标10-22万纯电）新车/换代，6/7款
@@ -481,7 +484,7 @@ var CARS = [
       '气囊数': '11',
       '安全认证': '2200MPa热成型钢，堡垒安全车身'
     },
-    img: 'img/理想mega.webp'
+    img: 'img/mega.jpg'
   },
   {
     id: 'n8l', name: '腾势 N8L 纯电', brand: '腾势', power: '纯电', seg: '大六座SUV',
@@ -502,6 +505,9 @@ var CARS = [
     ],
     specsSrc: '汽车之家参数配置页（性能参数）', specsUrl: 'https://www.autohome.com.cn/config/series/8159.html',
     featured: false, featuredNote: '现有N8L车系纯电动力新增版本，非全新车型',
+    // v8.9.12 底盘参数手动补录（汽车之家8159配置页 2026-10-16 查）
+    specsChassis: { turn: 5.45, suspF: '双叉臂式独立悬架', suspR: '五连杆式独立悬架',
+      suspAdj: '软硬+高低（双腔闭式+CDC+路面预瞄2.0）', drive: '双电机四驱', airbag: 9, wheels: '±7°后轮转向' },
     rawSections: [
       { t: '【纯电专属】三电与补能（官方订购页+央广上市稿）', pts: [
         '130.15kWh第二代刀片电池，CLTC纯电续航960km',
@@ -1638,7 +1644,7 @@ var CARS = [
       '前悬架类型': '五连杆',
       '后悬架类型': '五连杆'
     },
-    img: 'img/ec6-aura.jpg'
+    img: 'img/ec6-aura.webp'
   },
  {
     id: 'bick-e7', name: '别克至境 E7 焕新版', brand: '别克（上汽通用）', power: '插混', seg: '中型SUV',
@@ -2117,7 +2123,7 @@ var CARS = [
       '智驾芯片': '华为乾崑智驾ADS 5',
       '激光雷达': '4颗（896线+3固态），三款版型；入门版非四激光'
     },
-    img: 'img/yj-x9.jpg'
+    img: 'img/yj-x9.webp'
   },
  {
     id: 'zj-rx', name: '智界 RX', brand: '智界', power: '纯电', seg: '中大型SUV',
@@ -3019,7 +3025,7 @@ var CARS = [
       '激光雷达': '全系标配',
       '气囊数': '7'
     },
-    img: 'img/lynk20.jpg'
+    img: 'img/lynk20.webp'
   },
  {
     id: 'menglong-lh', name: '哈弗 猛龙 力魂版', brand: '哈弗', power: '插混', seg: '中型SUV', ahLevel: '紧凑', // 2026-10 AH官方级别=紧凑型SUV（车系7298），评审裁定跟随
@@ -3320,7 +3326,7 @@ var CARS = [
       '城市领航': '激光版支持（双域领航）',
       '气囊数': '9（全系）'
     },
-    img: 'img/ez60-laser.jpg'
+    img: 'img/ez60-laser.webp'
   },
  {
     id: 's07-ai', name: '深蓝 S07 AI激光版', brand: '深蓝', power: '纯电', seg: '中型SUV',
@@ -3454,7 +3460,7 @@ var TECHS = [
     src: '工信部411批公示', srcUrl: 'https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_c285f020e14b403aba322526ad70d3e9.html' },
   { id: 't5',
     aiNote: '技术本质：这是大众面向纯电车型能耗、续航优化方向打造的技术展示载体，核心是对外传递其在电动车能效领域的最新研发成果。\n量产成熟度与风险：目前车型仅处于官图发布阶段，宣称的三项能效世界纪录具体指标、核心技术实现路径均未公开，距离量产所需的可靠性验证、成本管控、供应链配套等环节差距较大，存在营销传播优先于实际落地价值的潜在风险，技术量产兑现度待后续验证。\n对同级竞品格局影响：当前仅为概念预热，无明确可落地的技术优势佐证，暂不会直接冲击现有纯电市场竞争格局，但会抬升全行业纯电能效维度的传播竞争层级，倒逼同级竞品提前布局能效相关技术储备与传播预案。\n我方跟进建议：建立该车型常态化动态跟踪机制，重点跟进后续披露的能效纪录具体指标、对应技术方案，待关键信息明确后，再拆解技术路径、测算量产可行性与投入成本，评估是否纳入我方下一代纯电平台能效优化参考方向，暂不盲目启动对标研发。', date: '09-16', company: '大众', domains: [{key:'energy',rel:'strong'}], title: '大众发布Mission Efficiency能效展示车，宣称三项能效世界纪录',
-    point: '9月16日，大众发布Mission Efficiency能效展示车官图（能耗与续航领域），宣称创下三项电动车能效世界纪录，具体纪录指标尚未公布。',
+    point: '9月16日，大众发布Mission Efficiency能效展示车官图（能耗领域），宣称创下三项电动车能效世界纪录，具体纪录指标尚未公布。',
     params: '3项能效世界纪录（具体指标未公布）',
     caliber: 'media', impact: 'medium',
     impactNote: '能效营销战升级，关注其后继技术文件',
@@ -3489,8 +3495,8 @@ var TECHS = [
     ],
     src: '新浪汽车', srcUrl: 'https://k.sina.com.cn/article_2298836177_890574d102001lyt0.html' },
   { id: 't9',
-    aiNote: '① 技术本质一句话：蔚来自研电池安全监控平台通过电池安全监控预防领域的国家标准符合性检测，将电池安全监控校验从企业自主自证环节，切换至国标统一规则下的公开验证维度。\n② 量产成熟度与风险：当前处于官宣通过国标检测的初始阶段，未公开披露全量量产搭载的长期运营数据，大规模场景下的监控可靠性、误报率表现尚未经实际验证，“行业首家”为企业单方宣称，暂无第三方公开横向对标佐证。\n③ 对同级竞品格局影响：电池安全评价标尺将从过往企业自证的差异化宣传阶段，转向国标合规性新竞争门槛，未通过对应国标检测的同级产品，将在电池安全的用户信任层面形成明显传播劣势，抬升了板块竞争基线。\n④ 我方跟进建议：第一时间对齐对应国标检测要求，梳理自有电池监控平台的能力匹配度，提前启动正式送检流程，尽快获取国标符合性资质，避免在相关板块的合规宣传层面落后。', date: '09-01', company: '蔚来', domains: [{key:'safeprevent',rel:'strong'}], title: '蔚来电池监控平台通过国标检测，宣称行业首家',
-    point: '9月1日，蔚来宣布其电池监控平台通过国家标准检测（监控预防·电池安全领域），官方宣称为行业首家；电池安全监控由此前的企业自证走向国标符合性验证。',
+    aiNote: '① 技术本质一句话：蔚来自研电池安全监控平台通过电池安全监控和预防领域的国家标准符合性检测，将电池安全监控校验从企业自主自证环节，切换至国标统一规则下的公开验证维度。\n② 量产成熟度与风险：当前处于官宣通过国标检测的初始阶段，未公开披露全量量产搭载的长期运营数据，大规模场景下的监控可靠性、误报率表现尚未经实际验证，“行业首家”为企业单方宣称，暂无第三方公开横向对标佐证。\n③ 对同级竞品格局影响：电池安全评价标尺将从过往企业自证的差异化宣传阶段，转向国标合规性新竞争门槛，未通过对应国标检测的同级产品，将在电池安全的用户信任层面形成明显传播劣势，抬升了板块竞争基线。\n④ 我方跟进建议：第一时间对齐对应国标检测要求，梳理自有电池监控平台的能力匹配度，提前启动正式送检流程，尽快获取国标符合性资质，避免在相关板块的合规宣传层面落后。', date: '09-01', company: '蔚来', domains: [{key:'safeprevent',rel:'strong'}], title: '蔚来电池监控平台通过国标检测，宣称行业首家',
+    point: '9月1日，蔚来宣布其电池监控平台通过国家标准检测（监控和预防·电池安全领域），官方宣称为行业首家；电池安全监控由此前的企业自证走向国标符合性验证。',
     params: '通过国标检测（行业首家宣称）',
     caliber: 'official', impact: 'medium',
     impactNote: '电池安全国标符合性或成新门槛',

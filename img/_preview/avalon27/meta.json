@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "sid": "4962",
+  "cid": "avalon27",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "2.0L 进取版",
+    "2.0L 臻选版",
+    "2.0L 豪华版",
+    "双擎 2.0L 豪华版",
+    "双擎 2.0L 尊享版",
+    "双擎 2.5L Limited旗舰版",
+    "2.0L 进取版",
+    "2.0L 星耀版",
+    "2.0L 臻选版",
+    "2.0L 豪华版",
+    "双擎 2.0L 臻选版",
+    "双擎 2.0L 豪华版",
+    "双擎 2.0L 星耀版",
+    "双擎 2.0L 尊贵版",
+    "双擎 2.5L XLE尊贵版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M09/E5/DE/autohomecar__ChxpVWrsWniAe200ADLKxFqQ52c383.jpg",
+      "local": "/img/_preview/avalon27/00.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M09/E5/DE/autohomecar__ChxpVWrsWniAQ2EMADu9iOvBUCk174.jpg",
+      "local": "/img/_preview/avalon27/01.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M05/E6/8E/autohomecar__Chto52rsWniAQoUpADWj-AkNMFs844.jpg",
+      "local": "/img/_preview/avalon27/02.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M07/E6/62/autohomecar__ChxpVmrsWnuAAj7wADmreYIStlY788.jpg",
+      "local": "/img/_preview/avalon27/03.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M0B/E5/DE/autohomecar__ChxpVWrsWniAH-NSADiGjwn8V20029.jpg",
+      "local": "/img/_preview/avalon27/04.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M07/E6/8E/autohomecar__Chto52rsWniAT2uxADGRInAS7fQ608.jpg",
+      "local": "/img/_preview/avalon27/05.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M02/E6/61/autohomecar__ChxpVmrsWniAKHDRAC_lsfBPmig082.jpg",
+      "local": "/img/_preview/avalon27/06.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/series/g33/M04/E5/DF/autohomecar__ChxpVWrsWnqAA_FlADoHR4X3b64837.jpg",
+      "local": "/img/_preview/avalon27/07.webp",
+      "bg": 1.0,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M09/E6/62/autohomecar__ChxpVmrsWoeAaprpAEnEHghANwo383.jpg",
+      "local": "/img/_preview/avalon27/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/series/g33/M01/E6/62/autohomecar__ChxpVmrsWnyAPdVnAFc7JOheEm0395.jpg",
+      "local": "/img/_preview/avalon27/09.webp",
+      "bg": 0.007,
+      "hint": "非白底"
+    }
+  ]
+}

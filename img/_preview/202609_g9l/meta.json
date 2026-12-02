@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "sid": "8659",
+  "cid": "g9l",
+  "album": "外观",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "纯电 755 四驱Ultra旗舰版",
+    "纯电 660 四驱Ultra SE",
+    "增程 1602 四驱Ultra旗舰版",
+    "增程 1602 四驱Ultra SE"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0B/83/B8/autohomecar__ChxpVmrKTTyAJ1V9AC_mq9rGvko432.jpg",
+      "local": "/img/_preview/202609_g9l/00.webp",
+      "bg": 0.411,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/83/B8/autohomecar__ChxpVmrKTTyAIwlHACi2fWwDmMc816.jpg",
+      "local": "/img/_preview/202609_g9l/01.webp",
+      "bg": 0.904,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M09/85/11/autohomecar__ChxpV2rKTTyAcvhnAC52e7uZZwo165.jpg",
+      "local": "/img/_preview/202609_g9l/02.webp",
+      "bg": 0.389,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/83/D8/autohomecar__Chto52rKTTyALnafAC3L5Jp8AeQ915.jpg",
+      "local": "/img/_preview/202609_g9l/03.webp",
+      "bg": 0.439,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M08/83/B7/autohomecar__ChxpVWrKTTyAIL01AC__EbW3O3g322.jpg",
+      "local": "/img/_preview/202609_g9l/04.webp",
+      "bg": 0.871,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/83/B7/autohomecar__ChxpVWrKTTyAcUSpAC4ZrAcvlk0808.jpg",
+      "local": "/img/_preview/202609_g9l/05.webp",
+      "bg": 0.539,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M08/85/17/autohomecar__ChxpWGrKTTyAXpzsAC56s9AywHI548.jpg",
+      "local": "/img/_preview/202609_g9l/06.webp",
+      "bg": 0.411,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/83/D8/autohomecar__Chto52rKTTyAMec7AC29u5KY31k423.jpg",
+      "local": "/img/_preview/202609_g9l/07.webp",
+      "bg": 0.871,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/15/8E/autohomecar__ChxpVWp5qO2AIW32AGtTAdwRny8520.jpg",
+      "local": "/img/_preview/202609_g9l/08.webp",
+      "bg": 0.414,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M02/15/A8/autohomecar__Chto52p5qO-AaE2GAGfukq8wBac973.jpg",
+      "local": "/img/_preview/202609_g9l/09.webp",
+      "bg": 0.457,
+      "hint": "非白底"
+    }
+  ]
+}

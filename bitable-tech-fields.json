@@ -1,0 +1,27 @@
+[
+  { "type": "datetime", "name": "发布日期", "style": { "format": "yyyy-MM-dd" } },
+  { "type": "select", "name": "企业", "multiple": false,
+    "options": [
+      { "name": "蔚来" }, { "name": "大众" }, { "name": "宝马" },
+      { "name": "吉利银河" }, { "name": "小米" }, { "name": "理想" },
+      { "name": "广汽传祺" }, { "name": "比亚迪" }, { "name": "中创新航" }
+    ] },
+  { "type": "select", "name": "所属维度", "multiple": false,
+    "options": [
+      { "name": "SE2-人机友好性", "hue": "Wathet" },
+      { "name": "SE2-NVH舒适性", "hue": "Wathet" },
+      { "name": "SE3-纵向动力性", "hue": "Red" },
+      { "name": "SE4-碰撞保护", "hue": "Carmine" },
+      { "name": "SE4-监控预防", "hue": "Carmine" },
+      { "name": "SE5-能耗与续航", "hue": "Green" },
+      { "name": "SE5-充放电", "hue": "Green" },
+      { "name": "SE6-智能驾驶", "hue": "Purple" },
+      { "name": "SE6-人机交互", "hue": "Purple" },
+      { "name": "SE7-抗腐蚀老化", "hue": "Gray" },
+      { "name": "SE7-挥发和排放", "hue": "Gray" }
+    ] },
+  { "type": "text", "name": "技术详述" },
+  { "type": "text", "name": "量化指标" },
+  { "type": "text", "name": "信息来源" },
+  { "type": "text", "name": "竞争冲击" }
+]

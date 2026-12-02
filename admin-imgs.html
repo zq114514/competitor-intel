@@ -27,6 +27,21 @@
   .st.ok { color: #37d67a; }
   .st.err { color: #ff5a5a; }
   .warn { background: rgba(255,180,60,.08); border: 1px solid rgba(255,180,60,.3); color: #ffce7a; border-radius: 8px; padding: 8px 12px; font-size: 12px; display: none; margin-bottom: 14px; }
+  .auto { margin-top: 6px; width: 100%; background: #141b2e; color: #9fc3ff; border: 1px solid #2a3550; border-radius: 8px; padding: 7px; font-size: 12px; cursor: pointer; }
+  .auto:hover { border-color: #2f7bff; color: #cfe0ff; background: rgba(47,123,255,.08); }
+  .auto:disabled { opacity: .5; cursor: default; }
+  .mask { position: fixed; inset: 0; background: rgba(4,8,18,.78); display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px; }
+  .mask.on { display: flex; }
+  .box { width: min(1080px, 96vw); max-height: 88vh; overflow: auto; background: #0d1322; border: 1px solid #253048; border-radius: 14px; padding: 16px 18px; }
+  .box h2 { font-size: 16px; margin-bottom: 4px; }
+  .box .hint { font-size: 12px; color: #8b9ab8; margin: 6px 0 12px; line-height: 1.7; }
+  .box .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .cand { border: 1px solid #232c44; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative; background: #0c111d; }
+  .cand:hover { border-color: #2f7bff; }
+  .cand img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .cand span { position: absolute; left: 6px; top: 6px; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.55); color: #cfe0ff; }
+  .cand.busy { opacity: .45; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -40,12 +55,29 @@
     <label class="tag">月份：</label>
     <select id="monthSel"></select>
     <span class="tag" id="fileTag"></span>
+    <button id="batchBtn" style="background:#141b2e;color:#9fc3ff;border:1px solid #2a3550;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer">整月预取候选</button>
+    <button id="allBtn" style="background:#141b2e;color:#9fc3ff;border:1px solid #2a3550;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer">全月份预采集</button>
+    <span class="tag" id="batchTag"></span>
   </div>
   <div class="grid" id="grid"></div>
+
+  <div class="mask" id="mask">
+    <div class="box">
+      <h2 id="pkTitle">选择标准图</h2>
+      <div class="hint">判定口径：车头位于画面左侧、朝向右前方约 45°（即从车辆左前方拍摄），车身完整、背景尽量为白底。候选按款型相册原始顺序排列，角标为白底比例；角度需你目视确认，工具不自动判断方向。点选即按 1440×1080 统一裁切写入。</div>
+      <div class="row">
+        <label class="tag">款型相册：</label>
+        <select id="albumSel"></select>
+        <span class="tag" id="pkTag"></span>
+      </div>
+      <div class="cands" id="cands"></div>
+    </div>
+  </div>
 
 <script>
 'use strict';
 let POOL = [], MONTH = '', DATA_FILE = '', CARS = [];
+const PREFETCH = {};
 
 async function evalFile(file, names) {
   const res = await fetch(file + '?v=' + Date.now());
@@ -105,10 +137,13 @@ function render() {
       </div>
       <div class="meta"><b>${c.name}</b><span>ID：${c.id} · ${c.price || '—'}</span></div>
       <div class="drop">拖入图片 或 点击选择</div>
+      <button class="auto">自动取图</button>
+      <button class="auto white">首张白底</button>
       <div class="st"></div>
       <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
     </div>`).join('');
   grid.querySelectorAll('.card').forEach(bindCard);
+  loadPreviewIndex();
 }
 
 function bindCard(card) {
@@ -142,6 +177,8 @@ function bindCard(card) {
 
   drop.addEventListener('click', () => input.click());
   input.addEventListener('change', () => { upload(input.files[0]); input.value = ''; });
+  card.querySelector('.auto:not(.white)').addEventListener('click', () => openPicker(cid, card.querySelector('.meta b').textContent));
+  card.querySelector('.auto.white').addEventListener('click', () => autoWhite(cid, card));
   card.addEventListener('dragover', e => { e.preventDefault(); card.classList.add('drag'); });
   card.addEventListener('dragleave', e => {
     if (e.target === card || !card.contains(e.relatedTarget)) card.classList.remove('drag');
@@ -150,6 +187,260 @@ function bindCard(card) {
     e.preventDefault(); card.classList.remove('drag'); upload(e.dataTransfer.files[0]);
   });
 }
+
+/* ---------- 汽车之家「外观」图库：自动取候选 → 人工确认 → 写入 ---------- */
+
+function sidOf(c) {
+  const t = (c.specsUrl || '') + ' ' + (c.specsSrc || '');
+  const m = t.match(/series\/(\d+)/) || t.match(/seriesid=(\d+)/i);
+  return m ? m[1] : '';
+}
+
+async function fetchCands(sid, kw, page) {
+  const q = new URLSearchParams({ sid, kw: kw || '', limit: '10', page: String(page || 1) });
+  const r = await fetch('/img-candidates?' + q);
+  const j = await r.json();
+  if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+
+async function fetchPrefetch(cid, sid, key) {
+  const q = new URLSearchParams({ cid, sid, limit: '10' });
+  if (key) q.set('key', key);
+  const r = await fetch('/img-prefetch?' + q);
+  const j = await r.json();
+  if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+
+let PK = { cid: '', sid: '', album: '', idx: 0, page: 1, kw: '' };
+let PRE = {};
+
+function monthKey(cid) {
+  const m = POOL.find(x => x.month === MONTH);
+  return (m && m.isCurrent) ? cid : (MONTH.replace(/-/g, '') + '_' + cid);
+}
+
+async function loadPreviewIndex() {
+  try {
+    const r = await fetch('/img-preview-index?t=' + Date.now());
+    const j = await r.json();
+    if (!j.ok) return;
+    PRE = j.index || {};
+    Object.entries(PRE).forEach(([key, p]) => {
+      const cid = key.replace(/^\d{6}_/, '');
+      const card = document.querySelector(`.card[data-cid="${cid}"]`);
+      if (!card) return;
+      const st = card.querySelector('.st');
+      if (st.textContent.startsWith('✓')) return;
+      st.textContent = `已导入 ${p.count} 张（白底${p.white}），点“自动取图”选择`;
+      st.className = 'st';
+    });
+  } catch (e) { /* 索引不可用时静默降级 */ }
+}
+
+async function autoWhite(cid, card) {
+  const car = CARS.find(x => x.id === cid);
+  const sid = sidOf(car);
+  const st = card.querySelector('.st');
+  if (!sid) { st.textContent = '✗ 缺少 seriesid'; st.className = 'st err'; return; }
+  st.textContent = '取图中…'; st.className = 'st';
+  try {
+    const j = await fetchPrefetch(cid, sid);
+    const pick = j.candidates.find(x => x.bg >= 0.55) || j.candidates[0];
+    if (!pick) throw new Error('无候选图');
+    const q = new URLSearchParams({ cid, file: DATA_FILE, url: pick.orig, sid, album: j.album, idx: '0' });
+    const r = await fetch('/img-apply?' + q, { method: 'POST' });
+    const a = await r.json();
+    if (!r.ok || !a.ok) throw new Error(a.error || ('HTTP ' + r.status));
+    const img = card.querySelector('.pv img'), ph = card.querySelector('.ph');
+    img.style.display = ''; ph.style.display = 'none';
+    img.src = a.path + '?t=' + Date.now();
+    st.textContent = '✓ 已写入（白底' + Math.round(pick.bg * 100) + '%）';
+    st.className = 'st ok';
+  } catch (e) {
+    st.textContent = '✗ ' + e.message; st.className = 'st err';
+  }
+}
+
+async function openPicker(cid, name) {
+  const car = CARS.find(x => x.id === cid);
+  const sid = sidOf(car);
+  if (!sid) { alert('该车型缺少 seriesid，无法自动取图'); return; }
+  const key = monthKey(cid);
+  PK = { cid, sid, album: '', idx: 0, page: 1, kw: '', key };
+  document.getElementById('pkTitle').textContent = name + ' · 选择标准图';
+  const mask = document.getElementById('mask');
+  const cands = document.getElementById('cands');
+  const tag = document.getElementById('pkTag');
+  mask.classList.add('on');
+  tag.textContent = '';
+  if (PRE[key] && PRE[key].candidates && PRE[key].candidates.length) {
+    PK.album = PRE[key].album;
+    const sel = document.getElementById('albumSel');
+    sel.innerHTML = '<option value="">外观默认</option>';
+    sel.onchange = () => loadAlbum(sel.value, 1);
+    renderCands(PRE[key].candidates, PRE[key].album, false);
+    return;
+  }
+  cands.innerHTML = '<div class="tag">取图中…</div>';
+  try {
+    const j = PREFETCH[key] || await fetchPrefetch(cid, sid, key);
+    PREFETCH[key] = j;
+    PK.album = j.album;
+    const sel = document.getElementById('albumSel');
+    sel.innerHTML = ['<option value="">外观默认</option>']
+      .concat((j.albums || []).map(a => `<option value="${a}">${a}</option>`)).join('');
+    sel.value = '';
+    sel.onchange = () => loadAlbum(sel.value, 1);
+    renderCands(j.candidates, j.album, j.hasMore);
+  } catch (e) {
+    cands.innerHTML = '';
+    tag.textContent = '取图失败：' + e.message;
+  }
+}
+
+async function loadAlbum(kw, page) {
+  const cands = document.getElementById('cands');
+  const tag = document.getElementById('pkTag');
+  PK.kw = kw || '';
+  PK.page = page || 1;
+  cands.innerHTML = '<div class="tag">取图中…</div>';
+  try {
+    const j = await fetchCands(PK.sid, PK.kw, PK.page);
+    PK.album = j.album;
+    renderCands(j.candidates, j.album, j.hasMore);
+  } catch (e) {
+    cands.innerHTML = '';
+    tag.textContent = '取图失败：' + e.message;
+  }
+}
+
+function renderCands(list, album, hasMore) {
+  const cands = document.getElementById('cands');
+  const tag = document.getElementById('pkTag');
+  const from = (PK.page - 1) * 10 + 1;
+  tag.textContent = '来源：' + album + ' · 第' + from + '—' + (from + list.length - 1) + '张';
+  cands.innerHTML = list.map((c, i) => `
+    <div class="cand" data-i="${i}" data-url="${c.orig}">
+      <img src="${c.local ? c.local + '?t=' + Date.now() : c.thumb}" alt="" loading="lazy">
+      <span>${Math.round(c.bg * 100)}% 白底</span>
+    </div>`).join('') + (hasMore ? '<div class="tag more">下一页 ›</div>' : '');
+  cands.querySelectorAll('.cand').forEach(el => {
+    el.addEventListener('click', () => applyCandidate(el, el.dataset.url, +el.dataset.i));
+  });
+  const more = cands.querySelector('.more');
+  if (more) more.addEventListener('click', () => loadAlbum(PK.kw || '', PK.page + 1));
+}
+
+async function applyCandidate(el, url, idx) {
+  el.classList.add('busy');
+  const q = new URLSearchParams({
+    cid: PK.cid, file: DATA_FILE, url, sid: PK.sid, album: PK.album, idx: String(idx)
+  });
+  if (PK.key) q.set('key', PK.key);
+  try {
+    const r = await fetch('/img-apply?' + q, { method: 'POST' });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    const card = document.querySelector(`.card[data-cid="${PK.cid}"]`);
+    const img = card.querySelector('.pv img');
+    const ph = card.querySelector('.ph');
+    img.style.display = ''; ph.style.display = 'none';
+    img.src = j.path + '?t=' + Date.now();
+    card.querySelector('.st').textContent = '✓ 已写入 ' + j.path + '（' + j.size + '）';
+    card.querySelector('.st').className = 'st ok';
+    const c = CARS.find(x => x.id === PK.cid); if (c) c.img = j.path;
+    delete PRE[PK.cid];
+    document.getElementById('mask').classList.remove('on');
+  } catch (e) {
+    el.classList.remove('busy');
+    document.getElementById('pkTag').textContent = '写入失败：' + e.message;
+  }
+}
+
+document.getElementById('mask').addEventListener('click', e => {
+  if (e.target.id === 'mask') e.currentTarget.classList.remove('on');
+});
+
+document.getElementById('batchBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('batchBtn');
+  const tag = document.getElementById('batchTag');
+  const todo = CARS.filter(c => !c.img && sidOf(c));
+  const skip = CARS.filter(c => !sidOf(c));
+  if (!todo.length) { tag.textContent = '本月无待取图车型'; return; }
+  btn.disabled = true;
+  let done = 0, ok = 0;
+  for (const c of todo) {
+    tag.textContent = `预取中 ${done + 1}/${todo.length} · ${c.name}`;
+    try {
+      const j = await fetchPrefetch(c.id, sidOf(c));
+      PREFETCH[c.id] = j;
+      ok++;
+      const card = document.querySelector(`.card[data-cid="${c.id}"]`);
+      if (card) {
+        const st = card.querySelector('.st');
+        const white = j.candidates.filter(x => x.bg >= 0.55).length;
+        st.textContent = '已导入 ' + j.candidates.length + ' 张（白底' + white + '张），点“自动取图”选择';
+        st.className = 'st';
+      }
+    } catch (e) {
+      const card = document.querySelector(`.card[data-cid="${c.id}"]`);
+      if (card) { const st = card.querySelector('.st'); st.textContent = '预取失败：' + e.message; st.className = 'st err'; }
+    }
+    done++;
+  }
+  tag.textContent = `完成 ${ok}/${todo.length}` + (skip.length ? ` · ${skip.length}款无seriesid已跳过` : '');
+  btn.disabled = false;
+});
+
+document.getElementById('allBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('allBtn');
+  const tag = document.getElementById('batchTag');
+  btn.disabled = true;
+  const months = POOL.slice();
+  if (!months.length) { tag.textContent = '未读取到月份池'; btn.disabled = false; return; }
+  const stat = { ok: 0, noWhite: 0, nosid: 0, fail: 0, total: 0, skipImg: 0 };
+  const detail = [];
+  for (let mi = 0; mi < months.length; mi++) {
+    const m = months[mi];
+    let list = [];
+    try {
+      const r = await fetch('/month-cars?file=' + encodeURIComponent(m.file));
+      const data = await r.json();
+      if (!r.ok || !data.ok) throw new Error(data.error || ('HTTP ' + r.status));
+      list = data.cars || [];
+    } catch (e) {
+      detail.push(`${m.label}: 读取失败 ${e.message}`);
+      tag.textContent = `${m.label} 读取失败：${e.message}`;
+      continue;
+    }
+    if (!list.length) { detail.push(`${m.label}: 未解析到车型`); continue; }
+    for (let ci = 0; ci < list.length; ci++) {
+      const c = list[ci];
+      if ((c.img || '').trim()) { stat.skipImg++; continue; }   // 已配图跳过，只补空缺
+      const sid = sidOf(c);
+      tag.textContent = `${m.label} ${mi + 1}/${months.length} · 第${ci + 1}/${list.length}款 · ${c.name || c.id}｜已成功${stat.ok} 无白底${stat.noWhite} 跳过${stat.nosid} 失败${stat.fail}`;
+      if (!sid) { stat.nosid++; detail.push(`${m.label}/${c.id}: 缺seriesid`); continue; }
+      const key = m.isCurrent ? c.id : m.month.replace('-', '') + '_' + c.id;
+      try {
+        const j = await fetchPrefetch(c.id, sid, key);
+        PREFETCH[c.id] = j;
+        stat.total++;
+        const white = (j.candidates || []).filter(x => x.bg >= 0.55).length;
+        if (white) { stat.ok++; detail.push(`${m.label}/${c.id}: ${white}/${j.candidates.length} 白底 · ${j.album || ''}`); }
+        else { stat.noWhite++; detail.push(`${m.label}/${c.id}: 无白底 · ${j.album || ''}`); }
+      } catch (e) {
+        stat.fail++; detail.push(`${m.label}/${c.id}: 失败 ${e.message}`);
+      }
+    }
+  }
+  tag.textContent = `全部完成：成功${stat.ok} 无白底${stat.noWhite} 缺ID${stat.nosid} 失败${stat.fail}（已配图跳过${stat.skipImg}）`;
+  if (!stat.total && !stat.noWhite && !stat.nosid && !stat.fail) tag.textContent = '全部完成：0 款（详见控制台明细）';
+  console.table(detail);
+  btn.disabled = false;
+  try { const idx = await (await fetch('/img-preview-index')).json(); INDEX = idx.index || {}; } catch (e) {}
+});
 
 init();
 </script>

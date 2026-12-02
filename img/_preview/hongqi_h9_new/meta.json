@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "sid": "5566",
+  "cid": "hongqi_h9_new",
+  "album": "改款 2.0T 两驱旗享豪华商务版 5座",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "改款 2.0T 两驱旗享豪华商务版 5座",
+    "改款 2.0T 两驱旗享私享风尚版 5座",
+    "改款 2.0T 两驱旗畅豪华商务版 5座"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M05/F9/43/autohomecar__ChxpV2itto-ATX26ADWF_q6ohW4668.jpg",
+      "local": "/img/_preview/hongqi_h9_new/00.webp",
+      "bg": 0.732,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/03/DB/autohomecar__Chto52ittpCAAGEVADUpgH-6QGo352.jpg",
+      "local": "/img/_preview/hongqi_h9_new/01.webp",
+      "bg": 0.75,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M03/F9/57/autohomecar__ChxpWGittuqAVA-GADfp8QBzIgA505.jpg",
+      "local": "/img/_preview/hongqi_h9_new/02.webp",
+      "bg": 0.768,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0B/03/CB/autohomecar__ChxpVmitto-ANpSvADgDTOa09KI151.jpg",
+      "local": "/img/_preview/hongqi_h9_new/03.webp",
+      "bg": 0.721,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/03/CC/autohomecar__ChxpVWittpCAV8PgADuTpV0-SB8428.jpg",
+      "local": "/img/_preview/hongqi_h9_new/04.webp",
+      "bg": 0.764,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M03/F9/6F/autohomecar__ChtpWGittpOAQnqfAE7mXbYyyCE457.jpg",
+      "local": "/img/_preview/hongqi_h9_new/05.webp",
+      "bg": 0.761,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M05/F9/4A/autohomecar__ChxpWGittoyATXvAACyGQzGyUUQ411.jpg",
+      "local": "/img/_preview/hongqi_h9_new/06.webp",
+      "bg": 0.743,
+      "hint": "白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/F9/4A/autohomecar__ChxpWGitto-AOSnAAD4WpM1wSsM421.jpg",
+      "local": "/img/_preview/hongqi_h9_new/07.webp",
+      "bg": 0.743,
+      "hint": "白底"
+    }
+  ]
+}

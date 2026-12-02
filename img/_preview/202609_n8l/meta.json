@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "sid": "8159",
+  "cid": "n8l",
+  "album": "插混 闪充旗舰型",
+  "local": true,
+  "hasMore": true,
+  "albums": [
+    "纯电 闪充尊荣型",
+    "纯电  闪充旗舰型",
+    "插混 闪充尊荣型",
+    "插混 闪充旗舰型",
+    "尊荣型",
+    "旗舰型"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M04/99/0C/autohomecar__Chto52ojB7iAEYr5AHMOJhFiUgA472.jpg",
+      "local": "/img/_preview/202609_n8l/00.webp",
+      "bg": 0.1,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M0A/98/F8/autohomecar__ChxpVmojB7aAAp16AGHFY_QYmA0164.jpg",
+      "local": "/img/_preview/202609_n8l/01.webp",
+      "bg": 0.157,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M03/98/F8/autohomecar__ChxpVmojB7eAYLHgAHGgW9uphmI675.jpg",
+      "local": "/img/_preview/202609_n8l/02.webp",
+      "bg": 0.157,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/98/F8/autohomecar__ChxpVWojB7mARhiyAG2aBqGqSsI898.jpg",
+      "local": "/img/_preview/202609_n8l/03.webp",
+      "bg": 0.046,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M05/99/0C/autohomecar__Chto52ojB7iAQi8tAG-jPxDRdSQ469.jpg",
+      "local": "/img/_preview/202609_n8l/04.webp",
+      "bg": 0.079,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/99/0C/autohomecar__Chto52ojB7mAGxC1AGj1nfuI7Qc926.jpg",
+      "local": "/img/_preview/202609_n8l/05.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/98/F9/autohomecar__ChxpVmojB7yADHcXAHucEu4B1fg362.jpg",
+      "local": "/img/_preview/202609_n8l/06.webp",
+      "bg": 0.171,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M09/99/0C/autohomecar__Chto52ojB7iAa9LUAHCIIfSMNd4255.jpg",
+      "local": "/img/_preview/202609_n8l/07.webp",
+      "bg": 0.086,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/96/BC/autohomecar__ChxpV2ojCHyABIOiAG_Hut4IFh0794.jpg",
+      "local": "/img/_preview/202609_n8l/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M0B/96/BC/autohomecar__ChxpV2ojCHuAG1DbAGUbXefQ2ag155.jpg",
+      "local": "/img/_preview/202609_n8l/09.webp",
+      "bg": 0.004,
+      "hint": "非白底"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "sid": "7327",
+  "cid": "arcfoxs5",
+  "album": "650MAX激光版",
+  "local": true,
+  "v": 2,
+  "hasMore": true,
+  "albums": [
+    "650PLUS激光版",
+    "650MAX激光版",
+    "750Max激光神行版",
+    "630 元境睿行版 185kW",
+    "630 元境智行版 185kW",
+    "720 元境神行版 200kW",
+    "650 元境四驱版 390kW",
+    "1450 睿享版 200kW",
+    "1450 元境智行版 200kW"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/2F/47/autohomecar__ChxpVmr0Cd2AX25oADBjPzDzXQw710.jpg",
+      "local": "/img/_preview/arcfoxs5/00.webp",
+      "bg": 0.486,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/2F/76/autohomecar__Chto52r0Cd2AeiTtADNF3MhQUpM634.jpg",
+      "local": "/img/_preview/arcfoxs5/01.webp",
+      "bg": 0.475,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M04/2F/47/autohomecar__ChxpVmr0CeGAe7J7ADFoFecf4uY210.jpg",
+      "local": "/img/_preview/arcfoxs5/02.webp",
+      "bg": 0.479,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M01/2F/47/autohomecar__ChxpVmr0Cd2AV8RzADROl6KpFsw834.jpg",
+      "local": "/img/_preview/arcfoxs5/03.webp",
+      "bg": 0.086,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/2E/C5/autohomecar__ChxpVWr0Cd2APpGzADRzUg_wdJk039.jpg",
+      "local": "/img/_preview/arcfoxs5/04.webp",
+      "bg": 0.007,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M0A/2E/C5/autohomecar__ChxpVWr0Cd-AHB7nADiz7U9DZBw864.jpg",
+      "local": "/img/_preview/arcfoxs5/05.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M09/2E/C5/autohomecar__ChxpVWr0Cd6AdsPzAC-h_1siBdE195.jpg",
+      "local": "/img/_preview/arcfoxs5/06.webp",
+      "bg": 0.414,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M00/5A/7D/autohomecar__ChtpWGr5MuKAUIL1AEVcHXiv2j8294.jpg",
+      "local": "/img/_preview/arcfoxs5/07.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M04/5E/A8/autohomecar__ChxpWGr5MuCAQiQcAER5PS63fAM351.jpg",
+      "local": "/img/_preview/arcfoxs5/08.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M04/5E/A8/autohomecar__ChxpWGr5MuSAd686AEhjtOuOjxM442.jpg",
+      "local": "/img/_preview/arcfoxs5/09.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}

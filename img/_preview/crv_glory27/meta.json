@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "sid": "314",
+  "cid": "crv_glory27",
+  "album": "全球30年荣耀款 1.5T 两驱锋尚5座版",
+  "local": true,
+  "hasMore": false,
+  "albums": [
+    "全能荣耀款 1.5T 两驱活力版 5座",
+    "全能荣耀款 1.5T 两驱风尚版 5座",
+    "全能荣耀款 电混 2.0L 两驱风尚版",
+    "全能荣耀款 电混 2.0L 两驱尊享版",
+    "全球30年荣耀款 1.5T 两驱活力5座版",
+    "全球30年荣耀款 1.5T 两驱锋尚5座版",
+    "全球30年荣耀款 1.5T 两驱锋尚7座版",
+    "全球30年荣耀款 1.5T 两驱智领5座版",
+    "全球30年荣耀款 1.5T 四驱臻享5座版",
+    "全球30年荣耀款 混动 2.0L 两驱智尚版",
+    "全球30年荣耀款 混动 2.0L 两驱智享版",
+    "全球30年荣耀款 混动 2.0L 两驱智逸版",
+    "全球30年荣耀款 混动 2.0L 四驱智逸版",
+    "全球30年荣耀款 混动 2.0L 两驱智睿版"
+  ],
+  "candidates": [
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g33/M07/80/AB/autohomecar__Chto52quXumAbPwDACfFDOXLQZc291.jpg",
+      "local": "/img/_preview/crv_glory27/00.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M0B/81/37/autohomecar__ChxpWGquXueAZ-XzACtqJAJ8x_k837.jpg",
+      "local": "/img/_preview/crv_glory27/01.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M08/7D/F8/autohomecar__ChtpWGquXuaASmDsACjbNhiAw4w489.jpg",
+      "local": "/img/_preview/crv_glory27/02.webp",
+      "bg": 0.011,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M02/80/8F/autohomecar__ChxpVmquXueASoe7ACcomIEy0m0259.jpg",
+      "local": "/img/_preview/crv_glory27/03.webp",
+      "bg": 0.004,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M09/81/37/autohomecar__ChxpWGquXumAeyLSACuqSFKysJc861.jpg",
+      "local": "/img/_preview/crv_glory27/04.webp",
+      "bg": 0.004,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g34/M08/81/37/autohomecar__ChxpWGquXuiAZdCLACwsXqfuyjY080.jpg",
+      "local": "/img/_preview/crv_glory27/05.webp",
+      "bg": 0.011,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car2.autoimg.cn/cardfs/product/g33/M00/80/8E/autohomecar__ChxpVWquXuiAXfIkACsm1qKj1x0064.jpg",
+      "local": "/img/_preview/crv_glory27/06.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    },
+    {
+      "orig": "https://car3.autoimg.cn/cardfs/product/g34/M00/7D/F8/autohomecar__ChtpWGquXumAQHyFACdNyIWElT8387.jpg",
+      "local": "/img/_preview/crv_glory27/07.webp",
+      "bg": 0.0,
+      "hint": "非白底"
+    }
+  ]
+}
